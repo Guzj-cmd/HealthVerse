@@ -1,0 +1,9 @@
+{
+  "fixture": "Accelerated synthetic event clock in isolated context, not real camera duration",
+  "checks": [
+    "pauseExcluded",
+    "20minEffectiveObservationTrigger",
+    "selfReportedBreak",
+    "observeOnlySuppressesReminder"
+  ]
+}

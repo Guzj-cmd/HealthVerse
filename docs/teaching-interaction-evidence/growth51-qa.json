@@ -1,0 +1,18 @@
+{
+  "checks": [
+    "silentCardUndo",
+    "silentToolbarUndo",
+    "silentKeyboardUndo",
+    "completeOpensDedicatedReview",
+    "allEightAttemptsRetained",
+    "clickStepChangesPreview",
+    "reviewDoesNotMutatePose",
+    "separateRuns",
+    "indexedDBSurvivesReload",
+    "directGrowthRoute",
+    "mobileFit",
+    "legacyCompletionPreservedWithoutInventedSteps",
+    "reviewKeyboardCannotEditPose"
+  ],
+  "errors": []
+}

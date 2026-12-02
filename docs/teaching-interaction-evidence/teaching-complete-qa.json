@@ -1,0 +1,44 @@
+{
+  "source": "real 30.139-second bundled workspace video, complete normal-speed playback with user-controlled teaching stops",
+  "expected": [
+    0.25,
+    7.03,
+    17.179,
+    23.876
+  ],
+  "stops": [
+    {
+      "time": 0.249577,
+      "title": "第 1 / 4 讲 · 0′00.250″ · 躯干向左偏",
+      "stableForMs": 1500
+    },
+    {
+      "time": 7.029774,
+      "title": "第 2 / 4 讲 · 0′07.030″ · 躯干向左偏",
+      "stableForMs": 1500
+    },
+    {
+      "time": 17.179271,
+      "title": "第 3 / 4 讲 · 0′17.179″ · 躯干向右偏",
+      "stableForMs": 1500
+    },
+    {
+      "time": 23.876275,
+      "title": "第 4 / 4 讲 · 0′23.876″ · 躯干向左偏",
+      "stableForMs": 1500
+    }
+  ],
+  "finalTime": 30.139002,
+  "autopauseResumedAt": 17.179271,
+  "aiFixture": "Explicit route mock labelled 交互验收桩; not a real agent response or quality evaluation",
+  "checks": [
+    "fourExpectedStops",
+    "readingTimeNoTextMutation",
+    "explicitContinueAdvances",
+    "fullVideoEnded",
+    "skipThenReenablePausesAtFutureCheckpoint",
+    "asyncAIResponseDoesNotReplaceText",
+    "explicitSupplementKeepsOriginal"
+  ],
+  "errors": []
+}

@@ -1,0 +1,5 @@
+RTMPose-m body7, SimCC, 256 x 192, COCO 17 keypoints.
+Project and model release: https://github.com/open-mmlab/mmpose/tree/main/projects/rtmpose
+Used locally in the browser for a second observation of visible joints. Read LICENSE-code for the MMPose software license.
+ONNX Runtime Web 1.20.1: https://github.com/microsoft/onnxruntime/tree/v1.20.1
+Runtime notices are in assets/vendor/ort-1.20.1/.

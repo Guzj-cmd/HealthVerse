@@ -1,0 +1,20 @@
+
+/* Content organization only. Approved page background is unchanged. */
+.clean-tabs{display:flex;gap:8px;margin:12px 0 18px;flex-wrap:wrap}
+.clean-tabs button{font:inherit;color:#42699f;border:1px solid #bed3f5;background:#fff;padding:10px 20px;border-radius:12px;cursor:pointer}
+.clean-tabs button[aria-selected=true]{background:#e6efff;border-color:#88aeea}
+.clean-tabs button:focus-visible{outline:2px solid #6f9fe5;outline-offset:3px}
+.clean-details{margin:16px 0;padding:12px 16px;border:1px solid #cadcf7;border-radius:14px;background:rgba(255,255,255,.75)}
+.clean-details summary{cursor:pointer;color:#42699f}
+.clean-details[open]>summary{margin-bottom:12px}
+#reflectionVideoPanel[hidden],#reflectionRecordsPanel[hidden],#judgmentRoot[hidden],#learningTask[hidden]{display:none!important}
+#reflectionAttempts .hv-attempts{margin-top:0}
+#learningJourney{margin-top:0}
+#studioPracticeOrigin{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+#studioPracticeOrigin>span{flex-basis:100%}
+#legacyExperiments p{padding:8px 0;border-top:1px solid #dae6fa}
+
+
+.source-options{margin:0 16px 10px;padding:8px 12px}
+.source-controls>.clean-details{flex-basis:100%;margin:0}
+.source-controls .source-button{white-space:nowrap}

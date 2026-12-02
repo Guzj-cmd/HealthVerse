@@ -1,0 +1,21 @@
+
+/* Local teaching and picking controls only. The approved page background stays intact. */
+#reflectionRoot .ref-teaching-stop{align-items:start;margin-top:16px}
+#reflectionRoot .ref-teaching-stop [data-reflection-teacher]{max-width:110px}
+#reflectionRoot .ref-teaching-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+#reflectionRoot .ref-teaching-actions button{min-height:40px;padding:8px 12px}
+#reflectionRoot [data-r=teachingState]{display:block;margin-bottom:8px}
+#reflectionRoot [data-r=suggestion]{border-top:1px solid #c5d8f3;padding-top:10px;margin-top:10px}
+#reflectionRoot [data-r=aiWords]{margin-top:12px;padding:12px;border:1px solid #c5d8f3;border-radius:10px}
+#reflectionRoot [data-r=liveNote][hidden],#reflectionRoot [data-r=aiWords][hidden],#reflectionRoot [data-r=showAI][hidden]{display:none!important}
+.studio-object-picker{margin:12px 0 18px}.studio-object-picker p{font-size:.9em;line-height:1.6}
+.studio-object-buttons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0}
+.studio-object-buttons button,.studio-fine-actions button{font:inherit;min-height:44px;border:1px solid #a9c5ed;background:#fff;color:#345e98;border-radius:10px;padding:8px;cursor:pointer}
+.studio-object-buttons button[aria-pressed=true]{background:#e4efff;border:2px solid #668fd4;box-shadow:0 0 0 2px #edf4ff}
+.studio-object-buttons button:focus-visible,.studio-fine-actions button:focus-visible{outline:3px solid #719ce1;outline-offset:2px}
+.studio-fine-actions{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.studio-selection-name{position:absolute;z-index:3;left:12px;top:12px;max-width:calc(100% - 24px);padding:7px 10px;border:1px solid #aac6ef;border-radius:9px;background:#fffffff0;color:#345e98;font-size:.9em;pointer-events:none}
+.studio-selection-point{position:absolute;width:22px;height:22px;border:3px solid #769fe0;border-radius:50%;box-shadow:0 0 0 3px #ffffffb8;transform:translate(-50%,-50%);z-index:2;pointer-events:none}
+.studio-selection-point[hidden]{display:none!important}
+@media(max-width:650px){#reflectionRoot .ref-teaching-stop{grid-template-columns:65px minmax(0,1fr)}.studio-object-buttons{grid-template-columns:repeat(2,minmax(0,1fr))}}
+

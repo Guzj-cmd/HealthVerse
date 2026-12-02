@@ -1,0 +1,31 @@
+{
+  "checks": [
+    "noChangeGuidance",
+    "actionableFailure",
+    "fixSelectsWithoutStep",
+    "fourSuccesses",
+    "persistentCongratulations",
+    "editedStateInvalidatesSuccess",
+    "budgetIsNotPostureFailure",
+    "resetClearsSuccess"
+  ],
+  "results": [
+    {
+      "id": "screen",
+      "message": "你用了 2 步，完成了本关目标，也没有引入新的支撑或碰撞问题。做得好！可以查看调整前后，看看自己的进步。"
+    },
+    {
+      "id": "reach",
+      "message": "你用了 1 步，完成了本关目标，也没有引入新的支撑或碰撞问题。做得好！可以查看调整前后，看看自己的进步。"
+    },
+    {
+      "id": "align",
+      "message": "你用了 2 步，完成了本关目标，也没有引入新的支撑或碰撞问题。做得好！可以查看调整前后，看看自己的进步。"
+    },
+    {
+      "id": "feet",
+      "message": "你用了 2 步，完成了本关目标，也没有引入新的支撑或碰撞问题。做得好！可以查看调整前后，看看自己的进步。"
+    }
+  ],
+  "errors": []
+}

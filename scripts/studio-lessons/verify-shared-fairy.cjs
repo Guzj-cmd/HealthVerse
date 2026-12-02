@@ -1,0 +1,40 @@
+const {chromium}=require('D:/CodexData/HealthVerse/npm-cache/_npx/31e32ef8478fbf80/node_modules/playwright');
+const assert=require('node:assert/strict'),fs=require('node:fs');
+const out='D:/CodexData/HealthVerse/temp-artifacts/fairy57';fs.mkdirSync(out,{recursive:true});
+(async()=>{const browser=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe'});try{
+ const p=await browser.newPage({viewport:{width:1500,height:1050}}),errors=[],checks=[];p.setDefaultTimeout(45000);
+ p.on('pageerror',e=>errors.push(e.message));
+ await p.addInitScript(()=>{localStorage.setItem('healthverse.fairy.voice','off');const Native=window.Audio;window.__audio=[];window.Audio=function(src){const a=new Native(src);window.__audio.push(a);return a;};});
+ await p.goto('http://localhost:8080/HealthVerse_Submission/public/index.jsp?v=fairy57#studio');
+ await p.waitForSelector('#studioObjectPicker');
+ const dialog=p.locator('#studioFeedbackCard');
+ assert((await p.locator('#studioLesson').boundingBox()).height<210);await p.locator('#lessonHint').click();await p.waitForSelector('#studioFeedbackCard[open] .fairy-avatar[data-ready=true]');
+ 
+ assert(await dialog.locator('.fairy-mouth-tail path').getAttribute('d'));
+ const text=await dialog.locator('.fairy-feedback-text').textContent();await p.waitForTimeout(2500);assert.equal(await dialog.locator('.fairy-feedback-text').textContent(),text);assert(await dialog.evaluate(d=>d.open));
+ await p.screenshot({path:out+'/practice-hint.png'});await p.keyboard.press('Escape');
+ assert.equal(await p.evaluate(()=>window.__audio.filter(a=>!a.paused).length),0);
+ await p.locator('[data-pick-object=neck]').click();await p.locator('[data-nudge="1"]').click();await p.waitForSelector('#studioFeedbackCard[open]');assert.equal(await dialog.getAttribute('data-kind'),'wrong');
+ await dialog.locator('[data-feedback-action=undo]').click();await p.waitForTimeout(300);assert(!(await dialog.evaluate(d=>d.open)));
+ await p.locator('[data-nudge="-1"]').click();await p.waitForSelector('#studioFeedbackCard[open]');assert.equal(await dialog.getAttribute('data-kind'),'correct');await p.screenshot({path:out+'/practice-correct.png'});await p.keyboard.press('Escape');checks.push('practiceHintWrongCorrectPersistentUndoNeutral');
+ await p.locator('[data-view=judgment]').click();await p.waitForSelector('[data-choice]');await p.waitForSelector('#judgmentRoot .fairy-avatar[data-ready=true]');
+ await p.waitForFunction(()=>!document.querySelector('[data-j=loading]'));await p.locator('[data-choice]').first().click();const jd=p.locator('#judgmentFeedbackCard');await p.waitForSelector('#judgmentFeedbackCard[open]');assert(await jd.locator('.fairy-avatar canvas').isVisible());await p.waitForTimeout(1300);assert.equal(await jd.getAttribute('data-overlap'),'0');await p.screenshot({path:out+'/judgment-feedback.png'});
+ await jd.locator('[data-feedback-action=review]').click();assert(!(await jd.evaluate(d=>d.open)));assert((await p.locator('.jq-fairy-intro .jq-response').textContent()).length>10);
+ await p.locator('[data-action=next]').click();assert.equal(await p.locator('#judgmentRoot .jq-sheet .fairy-avatar').count(),0);checks.push('quizQuestionAndAnswerUseSameFairyAndPersistentReason');
+ // Layout challenge also speaks through the same card; undo never creates success feedback.
+ await p.locator('#challengeRoomTab').click();await p.locator('#learningTaskSubmit').click();const ld=p.locator('#layoutFeedbackCard');await p.waitForSelector('#layoutFeedbackCard[open]');assert.equal(await ld.getAttribute('data-kind'),'wrong');assert(await ld.locator('.fairy-avatar canvas').isVisible());await p.keyboard.press('Escape');checks.push('layoutFeedbackUsesFairy');
+ await p.goto('http://localhost:8080/HealthVerse_Submission/public/index.jsp?v=fairy57#reflection-example');
+ await p.waitForFunction(()=>document.querySelector('[data-r=scene] video')?.readyState>=2);
+ await p.locator('[data-r=next]').click();await p.waitForTimeout(1400);
+ assert.equal(await p.locator('[data-reflection-teacher] img').count(),0);assert(await p.locator('[data-r=teachingCard] .fairy-speech-bubble').isVisible());
+ const video=p.locator('[data-r=scene] video');assert(await video.evaluate(v=>v.paused));const stamp=await video.evaluate(v=>v.currentTime);const lesson=await p.locator('[data-r=words]').textContent();
+ await p.waitForTimeout(2100);assert.equal(await video.evaluate(v=>v.currentTime),stamp);assert.equal(await p.locator('[data-r=words]').textContent(),lesson);
+ assert.equal(await p.locator('[data-r=teachingCard] .fairy-more').evaluate(d=>d.open),false);assert.equal(await p.locator('[data-r=scene] .ref-video-cue').getAttribute('data-overlap'),'0');
+ await p.locator('[data-r=teachingCard]').scrollIntoViewIfNeeded();await p.screenshot({path:out+'/reflection-lesson.png'});
+ await p.locator('[data-r=scene]').screenshot({path:out+'/reflection-video.png'});await p.locator('[data-r=teachingCard] .fairy-more summary').click();await p.waitForTimeout(300);assert.equal(await p.locator('[data-r=scene] .ref-video-cue').getAttribute('data-overlap'),'0');await p.locator('[data-r=scene]').screenshot({path:out+'/reflection-details.png'});
+ await p.locator('[data-view=sense]').click();assert.equal(await p.evaluate(()=>window.__audio.filter(a=>!a.paused).length),0);checks.push('reflectionPausesKeepsLessonReplacesTeacherAndStopsVoiceOnLeave');
+ await p.locator('[data-view=studio]').click();await p.waitForSelector('#lessonHint');await p.locator('#lessonHint').click();await p.setViewportSize({width:390,height:844});await p.waitForTimeout(600);
+ const r=await dialog.boundingBox();assert(r.x>=0&&r.width<=390);assert(r.y>=0&&r.height<=844);await dialog.locator('.fairy-more summary').click();assert(await dialog.locator('[data-fairy-listen]').isVisible());await p.screenshot({path:out+'/mobile.png'});
+ await dialog.locator('[data-fairy-voice]').uncheck();assert.equal(await p.evaluate(()=>window.__audio.filter(a=>!a.paused).length),0);await p.keyboard.press('Escape');await p.locator('#lessonHint').click();await p.waitForTimeout(400);assert.equal(await p.evaluate(()=>window.__audio.filter(a=>!a.paused).length),0);checks.push('mobileFitAndMutePersists');
+ assert.deepEqual(errors,[]);fs.writeFileSync(out+'/qa.json',JSON.stringify({checks,errors},null,2));console.log('PASS',checks);
+ }finally{await browser.close();}})().catch(e=>{console.error(e);process.exitCode=1});

@@ -1,0 +1,10 @@
+{
+  "checks": [
+    "practiceHintWrongCorrectPersistentUndoNeutral",
+    "quizQuestionAndAnswerUseSameFairyAndPersistentReason",
+    "layoutFeedbackUsesFairy",
+    "reflectionPausesKeepsLessonReplacesTeacherAndStopsVoiceOnLeave",
+    "mobileFitAndMutePersists"
+  ],
+  "errors": []
+}

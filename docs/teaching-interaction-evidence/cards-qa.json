@@ -1,0 +1,36 @@
+{
+  "checks": [
+    "centeredPersistentModal",
+    "repeatedWrongClicks",
+    "budgetUndo",
+    "correctStep",
+    "fourAutoCompletions",
+    "nextLesson",
+    "hintAndManualCheckModalOnly",
+    "noInlineFeedback",
+    "singleDragSingleStep",
+    "mobileFit",
+    "reducedMotion",
+    "keyboardUndoRedoCards",
+    "sourceCompletionReturnsToOriginal"
+  ],
+  "results": [
+    {
+      "id": "screen",
+      "text": "✧\n✦\n✧\n✦\n×\n★\n\nCHALLENGE COMPLETE\n\n恭喜你，通关成功！\n\n2 步完成了本关目标，做得好！\n\n已用 2 步 / 本关 2 步\n\n下一关\n看看我的成果"
+    },
+    {
+      "id": "reach",
+      "text": "✧\n✦\n✧\n✦\n×\n★\n\nCHALLENGE COMPLETE\n\n恭喜你，通关成功！\n\n1 步完成了本关目标，做得好！\n\n已用 1 步 / 本关 2 步\n\n下一关\n看看我的成果"
+    },
+    {
+      "id": "align",
+      "text": "✧\n✦\n✧\n✦\n×\n★\n\nCHALLENGE COMPLETE\n\n恭喜你，通关成功！\n\n2 步完成了本关目标，做得好！\n\n已用 2 步 / 本关 3 步\n\n下一关\n看看我的成果"
+    },
+    {
+      "id": "feet",
+      "text": "✧\n✦\n✧\n✦\n×\n★\n\nCHALLENGE COMPLETE\n\n恭喜你，通关成功！\n\n2 步完成了本关目标，做得好！\n\n已用 2 步 / 本关 3 步\n\n下一关\n看看我的成果"
+    }
+  ],
+  "errors": []
+}

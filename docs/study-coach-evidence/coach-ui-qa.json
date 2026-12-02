@@ -1,0 +1,16 @@
+{
+  "fixture": "Synthetic deterministic landmarks in isolated browser; no user camera; not accuracy evidence",
+  "checks": [
+    "explicitStart",
+    "3dCupClick",
+    "persistentTip",
+    "stableCalibration",
+    "unknownEvidence",
+    "userTaskFeedback",
+    "matching3dLesson",
+    "sourceRecalibration",
+    "videoExcludedFromHabits",
+    "clearAndReload"
+  ],
+  "errors": []
+}

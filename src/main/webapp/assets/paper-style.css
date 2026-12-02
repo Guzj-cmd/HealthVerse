@@ -1,0 +1,40 @@
+/* Reference-derived surface treatment only. No layout, sizing, typography or DOM changes. */
+:root{--paper:#f5f5f0;--stage:#f5f5f0;--module:#deecf5;--ink:#283c49;--blue:#416e8b;--accent:#416e8b;--accent-strong:#345f77;--accent-soft:#c6e1ec;--muted:#72868e;--line:#80939c88;--lilac:#eee1ef}
+html,body{background:radial-gradient(ellipse at 25% 45%,#deecf5,transparent 55%),radial-gradient(ellipse at 80% 65%,#eee1ef,transparent 55%),#f5f5f0!important;color:#283c49}
+.app-shell,.workspace,.content{background:transparent!important}
+.app-shell{border-color:#80939c55!important;box-shadow:0 16px 48px #455a6412!important}
+.chrome,.sidebar{background:#f5f5f0d9!important;box-shadow:none!important;border-color:#80939c44!important}
+.screen-head h1{color:#283c49!important;text-shadow:none!important}
+.panel,.studio-card,.demo-stage-card,.demo-guide,.metric-card,.method-stage,.first-person-intro,.clean-details{background:#ffffffe0!important;border-color:#80939c66!important;box-shadow:2px 3px 0 #455a6414!important}
+.camera-toolbar,.source-controls,.method-panel-label,.stage-legend,.compare-head,.compare-controls,.compare-footer{background:#deecf580!important;border-color:#80939c44!important}
+.nav-item.active{background:#c6e1ec!important;color:#345f77!important;box-shadow:2px 3px 0 #415c6620!important;border-color:#58798b!important}
+.nav-item:hover{background:#d1e7ee!important;box-shadow:2px 3px 0 #415c6614!important}
+button,.toolbar-chip,select,input:not([type=range]):not([type=checkbox]){border-color:#64758099!important;color:#416e8b!important;background-color:#ffffff99!important;box-shadow:none!important;border-radius:12px 16px 13px 15px!important}
+button{transition:background .2s,transform .2s,box-shadow .2s!important}
+button:hover:not(:disabled){background:#d1e7ee!important;box-shadow:2px 3px 0 #415c6614!important}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #5e94b8!important;outline-offset:4px}
+.primary-btn,button[aria-pressed=true],button[aria-selected=true],.demo-primary{background:#c6e1ec!important;background-image:none!important;color:#345f77!important;border-color:#58798b!important;box-shadow:2px 3px 0 #415c6620!important}
+input[type=range],input[type=checkbox]{accent-color:#6497aa!important}
+.privacy-card,.autonomy-note,.agent-message,.agent-thought{background:#f5f5f0d9!important;border-color:#80939c88!important}
+.demo-bubble,.fairy-speech-bubble,#studioFeedbackCard,.immersive-dock-content{background:#fffffff2!important;color:#283c49!important;border-color:#80939c88!important;box-shadow:2px 3px 0 #455a6414,0 12px 35px #455a6410!important}
+.demo-bubble h3,.fairy-speech-bubble h2,#studioFeedbackCard h2{color:#283c49!important}
+.demo-bubble-tag,.demo-kicker,.eyebrow{color:#72868e!important}
+.demo-viewport,#studioScene,#firstPersonStage{background:radial-gradient(ellipse at 25% 45%,#deecf5,transparent 55%),radial-gradient(ellipse at 80% 65%,#eee1ef,transparent 55%),#f5f5f0!important}
+.immersive-dock,.immersive-objective>div{background:#f5f5f0ef!important;color:#283c49!important;box-shadow:2px 3px 0 #455a6414!important;text-shadow:none!important}
+/* The home scene is rendered behind these DOM slots. Keep the optical path clear. */
+#spatialWorld{background:transparent!important}
+.spatial-ready .camera-card,.spatial-ready .body-visual,.spatial-ready .compare{background:transparent!important;backdrop-filter:none!important}
+.spatial-ready .scene,.spatial-ready #scenePlaceholder,.spatial-ready .body-stage,.spatial-ready .compare-scene{background:transparent!important;backdrop-filter:none!important}
+.dream-field{background:transparent!important}
+/* Matte paper replaces glass. Existing dimensions and positions are preserved. */
+.chrome,.sidebar{background:#f5f5f0!important;backdrop-filter:none!important}
+.panel,.studio-card,.demo-stage-card,.demo-guide,.metric-card,.method-stage,.first-person-intro,.clean-details{background:#fffef9!important;backdrop-filter:none!important;border:1px solid #80939c88!important;box-shadow:2px 3px 0 #455a6414!important}
+.spatial-ready .camera-card,.spatial-ready .body-visual,.spatial-ready .compare{background:transparent!important}
+.camera-toolbar,.source-controls,.method-panel-label,.stage-legend,.compare-head,.compare-controls,.compare-footer,.scene-caption{background:#f5f5f0!important;border-color:#80939c66!important}
+.nav-item{background:transparent!important;box-shadow:none!important}
+.nav-item.active{background:#c6e1ec!important;box-shadow:2px 3px 0 #415c6620!important}
+.privacy-card,.autonomy-note,.agent-message,.agent-thought{background:#f5f5f0!important}
+.demo-bubble,.fairy-speech-bubble,#studioFeedbackCard,.immersive-dock-content,.immersive-dock{background:#fffef9!important;backdrop-filter:none!important}
+.agent-orb,.brand-mark{background:#8ebbd7!important;box-shadow:2px 3px 0 #455a6414!important}
+button,.toolbar-chip{background:#fffef9!important;border-color:#647580!important}
+@media(prefers-reduced-motion:reduce){button{transition:none!important}}

@@ -1,0 +1,78 @@
+{
+  "geometry": {
+    "cross": 0,
+    "parallel": 1,
+    "point": 1,
+    "collision": 1,
+    "apart": 0,
+    "adjacent": 0
+  },
+  "cases": [
+    {
+      "joint": "LShoulder",
+      "requested": -32,
+      "accepted": -22,
+      "blocked": [
+        {
+          "text": "躯干与左上臂"
+        }
+      ],
+      "contacts": []
+    },
+    {
+      "joint": "RShoulder",
+      "requested": 32,
+      "accepted": 22,
+      "blocked": [
+        {
+          "text": "躯干与右上臂"
+        }
+      ],
+      "contacts": []
+    },
+    {
+      "joint": "LWrist",
+      "requested": -42,
+      "accepted": -25,
+      "blocked": [
+        {
+          "text": "左手指2与右手掌"
+        }
+      ],
+      "contacts": []
+    },
+    {
+      "joint": "RWrist",
+      "requested": 42,
+      "accepted": 25,
+      "blocked": [
+        {
+          "text": "左手掌与右手指2"
+        }
+      ],
+      "contacts": []
+    },
+    {
+      "joint": "LAnkle",
+      "requested": -45,
+      "accepted": -7,
+      "blocked": [
+        {
+          "text": "左脚掌与右脚掌"
+        }
+      ],
+      "contacts": []
+    },
+    {
+      "joint": "RAnkle",
+      "requested": 45,
+      "accepted": 7,
+      "blocked": [
+        {
+          "text": "左脚掌与右脚掌"
+        }
+      ],
+      "contacts": []
+    }
+  ]
+}

@@ -1,0 +1,144 @@
+/* Scoped to teaching surfaces. Global background, typefaces and scene are unchanged. */
+.fairy-conversation{position:relative;display:grid!important;grid-template-columns:132px minmax(0,1fr);gap:12px;align-items:start}
+.fairy-avatar{width:132px;height:148px;position:relative;z-index:2;pointer-events:none;display:grid;place-items:center;color:#283c49}
+.fairy-avatar canvas{width:100%;height:100%;display:block}
+.fairy-speech-bubble{position:relative;z-index:1;background:#f5f5f0;border:1px solid #647580;border-radius:24px;padding:22px;color:#283c49;min-width:0}
+.fairy-speech-bubble::before,.fairy-speech-bubble::after{display:none!important}
+.fairy-name{display:block;color:#283c49;font-size:12px;letter-spacing:.08em;margin-bottom:10px}
+.fairy-mouth-tail{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:2}
+.fairy-mouth-tail path{fill:#283c49;stroke:#283c49;stroke-width:1.5;stroke-linejoin:round}
+.fairy-voice-controls{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:14px;font-size:12px;color:#283c49}
+.fairy-voice-controls button{border:1px solid #647580;border-radius:12px;padding:8px 12px;font:inherit;color:#283c49;background:#f5f5f0;cursor:pointer}
+.fairy-voice-controls label{display:flex;align-items:center;gap:6px;cursor:pointer}.fairy-voice-controls small{flex-basis:100%;font-size:11px}
+.fairy-voice-controls input{accent-color:#6497aa}.fairy-speech-bubble p{line-height:1.75}
+.studio-feedback-card.fairy-feedback{width:min(680px,calc(100vw - 24px));padding:44px 20px 24px;text-align:left;overflow:auto}
+.fairy-feedback .feedback-emblem,.fairy-feedback .feedback-eyebrow{display:none}
+.fairy-feedback #studioFeedbackText,.fairy-feedback .fairy-feedback-text{max-width:none;font-size:16px;line-height:1.75}
+.fairy-feedback .feedback-progress{margin:12px 0}.fairy-feedback .feedback-actions{justify-content:flex-start}
+.fairy-feedback .feedback-close{z-index:4}.fairy-feedback h2{font-size:23px;margin-top:0}
+.fairy-feedback .feedback-sparkles{z-index:3;left:12px;width:135px;top:45px}
+#studioLesson .fairy-conversation{margin-top:14px}#studioLesson .fairy-speech-bubble p{margin:0}
+#reflectionRoot .ref-teacher.fairy-conversation{padding:16px 0;background:none;border:0}
+#reflectionRoot .fairy-speech-bubble{margin:0;box-shadow:0 8px 24px #455a6414}
+#reflectionRoot [data-r=readAgain],#reflectionRoot .ref-switches label:has([data-r=voice]){display:none}
+.jq-fairy-intro{margin-bottom:20px}.jq-fairy-intro .fairy-speech-bubble{padding:16px 20px}
+.jq-fairy-intro h3{margin:0 0 8px}.jq-fairy-intro .fairy-name{margin-bottom:6px}
+.jq-fairy-intro{grid-template-columns:88px minmax(0,1fr)}.jq-fairy-intro .fairy-avatar{width:88px;height:108px}
+.layout-fairy{margin-bottom:18px}.layout-fairy h2{margin-top:0}.layout-fairy summary{cursor:pointer;font-size:13px;color:#283c49}
+.jq-response:empty{display:none}
+.ref-original .fairy-video-cue{grid-template-columns:58px minmax(0,1fr);width:min(350px,calc(100% - 24px));padding:0;background:none;border:0;box-shadow:none;gap:4px}
+.ref-original .fairy-video-cue .fairy-avatar{width:58px;height:78px;margin:0}
+.ref-original .fairy-video-cue .fairy-speech-bubble{padding:12px;border-radius:18px;font-size:13px}
+.ref-original .fairy-video-cue .fairy-voice-controls{display:none}
+.ref-original .fairy-video-cue .fairy-name{font-size:10px;margin-bottom:4px}
+.ref-original .fairy-video-cue[hidden]{display:none!important}
+@media(max-width:600px){.fairy-conversation{grid-template-columns:1fr;gap:0}.fairy-avatar{width:110px;height:106px;margin-left:14px}.fairy-speech-bubble{padding:18px;border-radius:20px}.studio-feedback-card.fairy-feedback{padding:22px 14px 18px}.fairy-feedback .feedback-sparkles{top:22px}.fairy-feedback h2{font-size:21px}}
+@media(prefers-reduced-motion:reduce){.fairy-conversation *{animation:none!important}}
+
+.fairy-feedback .feedback-progress:empty{display:none}
+#reflectionRoot .ref-video-cue.fairy-video-cue{width:min(330px,calc(100% - 24px));max-width:none;padding:0;border:0;background:transparent;box-shadow:none}
+#reflectionRoot .ref-video-cue.ref-embedded-teacher{width:min(460px,calc(100% - 24px));max-width:62%;max-height:calc(100% - 24px);overflow:auto;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
+#reflectionRoot .ref-embedded-teacher .ref-teacher{grid-template-columns:76px minmax(0,1fr);gap:6px;padding:0;margin:0;border:0;background:transparent;box-shadow:none}
+#reflectionRoot .ref-embedded-teacher .fairy-avatar{width:76px;height:100px;margin:0}
+#reflectionRoot .ref-embedded-teacher .ref-cloud{border-radius:20px;background:#f5f5f0;padding:16px;font-size:13px;line-height:1.65}
+#reflectionRoot .ref-embedded-teacher .ref-cloud-title{font-size:15px;margin:8px 0}
+#reflectionRoot .ref-embedded-teacher .ref-cloud-title span{display:none}
+#reflectionRoot .ref-embedded-teacher .ref-teaching-actions{gap:7px}
+#reflectionRoot .ref-embedded-teacher button{min-height:32px;border-radius:10px}
+#reflectionRoot .ref-card>.ref-teacher{display:none!important}
+@media(max-width:650px){#reflectionRoot .ref-video-cue.ref-embedded-teacher{max-width:none;width:calc(100% - 24px)}#reflectionRoot .ref-embedded-teacher .ref-teacher{grid-template-columns:56px minmax(0,1fr)}#reflectionRoot .ref-embedded-teacher .fairy-avatar{width:56px;height:82px}#reflectionRoot .ref-embedded-teacher .ref-cloud{padding:12px}}
+/* Reading hierarchy: short observation first; supporting explanation on demand. */
+.fairy-name{font-size:14px;margin-bottom:8px}.fairy-speech-bubble{padding:22px 24px;border:1px solid #647580;box-shadow:0 12px 32px #455a6414}
+.fairy-speech-bubble p,.fairy-primary-message{font-size:18px!important;line-height:1.7!important;margin:10px 0 14px}
+.fairy-more{margin:12px 0;font-size:17px}.fairy-more summary{cursor:pointer;color:#283c49;list-style:none;padding:8px 0;font-size:16px}.fairy-more summary:after{content:' ＋';font-family:Arial}.fairy-more[open] summary:after{content:' −'}.fairy-more p{font-size:17px!important}
+.fairy-voice-controls{font-size:15px;margin-top:16px}.fairy-voice-controls button{font-size:15px;min-height:40px}.fairy-voice-controls small{font-size:13px;line-height:1.5}
+.fairy-voice-controls input{width:18px;height:18px}.fairy-avatar canvas{position:static!important;width:100%!important;height:100%!important;max-width:none!important}
+.studio-feedback-card.fairy-feedback{inset:auto;margin:0;padding:14px 4px;border:0;border-radius:0;background:transparent;box-shadow:none;overflow:auto}
+.studio-feedback-card.fairy-feedback::backdrop{background:#f5f5f0;backdrop-filter:none}
+.fairy-feedback .fairy-conversation{grid-template-columns:92px minmax(0,1fr);gap:6px}.fairy-feedback .fairy-avatar{width:92px;height:120px}
+.fairy-feedback h2{font-size:24px;line-height:1.4;margin:6px 25px 12px 0}.fairy-feedback .feedback-close{right:12px;top:24px;z-index:4}
+.fairy-feedback .feedback-actions button{font-size:17px;min-height:46px;min-width:110px;flex:initial;padding:10px 18px}
+.fairy-feedback .feedback-progress{font-size:15px;padding:6px 10px;margin:10px 0 14px;border:0}
+#studioLesson{padding:14px 20px!important;gap:4px 20px!important;margin-bottom:16px!important}
+#studioLesson #lessonPrompt[hidden]{display:none!important}#studioLesson .lesson-heading>div>span{display:none}#studioLesson .lesson-heading h2{font-size:22px;margin:0}
+#studioLesson .lesson-heading label{font-size:14px;grid-row:1/3}#studioLesson .lesson-footer{margin-top:4px}#studioLesson .lesson-footer>span{display:none}
+#lessonGoal{border:0;background:none;color:#283c49;font:inherit;font-size:16px;cursor:pointer;padding:6px 8px}
+#studioLesson #lessonSteps{font-size:16px}#studioLesson #lessonSelect{font-size:16px;padding:8px 12px}
+#reflectionRoot .ref-layout{grid-template-columns:1fr}#reflectionRoot .ref-stage{scroll-margin-top:100px}
+.reflection-evidence>summary{padding:14px 18px;cursor:pointer;color:#283c49;font-size:17px}.reflection-evidence>.ref-card{margin-top:8px}
+#reflectionRoot .ref-video-cue.ref-embedded-teacher{width:min(420px,calc(100% - 24px));max-width:56%;overflow:auto}
+#reflectionRoot .ref-embedded-teacher .ref-cloud{padding:18px 20px;border-radius:24px;font-size:18px}
+#reflectionRoot .ref-embedded-teacher .ref-cloud-title{font-size:23px;margin:8px 0}
+#reflectionRoot .ref-embedded-teacher [data-r=teachingState]{display:none}
+#reflectionRoot .ref-embedded-teacher .ref-teaching-actions button{font-size:16px;padding:9px 13px;min-height:44px}
+#reflectionRoot .ref-embedded-teacher [data-r=teachPractice]{background:#f5f5f0;border-color:#647580}
+#reflectionRoot .ref-issue-ring{position:absolute;z-index:2;pointer-events:none;box-sizing:border-box;border:3px solid #647580;border-radius:50%;box-shadow:0 0 0 2px #455a6414}
+#reflectionRoot .ref-issue-ring[hidden]{display:none!important}
+.fairy-scene-guide{position:absolute!important;z-index:6;left:12px;bottom:12px;width:min(410px,calc(100% - 24px));max-height:calc(100% - 70px);overflow:auto;grid-template-columns:68px minmax(0,1fr)!important;margin:0!important;gap:4px!important}
+.fairy-scene-guide[hidden]{display:none!important}.fairy-scene-guide .fairy-avatar{width:68px;height:96px;margin:0}
+.fairy-scene-guide .fairy-speech-bubble{padding:16px 18px}.fairy-scene-guide h3{font-size:23px!important;line-height:1.4;margin:4px 0}
+.fairy-guide-ready,.jq-reopen-guide{font:inherit;font-size:16px;padding:9px 14px;border:1px solid #647580;background:#f5f5f0;color:#283c49;border-radius:12px;cursor:pointer}
+.jq-reopen-guide{position:absolute;bottom:14px;left:14px;z-index:5}
+#judgmentRoot .jq-work{grid-template-columns:minmax(0,1.75fr) minmax(280px,1fr)}#judgmentRoot .jq-frame{height:620px}#judgmentRoot .jq-sheet{padding:22px}
+#judgmentRoot .jq-option{font-size:18px}#judgmentRoot [data-j=title]{font-size:24px}
+#postureDemo .demo-viewport .demo-bubble{width:320px;padding:20px;max-height:calc(100% - 90px);overflow:auto}
+#postureDemo .demo-viewport .demo-bubble h3{font-size:23px}#postureDemo .demo-viewport .demo-bubble p{font-size:18px}
+#postureDemo .demo-bubble-actions button{font-size:16px!important;min-height:42px}#postureDemo .demo-voice-note{font-size:13px}
+#postureDemo .demo-chapters b{font-size:16px}#postureDemo .demo-chapters small,#postureDemo .demo-taskbar small{font-size:14px}
+@media(max-width:850px){#judgmentRoot .jq-work{grid-template-columns:1fr}#judgmentRoot .jq-frame{height:580px}#studioLesson .lesson-heading label{grid-row:auto}}
+@media(max-width:600px){.fairy-feedback .fairy-conversation{grid-template-columns:52px minmax(0,1fr)}.fairy-feedback .fairy-avatar{width:52px;height:84px;margin:0}.fairy-feedback .fairy-speech-bubble{padding:18px 14px}.fairy-feedback h2{font-size:21px}.fairy-speech-bubble p{font-size:17px!important}#reflectionRoot .ref-video-cue.ref-embedded-teacher{max-width:none;width:calc(100% - 24px)}#postureDemo .demo-viewport .demo-bubble{width:calc(100% - 24px);max-width:320px}}
+.fairy-focus-ring{position:absolute;z-index:5;pointer-events:none;box-sizing:border-box;border:3px solid #647580;border-radius:50%;box-shadow:0 0 0 2px #455a6414}
+.fairy-focus-ring[hidden]{display:none!important}.fairy-mouth-tail{pointer-events:none}
+
+#reflectionRoot .ref-embedded-teacher [data-r=lessonTitle]{font-size:23px!important;line-height:1.45;display:block}
+#reflectionRoot .ref-embedded-teacher [data-r=words][hidden]{display:none!important}
+#reflectionRoot .ref-embedded-teacher .ref-video-cue strong{font-size:inherit}
+.fairy-more[hidden]{display:none!important}
+/* 58: restore scene captions; enlarge the actual side controls separately. */
+.scene-teaching-focus{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);background:#f5f5f0;transition:opacity .22s ease}
+.scene-teaching-focus.is-active{opacity:1}
+.fairy-focus-ring{z-index:4}
+.fairy-scene-guide,.ref-video-cue{z-index:6!important}
+.studio-feedback-card.fairy-feedback .fairy-conversation{grid-template-columns:60px minmax(0,1fr);gap:6px}
+.studio-feedback-card.fairy-feedback .fairy-avatar{width:60px;height:86px;margin:0}
+.studio-feedback-card.fairy-feedback .fairy-speech-bubble{padding:16px 18px;border-radius:20px;text-align:left}
+.studio-feedback-card.fairy-feedback h2{font-size:20px!important;line-height:1.45;margin:4px 22px 10px 0;letter-spacing:0;word-break:normal;overflow-wrap:break-word;text-align:left}
+.studio-feedback-card.fairy-feedback p,.fairy-scene-guide .fairy-speech-bubble p,#reflectionRoot .ref-embedded-teacher .ref-cloud p{font-size:15px!important;line-height:1.6!important;margin:8px 0}
+.fairy-scene-guide h3,#reflectionRoot .ref-embedded-teacher [data-r=lessonTitle]{font-size:18px!important;line-height:1.45}
+.fairy-scene-guide .fairy-name,.fairy-feedback .fairy-name,#reflectionRoot .ref-embedded-teacher .fairy-name{font-size:12px;margin-bottom:6px}
+.fairy-feedback .feedback-close{width:28px;height:28px;font-size:22px;right:12px;top:24px}
+.fairy-feedback .feedback-progress{font-size:13px!important;white-space:nowrap;margin:8px 0;padding:4px 8px}
+.fairy-feedback .feedback-actions{display:flex;flex-wrap:wrap;gap:8px}
+.fairy-feedback .feedback-actions button{font-size:15px;min-height:38px;min-width:0;padding:8px 12px;white-space:normal;line-height:1.4}
+.fairy-feedback .fairy-more summary,.fairy-scene-guide .fairy-more summary,#reflectionRoot .ref-embedded-teacher .fairy-more summary{font-size:14px;padding:4px 0}
+.fairy-feedback .fairy-more,.fairy-scene-guide .fairy-more{margin:8px 0}
+.fairy-feedback .feedback-sparkles{pointer-events:none;width:58px;left:6px;top:35px}
+.fairy-scene-guide{width:min(360px,calc(100% - 24px));grid-template-columns:56px minmax(0,1fr)!important;left:12px;top:68px;bottom:auto}
+.fairy-scene-guide .fairy-avatar{width:56px;height:78px}
+.fairy-scene-guide .fairy-speech-bubble{padding:14px 16px;border-radius:18px}
+.fairy-guide-ready{font-size:14px;padding:7px 11px;min-height:36px}
+#reflectionRoot .ref-embedded-teacher .ref-cloud{padding:16px 18px}
+#reflectionRoot .ref-embedded-teacher .ref-teaching-actions button{font-size:14px;min-height:36px;padding:7px 10px}
+#postureDemo .demo-viewport .demo-bubble h3{font-size:18px}
+#postureDemo .demo-viewport .demo-bubble p{font-size:15px;line-height:1.6}
+[data-screen=studio] .pose-editor .studio-object-buttons button{font-size:16px;min-height:46px;gap:7px}
+[data-screen=studio] .pose-editor .studio-picker-section{font-size:14px;letter-spacing:0}
+[data-screen=studio] .pose-editor .pose-inspector-heading>span,[data-screen=studio] .pose-editor .pose-inspector-heading p,[data-screen=studio] .pose-editor .lesson-controls>label{font-size:15px;line-height:1.6;letter-spacing:0}
+[data-screen=studio] .pose-editor .pose-inspector-heading h2{font-size:23px}
+[data-screen=studio] .pose-editor #studioDirectionChips button,[data-screen=studio] .pose-editor .studio-fine-actions button,[data-screen=studio] .pose-editor .lesson-result button{font-size:16px;min-height:42px}
+[data-screen=studio] .pose-editor #lessonSubmit{font-size:17px}
+[data-screen=studio] .pose-editor #studioHistory button,[data-screen=studio] .pose-editor-tools button,[data-screen=studio] .pose-editor #studioViews button,[data-screen=studio] .pose-editor #studioComparison button{font-size:14px}
+[data-screen=studio] .pose-editor #studioViews .studio-cutaway{font-size:14px}
+#judgmentRoot .jq-sheet .jq-option,#judgmentRoot .jq-sheet .jq-option b{font-size:18px;line-height:1.55}
+#judgmentRoot .jq-sheet .jq-option small,#judgmentRoot .jq-sheet .jq-meta{font-size:14px}
+@media(max-width:850px){[data-screen=studio] .pose-editor .studio-object-buttons button{font-size:15px}[data-screen=studio] .pose-editor .studio-picker-section{font-size:12px}}
+@media(max-width:500px){.studio-feedback-card.fairy-feedback .fairy-conversation{grid-template-columns:42px minmax(0,1fr)}.studio-feedback-card.fairy-feedback .fairy-avatar{width:42px;height:64px}.studio-feedback-card.fairy-feedback .fairy-speech-bubble{padding:14px 12px}.studio-feedback-card.fairy-feedback h2{font-size:18px!important}.fairy-feedback .feedback-progress{white-space:normal}[data-screen=studio] .pose-editor .studio-object-buttons button{font-size:14px}}
+.fairy-person-focus{position:absolute;pointer-events:none;visibility:hidden}
+[data-screen=studio] .pose-editor #lessonHint{white-space:nowrap;font-size:15px}
+[data-screen=studio] .pose-editor .lesson-result>.studio-actions{grid-template-columns:1fr}
+.scene-teaching-focus~.ref-camera-presets{z-index:5}
+.studio-feedback-card.fairy-feedback.compact-width .fairy-conversation{grid-template-columns:minmax(0,1fr);gap:0}
+.studio-feedback-card.fairy-feedback.compact-width .fairy-avatar{width:44px;height:48px;margin-left:12px}
+.studio-feedback-card.fairy-feedback.compact-width .fairy-speech-bubble{padding:14px 16px}
+.studio-feedback-card.fairy-feedback.compact-width .feedback-close{top:68px}
+#judgmentRoot .jq-frame>.ref-camera-presets{z-index:5}

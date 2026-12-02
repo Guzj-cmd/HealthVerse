@@ -1,0 +1,52 @@
+/* Scoped to the new lesson. Approved global background and font are untouched. */
+#postureDemo{--demo-blue:#655b60;--demo-ink:#655b60;--demo-border:#d3dceb;color:var(--demo-ink)}
+#postureDemo button,#postureDemo select{font:inherit;color:inherit;cursor:pointer}
+#postureDemo button:focus-visible,#postureDemo select:focus-visible,#postureDemo input:focus-visible{outline:3px solid #dcd4ec;outline-offset:4px}
+#postureDemo button:disabled{opacity:.5;cursor:wait}
+.demo-taskbar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:4px 0 24px}
+.demo-taskbar button{display:flex;align-items:center;gap:14px;text-align:left;border:1px solid #d3dceb;border-radius:20px;background:#fbf3f1cc;padding:16px 18px;transition:background .2s,transform .2s,box-shadow .2s}
+.demo-taskbar button:hover{transform:translateY(-2px);box-shadow:0 8px 22px #b0a9ae20}
+.demo-taskbar button[aria-pressed=true]{background:#f5ecea;border-color:#dcd4ec;box-shadow:inset 0 0 0 1px #dcd4ec}
+.demo-taskbar i{font-style:normal;font-size:29px;color:#b0a9ae;flex:none;width:32px;text-align:center}
+.demo-taskbar b{display:block;font-size:18px;font-weight:600}.demo-taskbar small{display:block;font-size:12px;margin-top:5px;line-height:1.5;color:#b0a9ae}
+.demo-workspace{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(290px,1fr);gap:22px;align-items:start}
+.demo-stage-card,.demo-guide{border:1px solid var(--demo-border);border-radius:27px;background:#fbf3f1f0;overflow:hidden;box-shadow:0 14px 35px #b0a9ae12}
+.demo-stage-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:23px 24px 17px}.demo-stage-head h2,.demo-guide h2{margin:5px 0;font-size:24px}.demo-kicker{font-size:12px;letter-spacing:.08em;color:#b0a9ae}
+#demoState{border:1px solid #d3dceb;background:#f5ecea;border-radius:30px;padding:7px 12px;font-size:12px;white-space:nowrap}
+.demo-viewport{position:relative;height:520px;isolation:isolate;background:radial-gradient(ellipse at 50% 25%,#f5ecea 0,#f5ecea 65%,#f5ecea 100%);margin:0 14px;border-radius:20px;overflow:hidden}
+.demo-viewport canvas{display:block;width:100%;height:100%;touch-action:none}
+#demoLoading{position:absolute;inset:0;display:grid;place-content:center;color:#655b60;z-index:3;background:#f5ecea}#demoLoading[hidden]{display:none}
+.demo-camera{position:absolute;top:14px;left:14px;right:14px;display:flex;flex-wrap:wrap;gap:5px;pointer-events:none}
+.demo-camera button{pointer-events:auto;border:1px solid #d3dceb;border-radius:11px;background:#f5eceadc;padding:6px 10px;font-size:12px!important}.demo-camera button[aria-pressed=true]{background:#f5ecea;border-color:#dcd4ec}
+.demo-caption{position:absolute;bottom:17px;left:50%;transform:translateX(-50%);font-size:13px;border:1px solid #d3dceb;border-radius:30px;padding:8px 18px;white-space:nowrap;background:#f5eceaed;pointer-events:none}
+.demo-transport{padding:18px 22px 10px;display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+#postureDemo .demo-primary{background:#f5ecea;border:1px solid #dcd4ec;color:#655b60;box-shadow:0 3px 10px #b0a9ae20}
+.demo-transport button,.demo-bubble-actions button,.demo-next button{padding:10px 14px;border:1px solid #d3dceb;border-radius:13px;background:#fbf3f1;font-size:14px!important}
+.demo-transport label{font-size:12px;margin-left:auto}.demo-transport select{border:1px solid #d3dceb;border-radius:9px;padding:5px;background:#f5ecea}.demo-transport output{font-size:12px;font-variant-numeric:tabular-nums;min-width:78px;text-align:right}
+#demoTimeline{display:block;width:calc(100% - 44px);margin:4px 22px;accent-color:#b0a9ae;height:20px}.demo-timeline-note{font-size:12px;margin:8px 22px 18px;color:#b0a9ae}
+.demo-guide{padding:24px}.demo-guide-heading{margin-bottom:20px}.demo-voice{display:flex;align-items:center;gap:8px;font-size:13px;margin-top:13px}.demo-voice input{accent-color:#b0a9ae}
+.demo-bubble{position:relative;border:1px solid #d3dceb;border-radius:24px 24px 24px 5px;background:#f5ecea;padding:23px 20px;box-shadow:0 9px 26px #dcd4ec24;min-height:230px}
+.demo-bubble:before{content:'';position:absolute;left:-12px;top:45px;border-top:10px solid transparent;border-bottom:10px solid transparent;border-right:12px solid #d3dceb}.demo-bubble:after{content:'';position:absolute;left:-10px;top:46px;border-top:9px solid transparent;border-bottom:9px solid transparent;border-right:11px solid #fbf3f1}
+.demo-bubble-tag{font-size:12px;letter-spacing:.04em;color:#b0a9ae}.demo-bubble h3{font-size:21px;line-height:1.5;margin:12px 0}.demo-bubble p{font-size:16px;line-height:1.9;margin:0 0 18px}.demo-bubble-actions{display:flex;flex-wrap:wrap;gap:8px}.demo-voice-note{font-size:11px;display:block;margin-top:13px;color:#b0a9ae;line-height:1.5}
+.demo-chapters{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:8px}.demo-chapters button{width:100%;border:1px solid transparent;background:transparent;display:flex;align-items:center;gap:10px;text-align:left;border-radius:14px;padding:11px 8px}.demo-chapters span{font-size:12px;color:#b0a9ae;border:1px solid #d3dceb;width:28px;height:28px;border-radius:50%;display:grid;place-content:center;flex:none}.demo-chapters b{font-size:13px;font-weight:400;line-height:1.5}.demo-chapters small{font-size:11px;margin-left:auto;color:#b0a9ae}.demo-chapters button[aria-current=true]{background:#f5ecea;border-color:#d3dceb}.demo-chapters .seen span{background:#f5ecea;color:#655b60}
+.demo-next{border-top:1px solid #f5ecea;margin-top:22px;padding-top:16px}.demo-next p{font-size:13px;color:#b0a9ae}.demo-next button{width:100%}
+@media(min-width:1450px){.demo-taskbar{grid-template-columns:repeat(6,minmax(0,1fr))}.demo-taskbar button{display:block;padding:15px 12px}.demo-taskbar i{display:block;margin-bottom:8px;text-align:left}.demo-taskbar small{font-size:11px}.demo-viewport{height:540px}}
+#postureDemo[data-teaching=true] .demo-bubble{animation:demo-bubble-in .45s ease-out}
+@keyframes demo-bubble-in{from{opacity:.25;transform:translateX(10px) scale(.98)}to{opacity:1;transform:none}}
+@media(max-width:1100px){.demo-workspace{grid-template-columns:1fr}.demo-guide{display:grid;grid-template-columns:1fr 1fr;gap:16px}.demo-guide-heading{grid-column:1/-1;margin:0}.demo-next{grid-column:1/-1}.demo-viewport{height:480px}.demo-chapters{margin:0}}
+@media(max-width:600px){.demo-taskbar{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.demo-taskbar button{padding:12px 9px;gap:6px}.demo-taskbar i{font-size:23px;width:24px}.demo-taskbar b{font-size:15px}.demo-taskbar small{font-size:10px}.demo-stage-head{padding:18px 15px}.demo-stage-head h2{font-size:21px}#demoState{font-size:10px;padding:5px 8px}.demo-viewport{height:380px;margin:0 8px}.demo-guide{display:block;padding:18px}.demo-bubble{margin-top:16px}.demo-chapters{margin-top:18px}.demo-transport{padding:14px 12px}.demo-transport label{margin-left:0}.demo-transport output{margin-left:auto}.demo-camera{left:8px;right:8px;top:8px}.demo-camera button{padding:6px 8px}}
+@media(prefers-reduced-motion:reduce){.demo-taskbar button{transition:none}.demo-taskbar button:hover{transform:none}#postureDemo .demo-bubble{animation:none}}
+/* The speaker lives in the scene; its bubble follows the projected mouth. */
+#postureDemo .demo-workspace{grid-template-columns:minmax(0,1fr) 260px}
+#postureDemo .demo-viewport{height:610px}
+#postureDemo .demo-viewport .demo-bubble{position:absolute;z-index:6;width:250px;box-sizing:border-box;min-height:0;margin:0;padding:16px;border-radius:20px;animation:none}
+#postureDemo .demo-bubble[hidden]{display:none}
+#postureDemo .demo-viewport .demo-bubble:before,#postureDemo .demo-viewport .demo-bubble:after{display:none}
+#postureDemo .demo-viewport .demo-bubble h3{font-size:17px;margin:7px 0;line-height:1.5}
+#postureDemo .demo-viewport .demo-bubble p{font-size:14px;line-height:1.7;margin-bottom:12px}
+#postureDemo .demo-bubble-actions button{font-size:12px!important;padding:8px 10px}
+.demo-speech-tail{position:absolute;inset:0;width:100%;height:100%;z-index:7;pointer-events:none;overflow:visible}
+.demo-speech-tail path{fill:#fbf3f1;stroke:#d3dceb;stroke-width:1.5;stroke-linejoin:round}
+.demo-guide-intro{font-size:14px;line-height:1.9;color:#655b60;margin:0}
+@media(max-width:1100px){#postureDemo .demo-workspace{grid-template-columns:1fr}.demo-guide-intro{grid-column:1/-1}}
+@media(max-width:600px){#postureDemo .demo-viewport{height:650px}#postureDemo .demo-viewport .demo-bubble{width:calc(100% - 24px);max-width:280px;padding:13px}#postureDemo .demo-viewport .demo-bubble h3{font-size:16px}#postureDemo .demo-viewport .demo-bubble p{font-size:13px}}

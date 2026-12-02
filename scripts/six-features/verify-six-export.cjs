@@ -1,0 +1,8 @@
+
+const{chromium}=require(process.env.HV_PLAYWRIGHT_MODULE||'playwright'),assert=require('assert/strict'),fs=require('fs');
+(async()=>{const b=await chromium.launch({channel:'chrome'});try{const p=await b.newPage({viewport:{width:1400,height:1000}});const evidence=JSON.parse(fs.readFileSync(__dirname+'/six-real-qa.json','utf8'));
+await p.goto(process.env.HV_BASE_URL||'http://localhost:8080/HealthVerse_Submission/public/index.jsp');await p.evaluate(v=>localStorage.setItem('healthverse.learning.attempts.v1',JSON.stringify([{id:'export-test',createdAt:Date.now(),source:{id:'workspace-model-example',name:'测试原片',time:12.37},verification:v,action:'UI导出删除验收',feeling:'还不确定'}])),evidence.verification);
+await p.reload();await p.locator('.nav-item[data-view=memory]').click();const downloaded=p.waitForEvent('download');await p.locator('#exportBtn').click();const download=await downloaded;const payload=JSON.parse(fs.readFileSync(await download.path(),'utf8'));assert.equal(payload.learningAttempts.length,1);assert.equal(payload.learningAttempts[0].verification.observed,evidence.verification.observed);
+await p.locator('#clearMemory').click();await p.locator('[data-modal-action=delete-memory]').click();await p.waitForFunction(()=>!localStorage.getItem('healthverse.learning.attempts.v1'));assert.equal(await p.locator('.hv-attempt-card').count(),0);
+console.log('PASS export includes attempts; existing clear-all removes attempts and updates UI');fs.writeFileSync(__dirname+'/six-export-qa.json',JSON.stringify({test:'UI export and delete fixture reuses actual analysis metadata',observed:payload.learningAttempts[0].verification.observed,checks:['export','clearAll']},null,2));}finally{await b.close();}})().catch(e=>{console.error(e);process.exitCode=1});
+

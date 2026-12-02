@@ -6,6 +6,14 @@
          metadata-complete="true">
 
     <display-name>HealthVerse</display-name>
+    <servlet>
+        <servlet-name>DemoVideo</servlet-name>
+        <servlet-class>com.example.healthverse.controller.DemoVideoServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>DemoVideo</servlet-name>
+        <url-pattern>/demo/workspace.mp4</url-pattern>
+    </servlet-mapping>
 
     <servlet>
         <servlet-name>AgentServlet</servlet-name>

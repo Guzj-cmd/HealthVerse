@@ -1,0 +1,29 @@
+{
+  "checks": [
+    {
+      "task": "computer",
+      "src": "http://localhost:8080/HealthVerse_Submission/assets/audio/fairy/lesson-5be3367803ae.wav",
+      "duration": 5.28,
+      "rate": 1,
+      "playing": true,
+      "live": 1
+    },
+    {
+      "task": "reading",
+      "src": "http://localhost:8080/HealthVerse_Submission/assets/audio/fairy/lesson-eddcbccc6bcc.wav",
+      "duration": 5.76,
+      "rate": 1,
+      "playing": true,
+      "live": 1
+    },
+    {
+      "task": "writing",
+      "src": "http://localhost:8080/HealthVerse_Submission/assets/audio/fairy/lesson-358b6521a686.wav",
+      "duration": 7.04,
+      "rate": 1,
+      "playing": true,
+      "live": 1
+    }
+  ],
+  "errors": []
+}

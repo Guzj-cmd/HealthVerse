@@ -1,0 +1,56 @@
+/* Local editor shell. The approved page background and typefaces are untouched. */
+[data-screen=studio] .pose-editor{display:grid;grid-template-columns:126px minmax(0,1fr) 230px;gap:0;align-items:stretch;border:1px solid #647580;border-radius:22px;overflow:hidden;background:#f5f5f0;box-shadow:0 16px 44px #455a6414}
+[data-screen=studio] .pose-editor .studio-card{border:0;border-radius:0;box-shadow:none;background:transparent;padding:14px}
+[data-screen=studio] .pose-editor .studio-card:first-of-type{padding:12px;min-width:0}
+[data-screen=studio] .pose-editor .lesson-controls{border-left:1px solid #647580;padding:22px 16px}
+[data-screen=studio] .pose-editor #studioObjectPicker{padding:14px 9px;margin:0;border-right:1px solid #647580;background:#f5f5f0}
+[data-screen=studio] .pose-editor .studio-picker-section{font-size:11px;margin:10px 8px}
+[data-screen=studio] .pose-editor .studio-picker-section::after{display:none}
+[data-screen=studio] .pose-editor .studio-object-buttons{display:flex;flex-direction:column;gap:4px}
+[data-screen=studio] .pose-editor .studio-object-buttons button{flex-direction:row;justify-content:flex-start;gap:10px;min-height:43px;padding:10px;border-radius:10px;background:transparent;font-size:12px}
+[data-screen=studio] .pose-editor .studio-object-buttons button svg{width:19px;height:19px;flex:none}
+[data-screen=studio] .pose-editor .studio-object-buttons button[aria-pressed=true]{background:#f5f5f0;border-color:#647580;box-shadow:none}
+[data-screen=studio] .pose-editor .studio-card header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:0 0 12px;gap:10px}
+[data-screen=studio] .pose-editor-tools{display:flex;align-items:center;justify-content:space-between;flex:1;gap:8px}
+[data-screen=studio] .pose-tool-group{display:flex;gap:3px}
+[data-screen=studio] .pose-editor-tools button,[data-screen=studio] .pose-editor #studioHistory button{border:0;padding:8px 10px;border-radius:9px;background:transparent;font-size:13px;color:#283c49;min-height:36px;white-space:nowrap}
+[data-screen=studio] .pose-editor-tools button[aria-pressed=true]{background:#f5f5f0;color:#283c49}
+[data-screen=studio] .pose-editor-tools button:hover,[data-screen=studio] .pose-editor #studioHistory button:hover{background:#f5f5f0}
+[data-screen=studio] .pose-editor #studioHistory{display:flex;gap:0;margin:0;padding:0}
+[data-screen=studio] .pose-editor #studioHistory button:disabled{opacity:.4}
+[data-screen=studio] .pose-editor #studioViews{order:3;flex:1;justify-content:center;background:transparent;padding:0}
+[data-screen=studio] .pose-editor #studioScene{height:clamp(440px,65vh,740px);border:0;border-radius:14px}
+[data-screen=studio] .pose-editor .studio-selection-name{max-width:calc(100% - 24px);font-size:12px;left:12px;top:12px}
+[data-screen=studio] .pose-inspector-heading>span{font-size:11px;letter-spacing:.12em;color:#283c49}
+[data-screen=studio] .pose-inspector-heading h2{font-size:22px;margin:8px 0;color:#283c49}
+[data-screen=studio] .pose-inspector-heading p{font-size:11px;line-height:1.7;color:#283c49;margin:0 0 24px}
+[data-screen=studio] .pose-editor #studioPart{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;padding:0;min-height:0}
+[data-screen=studio] #studioDirectionChips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 20px}
+[data-screen=studio] #studioDirectionChips button{font:inherit;font-size:12px;border:1px solid #647580;border-radius:9px;padding:9px 12px;background:#f5f5f0;color:#283c49}
+[data-screen=studio] #studioDirectionChips button[aria-pressed=true]{background:#f5f5f0;border-color:#647580;color:#283c49}
+[data-screen=studio] #studioDirectionChips button[hidden]{display:none}
+[data-screen=studio] .pose-editor #studioValue{font-size:20px}
+[data-screen=studio] .pose-editor #studioComparison{justify-content:center;margin:8px 0 0;gap:8px}
+[data-screen=studio] .pose-editor #studioComparison button{font-size:11px}
+[data-screen=studio] .pose-editor .lesson-result{margin-top:30px}
+[data-screen=studio] .pose-editor.objects-collapsed{grid-template-columns:minmax(0,1fr) 230px}
+[data-screen=studio] .pose-editor.objects-collapsed #studioObjectPicker{display:none}
+[data-screen=studio] .pose-editor.editor-expanded{position:fixed;inset:22px;z-index:90;background:#f5f5f0;box-shadow:0 0 0 30px #455a6414;grid-template-rows:minmax(0,1fr)}
+[data-screen=studio] .pose-editor.editor-expanded #studioScene{height:calc(100dvh - 190px)}
+[data-screen=studio] .pose-editor.editor-expanded .studio-card{overflow:auto}
+[data-screen=studio] #studioScene .studio-selection-point{width:98px!important;height:98px!important;background:transparent!important;border:0!important;box-shadow:none!important;touch-action:none;cursor:ns-resize;outline-offset:3px}
+[data-screen=studio] .studio-selection-point svg{display:block;width:100%;height:100%;fill:none;stroke:#283c49;stroke-width:2;filter:drop-shadow(0 1px 1px #fff)}
+[data-screen=studio] .studio-selection-point .handle-shadow{stroke:#283c49;stroke-width:6;opacity:.9}
+[data-screen=studio] .studio-selection-point .handle-grip{fill:#283c49;stroke-width:2.5}
+[data-screen=studio] .studio-selection-point:hover svg,[data-screen=studio] .studio-selection-point[data-dragging=true] svg{stroke:#283c49}
+[data-screen=studio] #studioScene[data-tool=orbit] .studio-selection-point{display:none}
+@media(max-width:1150px){[data-screen=studio] .pose-editor{grid-template-columns:94px minmax(0,1fr) 210px}[data-screen=studio] .pose-editor .studio-object-buttons button{gap:6px;padding:8px 4px;font-size:11px}[data-screen=studio] .pose-editor #studioViews{flex-basis:100%}[data-screen=studio] .pose-editor #studioHistory button{font-size:11px;padding:7px}}
+@media(max-width:850px){[data-screen=studio] .pose-editor{grid-template-columns:90px minmax(0,1fr)}[data-screen=studio] .pose-editor .lesson-controls{grid-column:1/-1;border-left:0;border-top:1px solid #647580;display:grid;grid-template-columns:1fr 1fr;gap:10px 20px}[data-screen=studio] .pose-inspector-heading{grid-column:1/-1}[data-screen=studio] .pose-inspector-heading p{margin-bottom:0}[data-screen=studio] .pose-editor .lesson-controls>label{margin:0}[data-screen=studio] .pose-editor .lesson-result{grid-column:1/-1;margin-top:0}[data-screen=studio] .pose-editor.objects-collapsed{grid-template-columns:1fr}[data-screen=studio] .pose-editor .studio-card header{flex-direction:row}[data-screen=studio] .pose-editor #studioViews button{padding:7px;font-size:11px}[data-screen=studio] .pose-editor #studioViews .studio-cutaway{font-size:10px;margin-left:3px}[data-screen=studio] .pose-editor.editor-expanded{inset:8px;overflow:auto;grid-template-rows:auto;grid-template-columns:90px minmax(0,1fr)}[data-screen=studio] .pose-editor.editor-expanded.objects-collapsed{grid-template-columns:1fr}[data-screen=studio] .pose-editor.editor-expanded #studioScene{height:55dvh}}
+@media(max-width:500px){[data-screen=studio] .pose-editor{grid-template-columns:63px minmax(0,1fr)}[data-screen=studio] .pose-editor .studio-object-buttons button{flex-direction:column;gap:3px;min-height:50px;font-size:10px}[data-screen=studio] .pose-editor #studioObjectPicker{padding:8px 4px}[data-screen=studio] .pose-editor .studio-picker-section{font-size:9px;margin:9px 0;text-align:center}[data-screen=studio] .pose-editor .studio-card:first-of-type{padding:7px}[data-screen=studio] .pose-editor-tools button{font-size:11px;padding:6px}[data-screen=studio] .pose-editor #studioScene{height:430px}[data-screen=studio] .pose-editor .studio-selection-name{font-size:10px;padding:6px 8px}[data-screen=studio] .pose-editor #studioViews{flex-wrap:wrap}[data-screen=studio] .pose-editor .lesson-controls{padding:16px;display:block}[data-screen=studio] .pose-editor .lesson-result{margin-top:20px}[data-screen=studio] .pose-editor .studio-range{margin:20px 0}}
+
+/* Keep editing actions legible and separate from camera presets. */
+[data-screen=studio] .pose-editor-tools{flex:1 1 auto}
+[data-screen=studio] .pose-editor-tools button{font-size:14px;min-height:42px;padding:9px 12px}
+[data-screen=studio] .pose-editor #studioViews{flex-basis:100%;justify-content:flex-start}
+[data-screen=studio] .pose-editor .pose-inspector-heading p{font-size:12px;color:#283c49}
+@media(max-width:500px){[data-screen=studio] .pose-editor-tools{flex-wrap:wrap}[data-screen=studio] .pose-editor-tools button{font-size:11px;padding:7px;min-height:36px}}

@@ -1,0 +1,17 @@
+{
+  "messages": [
+    "方向反了，往回调一点。",
+    "方向反了，往回调一点。",
+    "方向反了，往回调一点。"
+  ],
+  "checks": [
+    "everyWrongClick",
+    "improvingStepNotWrong",
+    "repeatedRangeLimit",
+    "repeatedCollision",
+    "technicalTextRemoved",
+    "sourceTechnicalTextRemoved",
+    "emptyClickGuidance"
+  ],
+  "errors": []
+}

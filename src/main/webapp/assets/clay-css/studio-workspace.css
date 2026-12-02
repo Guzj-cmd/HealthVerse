@@ -1,0 +1,70 @@
+/* The practice workspace only; preserve the shared background and font family. */
+[data-screen=studio] .screen-head{margin-bottom:18px}
+[data-screen=studio] .studio-layout{grid-template-columns:minmax(0,1fr) 310px;gap:20px;align-items:start}
+[data-screen=studio] .studio-card{padding:20px;border:1px solid #f5eceaed;border-radius:24px;background:#f5eceaf5;box-shadow:0 14px 40px #655b6014,0 1px 0 #f5ecea inset}
+[data-screen=studio] .studio-card:first-child{padding:18px 18px 12px}
+[data-screen=studio] .studio-card header{padding:0 4px 12px;gap:12px}
+[data-screen=studio] .studio-card header h2{margin:0;font-size:17px;font-weight:600;letter-spacing:.04em}
+[data-screen=studio] #studioViews{gap:2px;background:#f5ecea;padding:4px;border-radius:12px}
+[data-screen=studio] #studioViews button{border:0;background:transparent;padding:7px 11px;border-radius:9px;font-size:13px;color:#b0a9ae}
+[data-screen=studio] #studioViews button[aria-pressed=true]{background:#f5ecea;color:#655b60;box-shadow:0 2px 7px #b0a9ae2b}
+[data-screen=studio] #studioViews .studio-cutaway{margin:0 4px 0 10px;font-size:12px;gap:5px;color:#b0a9ae}
+[data-screen=studio] #studioCutaway{accent-color:#b0a9ae;width:14px;height:14px}
+[data-screen=studio] #studioScene{height:clamp(430px,62vh,700px);margin:0;border:1px solid #f5ecea;border-radius:18px}
+[data-screen=studio] .studio-selection-name{left:16px;top:16px;font-size:12px;border:1px solid #f5eceaeb;background:#f5eceae8;box-shadow:0 4px 15px #655b601a;border-radius:30px;padding:8px 14px;color:#655b60;max-width:calc(100% - 32px)}
+[data-screen=studio] #studioScene .studio-selection-point{border-radius:50%!important;border:2px solid #f5ecea;box-shadow:0 0 0 3px #dcd4ec77,0 3px 12px #655b6033}
+[data-screen=studio] #studioComparison{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:12px;padding:4px}
+[data-screen=studio] #studioComparison>.studio-actions{padding:3px;border-radius:10px;background:#f5ecea;gap:2px}
+[data-screen=studio] #studioComparison button{border:0;background:transparent;color:#655b60;border-radius:8px;padding:7px 10px;font-size:12px;min-height:34px}
+[data-screen=studio] #studioComparison button[aria-pressed=true]{background:#f5ecea;color:#655b60;box-shadow:0 2px 5px #b0a9ae20}
+[data-screen=studio] #studioComparison button:disabled{opacity:.38;cursor:default}
+[data-screen=studio] #studioCompareStatus{flex-basis:100%;font-size:12px;margin:0}
+[data-screen=studio] .lesson-controls{padding:24px 20px}
+[data-screen=studio] .lesson-controls>h2:first-child{font-size:18px;margin:0 0 20px;font-weight:600}
+[data-screen=studio] .studio-object-picker{margin:0 0 22px}
+[data-screen=studio] .studio-object-picker>p{display:none}
+[data-screen=studio] .studio-picker-section{display:flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.08em;color:#b0a9ae;margin:16px 0 9px}
+[data-screen=studio] .studio-picker-section::after{content:"";height:1px;background:#f5ecea;flex:1}
+[data-screen=studio] .studio-object-buttons{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:0}
+[data-screen=studio] .studio-object-buttons button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-height:70px;padding:10px 3px;border:1px solid transparent;border-radius:13px;background:#f5ecea;color:#b0a9ae;font-size:12px;transition:transform .18s,background .18s,box-shadow .18s}
+[data-screen=studio] .studio-object-buttons button svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+[data-screen=studio] .studio-object-buttons button:hover{transform:translateY(-2px);background:#f5ecea;box-shadow:0 4px 10px #b0a9ae15}
+[data-screen=studio] .studio-object-buttons button[aria-pressed=true]{background:linear-gradient(145deg,#f5ecea,#f5ecea);border:1px solid #d3dceb;color:#655b60;box-shadow:0 3px 10px #b0a9ae20}
+[data-screen=studio] .studio-object-buttons button[aria-pressed=true]::after{content:"";position:absolute;top:8px;right:8px;width:5px;height:5px;border-radius:50%;background:#b0a9ae}
+[data-screen=studio] .lesson-controls>label[for=studioPart]{font-size:11px;letter-spacing:.08em;color:#b0a9ae;margin:18px 0 9px}
+[data-screen=studio] #studioPart{appearance:none;background:#f5ecea url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%23678dc6' stroke-width='1.5'/%3E%3C/svg%3E") right 12px center/16px no-repeat;border:1px solid #f5ecea;border-radius:12px;padding:12px 34px 12px 12px;font-size:14px;min-height:44px;color:#655b60}
+[data-screen=studio] #studioAxis{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+[data-screen=studio] .studio-range{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;margin:20px 0 12px;align-items:center}
+[data-screen=studio] #studioRange{width:100%;min-width:0;accent-color:#b0a9ae;height:20px;cursor:pointer}
+[data-screen=studio] #studioRange{appearance:none;-webkit-appearance:none;height:6px;border:0;border-radius:8px;background:linear-gradient(to right,#dcd4ec 0 var(--range-progress,50%),#f5ecea var(--range-progress,50%) 100%)}
+[data-screen=studio] #studioRange::-webkit-slider-runnable-track{height:6px;background:transparent;border:0;border-radius:8px}
+[data-screen=studio] #studioRange::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:18px;height:18px;margin-top:-6px;border:3px solid #f5ecea;border-radius:50%;background:#b0a9ae;box-shadow:0 2px 7px #b0a9ae33}
+[data-screen=studio] #studioRange::-moz-range-track{height:6px;border:0;background:transparent}
+[data-screen=studio] #studioRange::-moz-range-thumb{width:13px;height:13px;border:3px solid #f5ecea;border-radius:50%;background:#b0a9ae;box-shadow:0 2px 7px #b0a9ae33}
+[data-screen=studio] #studioRange:focus-visible{outline:2px solid #d3dceb;outline-offset:7px}
+[data-screen=studio] #studioValue{font-size:17px;font-variant-numeric:tabular-nums;color:#655b60;min-width:55px;text-align:right}
+[data-screen=studio] .studio-fine-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0}
+[data-screen=studio] .studio-fine-actions button{display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid #f5ecea;border-radius:11px;background:#f5ecea;font-size:13px;min-height:40px;padding:8px;color:#b0a9ae}
+[data-screen=studio] .studio-fine-actions .fine-symbol{font-size:21px;line-height:1}
+[data-screen=studio] #studioReset{display:none}
+[data-screen=studio] .lesson-result{margin-top:22px;padding-top:18px;border-top:1px solid #f5ecea}
+[data-screen=studio] .lesson-result>.studio-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+[data-screen=studio] .lesson-result button{min-height:40px;font-size:12px;border-radius:11px;padding:8px 6px;border:1px solid transparent;color:#b0a9ae;background:transparent}
+[data-screen=studio] #lessonSubmit{grid-column:1/-1;min-height:46px;font-size:14px;background:linear-gradient(115deg,#f5ecea,#d3dceb);border-color:#d3dceb;color:#655b60;box-shadow:0 5px 12px #b0a9ae1a}
+[data-screen=studio] .studio-lesson{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 20px;margin:0 0 20px;padding:18px 24px;border:1px solid #f5eceadf;border-radius:20px;background:#f5eceaf0;box-shadow:0 6px 20px #b0a9ae0c}
+[data-screen=studio] .lesson-heading{display:contents}
+[data-screen=studio] .lesson-heading>div>span{font-size:10px;letter-spacing:.12em;color:#b0a9ae}
+[data-screen=studio] .lesson-heading h2{font-size:20px;margin:4px 0;color:#655b60}
+[data-screen=studio] .lesson-heading label{font-size:11px;color:#b0a9ae;grid-column:2;grid-row:1/3;align-self:center;gap:6px;min-width:210px}
+[data-screen=studio] #lessonSelect{min-width:0;min-height:40px;border-color:#f5ecea;border-radius:10px;font-size:13px;padding:8px 10px;color:#655b60}
+[data-screen=studio] #lessonPrompt{margin:0;font-size:13px;color:#b0a9ae;line-height:1.7;max-width:800px;grid-column:1}
+[data-screen=studio] .lesson-footer{grid-column:1/-1;margin-top:6px;gap:12px}
+[data-screen=studio] #lessonSteps{border-radius:20px;padding:5px 11px;font-size:12px;background:#f5ecea;color:#b0a9ae;font-weight:400}
+[data-screen=studio] .lesson-footer>span{font-size:10px;color:#b0a9ae}
+[data-screen=studio] button:focus-visible,[data-screen=studio] select:focus-visible{outline:2px solid #b0a9ae;outline-offset:3px}
+@media(min-width:1600px){[data-screen=studio] .studio-layout{grid-template-columns:minmax(0,1fr) 350px}[data-screen=studio] .studio-object-buttons button{min-height:80px}}
+@media(max-width:1100px){[data-screen=studio] .studio-layout{grid-template-columns:minmax(0,1fr) 280px;gap:14px}[data-screen=studio] .studio-card header{align-items:flex-start}[data-screen=studio] .lesson-controls{padding:20px 15px}}
+@media(max-width:850px){[data-screen=studio] .studio-layout{grid-template-columns:1fr}[data-screen=studio] #studioScene{height:460px}[data-screen=studio] .studio-lesson{grid-template-columns:1fr}[data-screen=studio] .lesson-heading label{grid-row:auto;grid-column:1}[data-screen=studio] .studio-object-buttons button{min-height:70px}[data-screen=studio] .lesson-controls{padding:22px}[data-screen=studio] .studio-card header{flex-direction:column}}
+@media(max-width:500px){[data-screen=studio] .studio-card:first-child{padding:12px}[data-screen=studio] #studioScene{height:380px}[data-screen=studio] #studioViews{flex-wrap:wrap}[data-screen=studio] .studio-lesson{padding:18px}[data-screen=studio] .lesson-footer>span{display:none}}
+@media(prefers-reduced-motion:reduce){[data-screen=studio] .studio-object-buttons button{transition:none}}
+@media(max-width:500px){body:has([data-screen=studio].active) .brandline #crumb,body:has([data-screen=studio].active) .brandline>b{display:none}body:has([data-screen=studio].active) .brandline{white-space:nowrap;flex-shrink:0}}

@@ -1,0 +1,23 @@
+{
+  "source": "independent public test clip; not clinical improvement evidence",
+  "verification": {
+    "id": "399c963b46556a7a2aa2bbe01febec33",
+    "name": "kitchen-transfer-5s.mp4",
+    "observed": 101,
+    "total": 150,
+    "duration": 5,
+    "firstTime": 0,
+    "issueLabel": "TLL",
+    "issueShare": "62%",
+    "completedAt": 1795831408256
+  },
+  "checks": [
+    "realVideoDecodeAndInference",
+    "confirmationRequired",
+    "saved",
+    "reloadPersisted",
+    "exactReturn12.37",
+    "delete"
+  ],
+  "errors": []
+}

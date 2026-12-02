@@ -1,0 +1,217 @@
+{
+  "starts": {
+    "screen": {
+      "values": {
+        "neck": 26,
+        "trunk": 0,
+        "lean": 0,
+        "LElbow": 100,
+        "RElbow": 100,
+        "LKnee": 95,
+        "RKnee": 95,
+        "seat": 32,
+        "chairX": 0,
+        "chairZ": 0,
+        "deskX": 0,
+        "screenX": 0,
+        "screenZ": 0,
+        "back": 0,
+        "desk": 60.9,
+        "deskDistance": 55,
+        "screen": -17,
+        "sourceBlend": 0
+      },
+      "verdict": "参考姿势有 2 处可调整",
+      "notes": [
+        "颈部前倾约 26°。从侧面核对头与躯干的相对位置。",
+        "键盘离双手较远。缩短桌椅间距，再观察是否需要伸手前探。"
+      ]
+    },
+    "reach": {
+      "values": {
+        "neck": 0,
+        "trunk": 0,
+        "lean": 0,
+        "LElbow": 100,
+        "RElbow": 100,
+        "LKnee": 95,
+        "RKnee": 95,
+        "seat": 32,
+        "chairX": 0,
+        "chairZ": 0,
+        "deskX": 0,
+        "screenX": 0,
+        "screenZ": 0,
+        "back": 0,
+        "desk": 60.9,
+        "deskDistance": 83,
+        "screen": -7,
+        "sourceBlend": 0
+      },
+      "verdict": "参考姿势有 1 处可调整",
+      "notes": [
+        "键盘离双手较远。缩短桌椅间距，再观察是否需要伸手前探。"
+      ]
+    },
+    "align": {
+      "values": {
+        "neck": 0,
+        "trunk": 0,
+        "lean": 16,
+        "LElbow": 100,
+        "RElbow": 100,
+        "LKnee": 95,
+        "RKnee": 95,
+        "seat": 32,
+        "chairX": 0,
+        "chairZ": 0,
+        "deskX": 28,
+        "screenX": 0,
+        "screenZ": 0,
+        "back": 0,
+        "desk": 60.9,
+        "deskDistance": 55,
+        "screen": -7,
+        "sourceBlend": 0
+      },
+      "verdict": "参考姿势有 4 处可调整",
+      "notes": [
+        "躯干偏离参考位置。试着减小倾角，让背部靠近椅背。",
+        "右脚前掌离地，试着调整脚部支撑。",
+        "键盘偏离身体正前方。左右移动桌子或椅子，让身体与工作区对齐。",
+        "键盘离双手较远。缩短桌椅间距，再观察是否需要伸手前探。"
+      ]
+    },
+    "feet": {
+      "values": {
+        "neck": 0,
+        "trunk": 0,
+        "lean": 0,
+        "LElbow": 100,
+        "RElbow": 100,
+        "LKnee": 95,
+        "RKnee": 95,
+        "seat": 40,
+        "chairX": 0,
+        "chairZ": 0,
+        "deskX": 0,
+        "screenX": 0,
+        "screenZ": 0,
+        "back": 0,
+        "desk": 68.9,
+        "deskDistance": 55,
+        "screen": -7,
+        "sourceBlend": 0
+      },
+      "verdict": "参考姿势有 3 处可调整",
+      "notes": [
+        "左脚前掌离地，试着调整脚部支撑。",
+        "右脚前掌离地，试着调整脚部支撑。",
+        "键盘离双手较远。缩短桌椅间距，再观察是否需要伸手前探。"
+      ]
+    }
+  },
+  "results": [
+    {
+      "id": "screen",
+      "feedback": "本关完成！你用了 2 步，解决了本关问题，也没有引入新的支撑或碰撞问题。可以查看调整前后，比较自己的做法。",
+      "checks": "已满足 · 头颈不必持续勉强前俯\n已满足 · 屏幕与眼睛的相对高度合适\n已满足 · 人体与家具保持实体边界",
+      "values": {
+        "neck": 0,
+        "trunk": 0,
+        "lean": 0,
+        "LElbow": 100,
+        "RElbow": 100,
+        "LKnee": 95,
+        "RKnee": 95,
+        "seat": 32,
+        "chairX": 0,
+        "chairZ": 0,
+        "deskX": 0,
+        "screenX": 0,
+        "screenZ": 0,
+        "back": 0,
+        "desk": 60.9,
+        "deskDistance": 55,
+        "screen": -1,
+        "sourceBlend": 0
+      }
+    },
+    {
+      "id": "reach",
+      "feedback": "本关完成！你用了 1 步，解决了本关问题，也没有引入新的支撑或碰撞问题。可以查看调整前后，比较自己的做法。",
+      "checks": "已满足 · 键盘在方便够到的位置\n已满足 · 人体与家具保持实体边界",
+      "values": {
+        "neck": 0,
+        "trunk": 0,
+        "lean": 0,
+        "LElbow": 100,
+        "RElbow": 100,
+        "LKnee": 95,
+        "RKnee": 95,
+        "seat": 32,
+        "chairX": 0,
+        "chairZ": 0,
+        "deskX": 0,
+        "screenX": 0,
+        "screenZ": 0,
+        "back": 0,
+        "desk": 60.9,
+        "deskDistance": 55,
+        "screen": -7,
+        "sourceBlend": 0
+      }
+    },
+    {
+      "id": "align",
+      "feedback": "本关完成！你用了 2 步，解决了本关问题，也没有引入新的支撑或碰撞问题。可以查看调整前后，比较自己的做法。",
+      "checks": "已满足 · 躯干没有明显侧倾\n已满足 · 工作区接近身体正前方\n已满足 · 人体与家具保持实体边界",
+      "values": {
+        "neck": 0,
+        "trunk": 0,
+        "lean": 0,
+        "LElbow": 100,
+        "RElbow": 100,
+        "LKnee": 95,
+        "RKnee": 95,
+        "seat": 32,
+        "chairX": 0,
+        "chairZ": 0,
+        "deskX": 0,
+        "screenX": 0,
+        "screenZ": 0,
+        "back": 0,
+        "desk": 60.9,
+        "deskDistance": 55,
+        "screen": -7,
+        "sourceBlend": 0
+      }
+    },
+    {
+      "id": "feet",
+      "feedback": "本关完成！你用了 2 步，解决了本关问题，也没有引入新的支撑或碰撞问题。可以查看调整前后，比较自己的做法。",
+      "checks": "已满足 · 双脚获得支撑\n已满足 · 桌面与手肘的高度相协调\n已满足 · 人体与家具保持实体边界",
+      "values": {
+        "neck": 0,
+        "trunk": 0,
+        "lean": 0,
+        "LElbow": 100,
+        "RElbow": 100,
+        "LKnee": 95,
+        "RKnee": 95,
+        "seat": 32,
+        "chairX": 0,
+        "chairZ": 0,
+        "deskX": 0,
+        "screenX": 0,
+        "screenZ": 0,
+        "back": 0,
+        "desk": 60.9,
+        "deskDistance": 55,
+        "screen": -7,
+        "sourceBlend": 0
+      }
+    }
+  ],
+  "errors": []
+}

@@ -102,17 +102,17 @@ function initialize() {
     room.add(human); modelStatus.textContent='学生角色示意 · 非本人重建或身高测量';
     document.body.dataset.humanModel='loaded';
   },undefined,()=>{modelStatus.textContent='人体模型加载失败，请刷新重试';document.body.dataset.humanModel='error';});
-  const slots = ['#scenePlaceholder','.body-stage','#compareScene'].map((selector,index)=>{
-    const el=$(selector);el.classList.add('spatial-slot');
+  const slots = ['#scenePlaceholder','#compareScene'].map((selector,index)=>{
+    const el=$(selector); el.classList.add('spatial-slot');
     const cam=new THREE.PerspectiveCamera(38,1,.05,50);cam.position.set(4,3.2,5.5);
     const controls=new OrbitControls(cam,el);controls.target.set(0,.9,0);controls.enableDamping=true;controls.enableZoom=false;controls.enablePan=false;controls.minPolarAngle=.25;controls.maxPolarAngle=1.48;controls.update();
     const toolbar=document.createElement('div');toolbar.className='spatial-tools';
     toolbar.innerHTML='<span>拖动旋转 · 点选物体</span><button type="button" data-camera="human">人物细节</button><button type="button" data-camera="front">正面</button><button type="button" data-camera="side">侧面</button><button type="button" data-camera="top">俯视</button><button type="button" data-camera="reset">复位</button>';
     el.append(toolbar);
-    const hint=document.createElement('div');hint.className='spatial-hint';hint.textContent=index===1?'人体示意 · 校准数据来自真实输入':'概念空间 · 不是相机三维重建';el.append(hint);
+    const hint=document.createElement('div');hint.className='spatial-hint';hint.textContent='概念空间 · 不是相机三维重建';el.append(hint);
     let destination=null;
     toolbar.addEventListener('pointerdown',e=>e.stopPropagation());
-    toolbar.addEventListener('click',e=>{const k=e.target.dataset.camera;if(k){const hx=index===1?0:-1.45;controls.target.set(k==='human'?hx:0,k==='human'?1.35:.9,0);destination=new THREE.Vector3(...(k==='human'?[hx,1.65,2.5]:k==='front'?[0,2.1,6.2]:k==='side'?[6,2.4,0]:k==='top'?[0,7,1.9]:[4,3.2,5.5]));}});
+    toolbar.addEventListener('click',e=>{const k=e.target.dataset.camera;if(k){const hx=-1.45;controls.target.set(k==='human'?hx:0,k==='human'?1.35:.9,0);destination=new THREE.Vector3(...(k==='human'?[hx,1.65,2.5]:k==='front'?[0,2.1,6.2]:k==='side'?[6,2.4,0]:k==='top'?[0,7,1.9]:[4,3.2,5.5]));}});
     const ray=new THREE.Raycaster();let down;
     el.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY];destination=null;});
     el.addEventListener('pointerup',e=>{
@@ -140,12 +140,19 @@ function initialize() {
     const p=e.target.closest('.panel');if(activePanel&&activePanel!==p){activePanel.style.removeProperty('--tilt-x');activePanel.style.removeProperty('--tilt-y');}activePanel=p;
     if(p&&!paused&&!reduced.matches&&!e.target.closest('.spatial-slot,input,video')){const r=p.getBoundingClientRect();p.style.setProperty('--tilt-x',`${-(e.clientY-r.top-r.height/2)/r.height*1.5}deg`);p.style.setProperty('--tilt-y',`${(e.clientX-r.left-r.width/2)/r.width*1.5}deg`);}
   },{passive:true});
-  window.addEventListener('resize',()=>renderer.setSize(innerWidth,innerHeight));
+  let quietScreen='';
+  window.addEventListener('resize',()=>{renderer.setSize(innerWidth,innerHeight);quietScreen='';});
   renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();document.body.classList.remove('spatial-ready');modelStatus.textContent='3D 显示已暂停；刷新可恢复，真实输入仍可使用';});
+  const sceneViewer=document.querySelector('#denseScene');
   function frame(ms){
-    requestAnimationFrame(frame);if(document.hidden||ms-last<32)return;last=ms;
+    requestAnimationFrame(frame);if(document.hidden||sceneViewer?.open||ms-last<32)return;last=ms;
     const motion=!paused&&!reduced.matches;const time=ms*.0003;
     const current=$('.view.active')?.dataset.screen||'sense'; const target=screenTargets[current]||screenTargets.sense;
+    // The foreground lesson uses its own renderer. Keep the decorative room still during exercises.
+    if(current==='body'||current==='judgment'){
+      if(quietScreen===current)return;
+      quietScreen=current;
+    }else quietScreen='';
     camera.position.lerp(new THREE.Vector3(target[0]+(motion?pointer.x*.65:0),target[1]+(motion?-pointer.y*.3:0),target[2]),reduced.matches?1:.04);
     camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();camera.lookAt(0,0,-4);
     if(motion)floats.forEach((m,i)=>{m.position.y=m.userData.base.y+Math.sin(time+i)*.3;m.rotation.x=time*.2+i;m.rotation.y=time*.3;});
@@ -154,12 +161,11 @@ function initialize() {
       if(!slot.el.checkVisibility()||slot.el.closest('[hidden]'))return;
       const r=slot.el.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight||r.width===0)return;
       slot.update();slot.cam.aspect=r.width/r.height;slot.cam.updateProjectionMatrix();
-      furniture.visible=slot.index!==1;
-      if(human)human.position.x=slot.index===1?0:-1.45;
+      if(human)human.position.x=-1.45;
       const after=$('#compareScene').classList.contains('after');
-      const lift=slot.index===2&&after?Number($('#heightInput').value)*.018:0;
+      const lift=slot.index===1&&after?Number($('#heightInput').value)*.018:0;
       monitor.position.y=THREE.MathUtils.lerp(monitor.position.y,lift,reduced.matches?1:.18);
-      cup.position.x=slot.index===2&&after&&$('.plan-card.active')?.dataset.plan==='b' ? .82 : 1.1;
+      cup.position.x=slot.index===1&&after&&$('.plan-card.active')?.dataset.plan==='b' ? .82 : 1.1;
       handle.position.x=cup.position.x+.1;
       renderer.setScissorTest(true);renderer.setScissor(r.left,Math.max(0,innerHeight-r.bottom),r.width,Math.min(innerHeight,r.bottom)-Math.max(0,r.top));
       renderer.setViewport(r.left,innerHeight-r.bottom,r.width,r.height);renderer.clearDepth();renderer.render(room,slot.cam);

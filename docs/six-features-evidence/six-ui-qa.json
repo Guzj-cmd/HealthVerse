@@ -1,0 +1,17 @@
+{
+  "errors": [],
+  "before": 12.37,
+  "after": {
+    "same": true,
+    "t": 12.37,
+    "paused": true
+  },
+  "checks": [
+    "navigation3",
+    "taskFail",
+    "twoSolutions",
+    "undo",
+    "videoIdentityTime",
+    "journeyGates"
+  ]
+}

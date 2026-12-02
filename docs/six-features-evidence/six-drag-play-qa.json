@@ -1,0 +1,31 @@
+{
+  "drag": {
+    "before": {
+      "screenX": 22,
+      "screenZ": -24,
+      "screenHeight": 50,
+      "mouseX": 52,
+      "mouseZ": 16,
+      "chairX": -16,
+      "chairZ": 100
+    },
+    "after": {
+      "screenX": 22,
+      "screenZ": -24,
+      "screenHeight": 50,
+      "mouseX": 40,
+      "mouseZ": 27,
+      "chairX": -16,
+      "chairZ": 100
+    }
+  },
+  "watch": {
+    "count": 721,
+    "first": 0,
+    "last": 29.949335,
+    "duration": 30.139002,
+    "same": true,
+    "backwards": false
+  },
+  "errors": []
+}

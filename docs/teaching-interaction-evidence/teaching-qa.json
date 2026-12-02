@@ -1,0 +1,40 @@
+{
+  "checks": [
+    "defaultTeachingStops",
+    "textAndEvidenceFrozen",
+    "teacherVisible",
+    "explicitContinueNextStop",
+    "sourceLesson",
+    "allBodyAndFurnitureButtons",
+    "selectionFree",
+    "nudgeOneStepUndo",
+    "directHeadNoFallthrough",
+    "practiceUsesLessonFrameEvenAfterVideoAdvances",
+    "returnLessonOriginalPaused"
+  ],
+  "first": {
+    "time": 0.249577,
+    "title": "第 1 / 4 讲 · 0′00.250″ · 躯干向左偏",
+    "words": "先看暂停画面：模型连续几次观察到“躯干向左偏”。这也可能是当时的任务动作，先结合原片判断是否需要调整；短暂变化本身不代表有害。",
+    "detail": "躯干左倾 · 模型置信度 89%",
+    "cue": "0.2 秒的观察\n躯干向左偏\n\n肩部向左侧倾。试着把重心移回座位中央。\n\n暂停细看试着调整"
+  },
+  "second": {
+    "time": 7.029774,
+    "title": "第 2 / 4 讲 · 0′07.030″ · 躯干向左偏",
+    "words": "先看暂停画面：模型连续几次观察到“躯干向左偏”。这也可能是当时的任务动作，先结合原片判断是否需要调整；短暂变化本身不代表有害。",
+    "detail": "躯干左倾 · 模型置信度 88%",
+    "cue": "7.0 秒的观察\n躯干向左偏\n\n肩部向左侧倾。试着把重心移回座位中央。\n\n暂停细看试着调整"
+  },
+  "selections": [
+    "neck",
+    "LElbow",
+    "RElbow",
+    "LKnee",
+    "RKnee",
+    "seat",
+    "desk",
+    "screen"
+  ],
+  "errors": []
+}

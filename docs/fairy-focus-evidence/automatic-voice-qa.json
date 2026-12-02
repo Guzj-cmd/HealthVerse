@@ -1,0 +1,25 @@
+{
+  "checks": [
+    "real cached child audio starts automatically despite legacy off preference; no voice selector; natural end closes card",
+    "dismissed cue does not speak later",
+    "demonstration cue automatically starts real child narration without choice",
+    "judgment automatically requests narration without selector"
+  ],
+  "first": {
+    "time": 10376.399999999907,
+    "duration": 2.640041666666667,
+    "state": "running"
+  },
+  "voiceStarts": [
+    {
+      "time": 10376.399999999907,
+      "duration": 2.640041666666667,
+      "state": "running"
+    },
+    {
+      "time": 17901,
+      "duration": 9.04,
+      "state": "running"
+    }
+  ]
+}

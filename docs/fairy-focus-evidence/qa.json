@@ -1,0 +1,17 @@
+{
+  "fonts": {
+    ".studio-object-buttons button": "16px",
+    "#studioDirectionChips button": "16px",
+    ".pose-inspector-heading p": "15px",
+    ".studio-fine-actions button": "16px",
+    "#lessonSubmit": "17px"
+  },
+  "checks": [
+    "shortQuestionFocusClearOnContinue",
+    "sideFontsLargerCompactFeedbackLongNarrationUndo",
+    "completionComponentReadableDesktopAndNarrow",
+    "reflectionPauseFocusAndExit",
+    "realCachedVoiceEndDismissesCardAndFocus"
+  ],
+  "errors": []
+}

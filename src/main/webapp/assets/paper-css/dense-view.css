@@ -1,0 +1,51 @@
+#denseScene {
+  box-sizing:border-box;width:min(1260px,96vw);max-height:96dvh;overflow:auto;
+  padding:clamp(16px,2.4vw,32px);border:1px solid #647580;border-radius:22px;
+  color:#283c49;background:linear-gradient(145deg,#f5f5f0 15%,#f5f5f0 90%);
+  box-shadow:0 20px 80px #455a6414;font-family:inherit;
+}
+#denseScene::backdrop{background:#f5f5f0;backdrop-filter:blur(5px)}
+#denseScene [hidden]{display:none!important}
+#denseScene button,#denseScene select,.dense-file{font:inherit;color:#283c49;background:#f5f5f0;border:1px solid #647580;border-radius:9px;padding:6px 12px}
+#denseScene button,.dense-file{cursor:pointer}
+#denseScene button:disabled{opacity:.48;cursor:default}
+#denseScene :is(button,select,input):focus-visible,.dense-file:focus-within{outline:2px solid #647580;outline-offset:2px}
+.dense-header,.dense-library,.dense-time,.dense-tools{display:flex;align-items:center;gap:10px}
+.dense-header{justify-content:space-between}.dense-header h2{font-size:clamp(22px,3vw,32px);margin:0;color:#283c49}.dense-header p{margin:4px 0 0}
+.dense-library{margin-top:15px;flex-wrap:wrap}.dense-library>label,.dense-tools label{display:inline-flex;align-items:center;gap:7px}
+.dense-file{position:relative;overflow:hidden}.dense-file input{position:absolute;inset:0;width:100%;opacity:0;cursor:pointer}
+.dense-library select{max-width:min(46vw,390px)}
+.dense-state{margin:8px 0;font-size:.92em;min-height:1.35em}
+.dense-figure{position:relative;border-radius:16px;border:1px solid #647580;overflow:hidden;background:radial-gradient(at 45% 30%,#f5f5f0,#f5f5f0)}
+.dense-canvas{height:clamp(285px,52dvh,650px);width:100%;position:relative}
+.dense-canvas canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.dense-tools,.dense-legend,.dense-point{position:absolute;padding:5px 8px;background:#f5f5f0;border-radius:10px;color:#283c49;box-shadow:0 2px 8px #455a6414;font-size:.86em}
+.dense-tools{bottom:9px;right:9px;gap:6px;flex-wrap:wrap;max-width:95%}.dense-tools label{gap:3px}
+.dense-legend{left:12px;top:10px;display:flex;align-items:center;gap:6px}.dense-legend i{width:70px;height:6px;border-radius:5px;background:linear-gradient(to right,#f5f5f0,#f5f5f0,#f5f5f0)}
+.dense-point{left:10px;bottom:52px;max-width:94%;pointer-events:none}
+.dense-time{margin-top:13px;flex-wrap:wrap}.dense-time input{flex:1;min-width:110px;accent-color:#6497aa}.dense-time output{min-width:8em;font-variant-numeric:tabular-nums}
+.dense-notes{margin-top:8px;font-size:.86em;color:#283c49}.dense-notes p{margin:3px 0}
+@media(max-width:650px){#denseScene{width:98vw;padding:12px}.dense-tools{left:5px;right:auto}.dense-tools label{font-size:.92em}.dense-canvas{height:52dvh}.dense-time{gap:5px}.dense-header p{font-size:.85em}}
+#denseScene[open]{
+  inset:0;margin:0;width:100vw;max-width:none;height:100dvh;max-height:none;
+  border:0;border-radius:0;display:flex;flex-direction:column;gap:0;
+  padding:clamp(12px,2.1vw,30px);
+}
+.dense-window{display:flex;gap:8px;align-items:center;flex-shrink:0}
+#denseScene .dense-figure{flex:1 0 220px;min-height:220px}
+#denseScene .dense-canvas{position:absolute;inset:0;height:100%;width:100%}
+.dense-notes summary{cursor:pointer;display:list-item;width:fit-content}
+@media(max-width:540px){#denseScene .dense-window{flex-direction:column;gap:3px}#denseScene .dense-notes{font-size:.76em}.dense-tools{font-size:.74em}}
+.dense-tabs{display:flex;gap:3px;align-self:flex-start;border:1px solid #647580;padding:3px;border-radius:11px;margin-bottom:7px;background:#f5f5f0}
+#denseScene .dense-tabs button{background:transparent;border-color:transparent}
+#denseScene .dense-tabs button[aria-pressed=true]{border-color:#647580;background:#f5f5f0}
+.dense-room{position:absolute;inset:0;isolation:isolate}
+.dense-room canvas{display:block;width:100%;height:100%;touch-action:none}
+.dense-room .ref-camera-presets{position:absolute;right:12px;bottom:10px;display:flex;gap:3px;background:#f5f5f0;padding:4px;border-radius:11px}
+.dense-room .ref-camera-presets [aria-pressed=true]{background:#f5f5f0!important}
+.dense-room .ref-capture-feedback,.dense-room .ref-object-note,.dense-room-state,.dense-room .ref-body-annotation{
+  position:absolute;left:12px;padding:6px 9px;border-radius:8px;background:#f5f5f0;font-size:.88em;pointer-events:none;color:#283c49
+}
+.dense-room .ref-capture-feedback{top:10px}.dense-room .ref-object-note{bottom:12px}.dense-room .ref-body-annotation{left:auto}
+.dense-room [data-decor]{position:absolute;right:12px;top:10px}
+.dense-room-state{top:40%;left:50%;transform:translate(-50%,-50%);text-align:center}

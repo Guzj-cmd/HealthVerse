@@ -1,0 +1,96 @@
+{
+  "source": "codex-clipboard-45686f10-d8b8-42af-b32e-7bfe28f63c9c.png",
+  "samples": {
+    "paper": {
+      "hex": "#f5ecea",
+      "pixel": [
+        32,
+        320
+      ]
+    },
+    "stage": {
+      "hex": "#ede5e8",
+      "pixel": [
+        1059,
+        490
+      ]
+    },
+    "rim": {
+      "hex": "#fbf3f1",
+      "pixel": [
+        361,
+        264
+      ]
+    },
+    "ink": {
+      "hex": "#41495c",
+      "pixel": [
+        446,
+        156
+      ]
+    },
+    "muted": {
+      "hex": "#86818b",
+      "pixel": [
+        226,
+        169
+      ]
+    },
+    "blue": {
+      "hex": "#d3dceb",
+      "pixel": [
+        968,
+        160
+      ]
+    },
+    "lilac": {
+      "hex": "#dcd4ec",
+      "pixel": [
+        225,
+        471
+      ]
+    },
+    "tree": {
+      "hex": "#c2aed4",
+      "pixel": [
+        355,
+        110
+      ]
+    },
+    "sage": {
+      "hex": "#b8bebc",
+      "pixel": [
+        761,
+        103
+      ]
+    },
+    "shadow": {
+      "hex": "#b0a9ae",
+      "pixel": [
+        1332,
+        821
+      ]
+    },
+    "accent": {
+      "hex": "#738cc4",
+      "pixel": [
+        758,
+        590
+      ]
+    },
+    "hair": {
+      "hex": "#755d57",
+      "pixel": [
+        738,
+        510
+      ]
+    },
+    "skin": {
+      "hex": "#d9a692",
+      "pixel": [
+        742,
+        553
+      ]
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "note": "用户要求固定当前背景。不得改动背景样式、渲染脚本、挂载节点，或用新增样式覆盖它们。",
+  "files": {
+    "assets/css/healthverse-figure2.css": "c3571f9e586d748679260440464d5b757de42a2a95e3e583f8508fb5311529c7",
+    "assets/css/healthverse-soft-blue.css": "d553d5df607256d2e83e18fd6f2f12b40736fd5f2c19967aa98b83dfcb5012c0",
+    "assets/css/healthverse-spatial.css": "0fff7ace4fea57cf9444a3ec7f9ede13e4825b72a0f5bb69d48fb791d65661ea",
+    "assets/js/healthverse-spatial.js": "35299367edb95165e8a09a6c71b574376d95fee4327e1804ae70d91e31a01207"
+  },
+  "backgroundMarkup": "  <div id=\"spatialWorld\" aria-hidden=\"true\"></div>\n  <div class=\"dream-field\" aria-hidden=\"true\">\n    <div class=\"dream-grid\"></div>\n    <i class=\"dream-aura aura-one\"></i>\n    <i class=\"dream-aura aura-two\"></i>\n    <i class=\"dream-aura aura-three\"></i>\n    <div class=\"dream-orbit orbit-one\"><span></span><span></span><span></span></div>\n    <div class=\"dream-orbit orbit-two\"><span></span><span></span></div>\n    <div class=\"dream-ribbon ribbon-one\"></div>\n    <div class=\"dream-ribbon ribbon-two\"></div>\n    <span class=\"dream-node node-person\"><i></i></span>\n    <span class=\"dream-node node-object\"><i></i></span>\n    <span class=\"dream-node node-task\"><i></i></span>\n    <span class=\"dream-node node-time\"><i></i></span>\n  </div>\n",
+  "requiredIncludes": [
+    "<link rel=\"stylesheet\" href=\"${pageContext.request.contextPath}/assets/css/healthverse-figure2.css?v=20261126-figure2-rebuild-1\">",
+    "<link rel=\"stylesheet\" href=\"${pageContext.request.contextPath}/assets/css/healthverse-soft-blue.css?v=20261126-dream-field-1\">",
+    "<link rel=\"stylesheet\" href=\"${pageContext.request.contextPath}/assets/css/healthverse-spatial.css?v=1\">",
+    "<script type=\"module\" src=\"${pageContext.request.contextPath}/assets/js/healthverse-spatial.js?v=reflection1\"></script>"
+  ]
+}

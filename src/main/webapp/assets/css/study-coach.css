@@ -1,0 +1,22 @@
+
+/* Component-only additions: no page background, typography or navigation overrides. */
+.study-coach,.coach-progress{margin:16px 0;padding:18px 22px;border:1px solid #bdd2f5;border-radius:20px;background:rgba(255,255,255,.92);color:#345786}
+.coach-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.coach-heading h2{font-size:1.2em;margin:0 0 6px}.coach-heading p{margin:4px 0;font-size:.92em}
+.study-coach button,.coach-progress button,.study-coach select{font:inherit;color:inherit;background:#fff;border:1px solid #afc9ef;border-radius:10px;padding:8px 12px}
+.study-coach button:hover,.coach-progress button:hover{background:#eef5ff}
+.study-coach button:focus-visible,.coach-progress button:focus-visible,.study-coach select:focus-visible{outline:2px solid #6593da;outline-offset:3px}
+.coach-actions{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
+.study-coach details,.coach-progress details{margin-top:14px;border-top:1px solid #dbe7fa;padding-top:12px}.study-coach summary,.coach-progress summary{cursor:pointer}
+.coach-settings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:16px 0}
+.coach-settings label{display:flex;flex-direction:column;gap:6px}.coach-settings select{width:100%}
+.coach-small{font-size:.86em;line-height:1.7}.study-coach input[type=range]{accent-color:#719de2;width:100px;margin:0 8px}
+.coach-tip{margin-top:16px;padding:16px 18px;border:1px solid #b4cef5;border-left:4px solid #7fa7e8;border-radius:14px;background:#f3f7ff}
+.coach-tip h3{margin:6px 0}.coach-tip p{line-height:1.7;margin:8px 0}.coach-tip small{font-size:.85em}
+.coach-tip[hidden],.study-coach [hidden]{display:none!important}
+#coachRoom{height:300px;max-width:740px;margin:12px 0}#coachRoom .hv-room-labels button{font-size:.85em}
+.coach-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}.coach-stats div{padding:14px;border:1px solid #d1e1fa;border-radius:12px;background:#f3f7ff}.coach-stats span,.coach-stats strong{display:block}.coach-stats strong{font-size:1.4em;margin-top:8px}
+#coachEvents p{border-bottom:1px solid #dfebfc;padding:8px 0;font-size:.9em}
+@media(max-width:780px){.coach-settings{grid-template-columns:1fr 1fr}.study-coach,.coach-progress{padding:16px}.coach-stats{grid-template-columns:1fr}#coachRoom{height:280px}}
+@media(max-width:480px){.coach-settings{grid-template-columns:1fr}}
+

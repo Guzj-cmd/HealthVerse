@@ -1,0 +1,158 @@
+#reflectionRoot {
+  --ref-ink:#284674;
+  --ref-secondary:#49668d;
+  --ref-accent:#426fc1;
+  --ref-line:#c8d9ef;
+  --ref-paper:#fffdfa;
+  --ref-blue:#eff5fe;
+  color:var(--ref-ink);
+  min-width:0;
+}
+#reflectionRoot [hidden] {display:none!important}
+#reflectionRoot *,#reflectionRoot *::before,#reflectionRoot *::after {box-sizing:border-box}
+#reflectionRoot :is(button,select) {max-width:100%;font:inherit;color:var(--ref-ink);border:1px solid #b7cbe5;border-radius:.5rem;background:var(--ref-paper);padding:.42rem .72rem}
+#reflectionRoot :is(button,summary) {cursor:pointer}
+#reflectionRoot button:disabled {opacity:.52;cursor:default}
+#reflectionRoot :is(button,summary,input,select):focus-visible {outline:3px solid #4b78c7;outline-offset:2px}
+#reflectionRoot :is(button,select):not(:disabled):hover {border-color:#7398ce}
+#reflectionRoot label {display:inline-flex;align-items:center;gap:.5rem;max-width:100%}
+#reflectionRoot select {min-width:0;overflow:hidden;text-overflow:ellipsis}
+#reflectionRoot h2,#reflectionRoot h3 {color:var(--ref-ink);margin:0}
+#reflectionRoot h2 {font-size:clamp(1.16rem,1.7vw,1.55rem);line-height:1.35}
+#reflectionRoot h3 {font-size:1.02rem}
+#reflectionRoot p {line-height:1.65}
+#reflectionRoot input {accent-color:var(--ref-accent)}
+#reflectionRoot .ref-library,#reflectionRoot .ref-controls,#reflectionRoot .ref-switches {display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+#reflectionRoot .ref-library {margin:0 0 1rem;padding:.75rem 0;border-bottom:1px solid var(--ref-line)}
+#reflectionRoot .ref-library label {min-width:0;flex-wrap:wrap;margin-right:auto}
+#reflectionRoot .ref-library select {max-width:min(33rem,100%)}
+#reflectionRoot .ref-layout {display:grid;grid-template-columns:minmax(0,2.35fr) minmax(14.5rem,.88fr);gap:clamp(.65rem,1.2vw,1.2rem);align-items:start}
+#reflectionRoot .ref-card,#reflectionRoot .ref-empty {--pad:clamp(.8rem,1.35vw,1.3rem);min-width:0;padding:var(--pad);border:1px solid var(--ref-line);border-radius:1.15rem;background:var(--ref-paper);box-shadow:0 7px 22px #2c599510}
+#reflectionRoot .ref-card>h2 {display:flex;align-items:center;gap:.56rem;margin-bottom:.75rem}
+#reflectionRoot .ref-card>h2::before {content:"";flex:none;width:.25rem;height:1.05em;border-radius:.16rem;background:#81a4da}
+#reflectionRoot .ref-empty p,#reflectionRoot .ref-compare>p {margin:.55rem 0 .8rem}
+#reflectionRoot .ref-compare {margin-top:1rem}
+#reflectionRoot [data-r=comparison] {margin-top:.85rem}
+#reflectionRoot [data-r=notice]:empty {display:none}
+
+/* A fine optical frame keeps the edges visible against both pale scenes and furniture. */
+#reflectionRoot .ref-stage {position:relative;isolation:isolate;overflow:hidden;height:clamp(280px,34vw,500px);background:#ebf2fb;border-radius:.8rem;border:1px solid #b8cce6}
+#reflectionRoot .ref-stage canvas {display:block;width:100%;height:100%;touch-action:none}
+#reflectionRoot .ref-stage::after {
+  --tick:linear-gradient(#90add6,#90add6);
+  content:"";position:absolute;pointer-events:none;z-index:1;inset:.65rem;
+  background:var(--tick) left top / 1.1rem 1px,var(--tick) left top / 1px 1.1rem,
+    var(--tick) right top / 1.1rem 1px,var(--tick) right top / 1px 1.1rem,
+    var(--tick) left bottom / 1.1rem 1px,var(--tick) left bottom / 1px 1.1rem,
+    var(--tick) right bottom / 1.1rem 1px,var(--tick) right bottom / 1px 1.1rem;
+  background-repeat:no-repeat;
+}
+#reflectionRoot .ref-camera-presets {position:absolute;z-index:3;right:1rem;bottom:.85rem;display:flex;align-items:center;flex-wrap:wrap;gap:.15rem;width:max-content;max-width:calc(100% - 2rem);padding:.18rem;border:1px solid #adc5e2;border-radius:.55rem;background:#fffdfaf5;box-shadow:0 2px 9px #204c8415}
+#reflectionRoot .ref-camera-presets button {min-height:2.12rem;border:1px solid transparent;border-radius:.34rem;padding:.28rem .56rem;background:transparent;font-size:.83rem;line-height:1.2;white-space:nowrap}
+#reflectionRoot .ref-camera-presets button[aria-pressed=true] {color:#2e569b;background:#ddeafd;border-color:#b3cbec}
+#reflectionRoot .ref-stage>button[data-decor] {position:absolute;z-index:3;right:1rem;top:.85rem;min-height:2.2rem;padding:.3rem .6rem;background:var(--ref-paper);border:1px solid #adc5e2;border-radius:.45rem;font-size:.83rem}
+#reflectionRoot .ref-stage>button[data-decor][aria-pressed=true] {background:#416bb2;border-color:#416bb2;color:white}
+#reflectionRoot .ref-stage>button[data-decor]:focus-visible {outline-offset:2px;outline-color:#335d9f}
+#reflectionRoot .ref-body-annotation,#reflectionRoot .ref-capture-feedback {position:absolute;pointer-events:none;z-index:2;background:#fffdfaf0;color:#375781;font-size:.8rem;line-height:1.4}
+#reflectionRoot .ref-capture-feedback {top:1rem;left:1rem;max-width:calc(100% - 8rem);padding:.25rem .55rem;border-left:3px solid #7195ca}
+#reflectionRoot .ref-body-annotation {padding:.16rem .42rem;border-bottom:1px solid #749ccc;border-radius:.2rem}
+
+#reflectionRoot .ref-teacher {display:grid;grid-template-columns:clamp(4.8rem,6.8vw,6.4rem) minmax(0,1fr);gap:clamp(.6rem,1vw,1rem);align-items:center;min-width:0;padding:.7rem .75rem;margin:.7rem 0;background:linear-gradient(108deg,#e4efff,#f3f7fd 67%,#f9faff);border:1px solid #cddcf1;border-radius:.85rem}
+#reflectionRoot [data-reflection-teacher] {position:relative;isolation:isolate;align-self:center;width:100%;aspect-ratio:.9;overflow:hidden;border-radius:45% 45% 15% 15%;background:radial-gradient(ellipse at 50% 25%,#fffdfa 20%,#d6e7ff);box-shadow:0 2px 0 #b2cbea}
+#reflectionRoot [data-reflection-teacher] img {height:100%;width:100%;object-fit:cover;object-position:center}
+#reflectionRoot .ref-cloud {position:relative;min-width:0;padding:.7rem .95rem;border:1px solid #c4d5ef;border-radius:.85rem .85rem .85rem .24rem;background:var(--ref-paper);line-height:1.55}
+#reflectionRoot .ref-cloud::before {content:"";position:absolute;left:-.35rem;top:53%;width:.62rem;height:.62rem;transform:rotate(45deg);background:var(--ref-paper);border-left:1px solid #c4d5ef;border-bottom:1px solid #c4d5ef}
+#reflectionRoot .ref-cloud-title {display:flex;align-items:baseline;flex-wrap:wrap;gap:.2rem .55rem;line-height:1.35}
+#reflectionRoot .ref-cloud-title span {padding-left:.55rem;border-left:1px solid #b5cbe7;font-size:.8rem;color:var(--ref-secondary)}
+#reflectionRoot .ref-cloud p {margin:.34rem 0 0;line-height:1.6}
+#reflectionRoot .ref-cloud small:empty,#reflectionRoot [data-r=voiceState]:empty {display:none}
+#reflectionRoot .ref-environment {margin:.75rem 0;padding:.1rem .75rem;border-left:2px solid #86a9d8}
+#reflectionRoot .ref-environment label {margin-left:.7rem;flex-wrap:wrap}
+#reflectionRoot .ref-environment p {margin:.2rem 0;line-height:1.5}
+#reflectionRoot .ref-environment :is(summary,small) {color:var(--ref-secondary);font-size:.86rem}
+#reflectionRoot .ref-environment details {margin:.25rem 0}
+#reflectionRoot [data-r=layoutMap] {display:block;width:min(100%,24rem);margin:.45rem 0;background:white;border:1px solid var(--ref-line);border-radius:.3rem}
+
+#reflectionRoot .ref-time {display:grid;grid-template-columns:1fr auto;gap:.16rem;width:100%;margin:.8rem 0 .2rem;padding-top:.65rem;border-top:1px solid var(--ref-line);font-variant-numeric:tabular-nums}
+#reflectionRoot .ref-time input {grid-column:1/-1;width:100%;margin:0;min-height:1.45rem}
+#reflectionRoot .ref-time output {color:var(--ref-secondary);font-size:.9rem}
+#reflectionRoot .ref-rail {display:flex;align-items:center;gap:.36rem;overflow:auto;padding:.2rem .15rem .4rem;margin-bottom:.32rem}
+#reflectionRoot .ref-rail button {flex:none;min-width:1.9rem;min-height:1.8rem;padding:.18rem .4rem;border-radius:.35rem;font-variant-numeric:tabular-nums}
+#reflectionRoot .ref-rail button[aria-current=true] {background:#dbeafa;border-color:#83a8db}
+#reflectionRoot .ref-controls button,#reflectionRoot .ref-controls select {min-height:2.35rem}
+#reflectionRoot [data-r=play] {background:#406cb6;border-color:#406cb6;color:white}
+#reflectionRoot .ref-switches {margin-top:.6rem;gap:.28rem 1rem;font-size:.89rem}
+#reflectionRoot [data-r=voiceState] {display:block;margin-top:.45rem}
+#reflectionRoot .ref-layout>aside {background:#f2f7fe}
+#reflectionRoot .ref-layout>aside h3 {margin:1.1rem 0 .5rem;padding-top:.7rem;border-top:1px solid var(--ref-line)}
+#reflectionRoot .ref-layout>aside p {margin:.4rem 0;line-height:1.65}
+#reflectionRoot .ref-note {color:var(--ref-secondary);font-size:.85rem}
+#reflectionRoot .ref-lessons {display:grid;gap:1px;max-height:18rem;overflow:auto}
+#reflectionRoot .ref-lessons button {position:relative;text-align:left;padding:.56rem .6rem .56rem .75rem;background:transparent;border:0;border-radius:0;border-left:2px solid #c5d8f1}
+#reflectionRoot .ref-lessons button[aria-current=true] {color:#2f5797;background:#e0edff;border-left-color:#4e7dc5}
+#reflectionRoot [data-r=clips] {display:block;width:100%;min-height:4.8rem;max-height:9rem;margin-top:.55rem;background:#fffdfa;font-size:.88rem}
+#reflectionRoot [data-r=clips] option {padding:.35rem}
+
+@media(max-width:1000px) {
+  #reflectionRoot .ref-layout {grid-template-columns:minmax(0,1.8fr) minmax(12rem,.8fr)}
+}
+@media(max-width:850px) {
+  #reflectionRoot .ref-layout {grid-template-columns:minmax(0,1fr)}
+  #reflectionRoot .ref-stage {height:clamp(270px,52vw,410px)}
+  #reflectionRoot .ref-library label,#reflectionRoot .ref-compare label {flex-wrap:wrap}
+}
+@media(max-width:550px) {
+  #reflectionRoot .ref-library label {flex:1 0 100%}
+  #reflectionRoot .ref-library select {width:100%}
+  #reflectionRoot .ref-stage {height:clamp(270px,71vw,350px)}
+  #reflectionRoot .ref-camera-presets {right:.65rem;bottom:.65rem;max-width:calc(100% - 1.3rem);gap:.04rem;padding:.14rem}
+  #reflectionRoot .ref-camera-presets button {min-height:2.35rem;padding:.25rem .4rem;font-size:.78rem}
+  #reflectionRoot .ref-stage>button[data-decor] {right:.65rem;top:.65rem;min-height:2.45rem}
+  #reflectionRoot .ref-teacher {grid-template-columns:3.75rem minmax(0,1fr);align-items:start;gap:.5rem;padding:.5rem}
+  #reflectionRoot [data-reflection-teacher] {align-self:start;aspect-ratio:.8}
+  #reflectionRoot .ref-cloud {padding:.55rem .65rem}
+  #reflectionRoot .ref-cloud::before {top:1.45rem}
+  #reflectionRoot .ref-controls {gap:.35rem}
+  #reflectionRoot .ref-controls :is(button,select) {min-height:2.6rem;padding:.35rem .52rem}
+  #reflectionRoot .ref-time input {min-height:2.1rem}
+  #reflectionRoot .ref-rail button {min-width:2.4rem;min-height:2.4rem}
+}
+#reflectionRoot .ref-object-note {position:absolute;left:.8rem;bottom:3.6rem;max-width:85%;z-index:3;padding:.38rem .7rem;background:#f7fbffed;color:#29496c;border:1px solid #a6c3e5;border-radius:.45rem;font-size:.82rem;pointer-events:none}
+#denseScene .ref-object-picker {position:absolute;z-index:4;left:.8rem;bottom:.8rem;max-width:min(10rem,33%);color:#35588d;background:#f8fbffed;border:1px solid #abc2e2}
+
+.ref-completion-detail {position:absolute;z-index:5;right:.9rem;top:3.9rem;max-width:min(24rem,75%);padding:.3rem .65rem;border:1px solid #b4c9e4;border-radius:.65rem;background:#f8fbfff5;color:#365783;font-size:.85rem}
+.ref-completion-detail summary {cursor:pointer}
+.ref-completion-detail p {margin:.4rem 0;white-space:pre-line;line-height:1.6}
+
+.ref-frame-overlay {position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden;container-type:inline-size}
+/* A fixed reading position keeps the explanation steady during orbit and playback. */
+.ref-frame-note {position:absolute;right:12px;bottom:54px;box-sizing:border-box;width:clamp(154px,29cqw,224px);padding:8px 12px;color:#244878;background:#fbfdfff5;border:1px solid #afc8eb;border-left:3px solid #b2695b;border-radius:8px;box-shadow:0 2px 8px #264b7c17;font-size:13px;line-height:1.5;text-align:left}
+.ref-frame-note[hidden] {display:none}
+.ref-frame-note strong,.ref-frame-note span,.ref-frame-note small {display:block}
+.ref-frame-note strong {font-size:15px;color:#244d88;margin:1px 0 2px}
+.ref-frame-note small {font-size:11px;color:#566e90}
+.ref-frame-overlay .ref-frame-note button {pointer-events:auto;min-height:24px;margin:4px 0 0;padding:1px 7px;background:#edf4ff;border:1px solid #b5cbea;border-radius:5px;color:#31568b;font-size:12px}
+@media (max-width:540px) {
+  #reflectionRoot .ref-camera-presets {flex-wrap:nowrap;overflow-x:auto;max-width:calc(100% - 1.3rem);scrollbar-width:thin}
+  #reflectionRoot .ref-camera-presets button {flex-shrink:0}
+  #reflectionRoot .ref-stage {scroll-margin-top:7rem}
+}
+
+#reflectionRoot .ref-original {position:relative;isolation:isolate;overflow:hidden;background:#eff5ff}
+#reflectionRoot .ref-original::after,#reflectionRoot .ref-original::before {display:none}
+#reflectionRoot .ref-original video {display:block;width:100%;height:100%;object-fit:contain;position:absolute;inset:0}
+#reflectionRoot .ref-joint-dot {position:absolute;z-index:1;width:10px;height:10px;border-radius:50%;background:#3773d4;border:2px solid white;box-sizing:border-box;box-shadow:0 0 0 1px #30559c;transform:translate(-50%,-50%);pointer-events:none}
+#reflectionRoot .ref-joint-dot[hidden],#reflectionRoot .ref-media-status[hidden] {display:none}
+#reflectionRoot .ref-media-status {position:absolute;inset:0;margin:auto;display:grid;align-content:center;padding:2rem;text-align:center}
+#reflectionRoot .ref-original-note {margin-top:.65rem;padding:.65rem 1rem;border-left:2px solid #92b8ed}
+#reflectionRoot .ref-original-note p {margin:.25rem 0}
+#reflectionRoot [data-r="liveNote"]:not(:empty) {display:block;margin-bottom:.5rem}
+
+#reflectionRoot .ref-video-cue {position:absolute;z-index:2;box-sizing:border-box;width:190px;max-width:43%;padding:9px 11px;border:1px solid #aac6ee;border-radius:10px;background:rgba(249,252,255,.95);color:#335b94;box-shadow:0 3px 12px #5d8ac21a;font-size:13px;line-height:1.5}
+#reflectionRoot .ref-video-cue strong {font-size:14px}
+#reflectionRoot .ref-video-cue p {margin:4px 0 6px}
+#reflectionRoot .ref-video-cue button {min-height:26px;padding:2px 8px;font-size:12px;color:#335b94;background:#edf4ff;border:1px solid #bfd3ee;border-radius:6px}
+#reflectionRoot .ref-cue-line {position:absolute;height:1px;background:#6594d4;transform-origin:0 50%;z-index:1;pointer-events:none}
+#reflectionRoot .ref-video-cue[hidden],#reflectionRoot .ref-cue-line[hidden] {display:none}
+
+#reflectionRoot .ref-video-cue small {display:block;font-size:11px;color:#567bac;margin-bottom:3px}

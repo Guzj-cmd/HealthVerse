@@ -1,0 +1,69 @@
+#firstPersonStage{position:relative;min-height:360px;border:1px solid #647580;border-radius:24px;background:#f5f5f0;overflow:hidden;display:grid;place-items:center}
+#firstPersonStage>iframe{border:0;width:100%;height:70vh;display:none}#firstPersonStage[data-running=true]>iframe{display:block}#firstPersonStatus{padding:30px;color:#283c49}
+#firstPersonStage:fullscreen{width:100vw;height:100vh;border:0;border-radius:0}#firstPersonStage:fullscreen>iframe{height:100vh}#firstPersonStage[data-running=true]>#firstPersonStatus{position:absolute;z-index:2;top:40%;background:#f5f5f0;border-radius:20px}
+body[data-first-person=true]{margin:0;overflow:hidden;background:#f5f5f0}
+body[data-first-person=true] #studioScene{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;max-height:none!important;border:0!important;border-radius:0!important;margin:0!important;background:#f5f5f0!important}
+body[data-first-person=true] [data-screen=studio]{display:block!important;padding:0!important;margin:0!important}
+body[data-first-person=true] .screen-head,body[data-first-person=true] .studio-layout>*,body[data-first-person=true] .studio-card>*,body[data-first-person=true] #studioComparison,body[data-first-person=true] #studioHistory{visibility:hidden}
+body[data-first-person=true] #studioScene,body[data-first-person=true] #studioScene *{visibility:visible}
+body[data-first-person=true] #studioScene [hidden]{display:none!important}
+body[data-first-person=true] .immersive-entry,body[data-first-person=true] [data-immersive=full]{display:none!important}
+#firstPersonLoading{position:fixed;top:40%;left:25%;padding:25px;background:#f5f5f0;border-radius:20px;color:#283c49;z-index:10}
+.immersive-task-panel{position:absolute;left:18px;bottom:18px;z-index:6;width:320px;max-width:calc(100% - 36px);padding:16px 18px;box-sizing:border-box;background:#f5f5f0;border:1px solid #647580;border-radius:20px;pointer-events:auto;color:#283c49;box-shadow:0 10px 35px #455a6414;font-size:15px;max-height:45vh;overflow:auto}
+.immersive-task-panel summary{cursor:pointer;font-size:18px}.immersive-task-panel select{font:inherit;width:100%;padding:9px;border:1px solid #647580;border-radius:10px;background:#f5f5f0;color:#283c49;margin:10px 0}.immersive-task-panel p{font-size:15px!important;line-height:1.6!important;margin:8px 0!important}.immersive-task-panel button{font:inherit;color:#283c49;padding:9px 12px;border:1px solid #647580;background:#f5f5f0;border-radius:12px;cursor:pointer}.immersive-task-progress{font-size:13px;color:#283c49}.immersive-task-panel .task-actions{display:flex;gap:8px;margin-top:10px}
+@media(max-width:600px){.immersive-task-panel{width:235px;bottom:10px;left:10px;max-height:35vh}.immersive-task-panel p{font-size:13px!important}.immersive-body-controls{width:185px}}
+body[data-first-person=true]:has(dialog[open]) .immersive-bottom,body[data-first-person=true]:has(dialog[open]) .immersive-body-controls,body[data-first-person=true]:has(dialog[open]) .immersive-task-panel{visibility:hidden!important}
+body[data-first-person=true] #studioFeedbackCard h2{font-size:22px!important;line-height:1.5!important}body[data-first-person=true] #studioFeedbackCard .fairy-primary-message{font-size:17px!important;line-height:1.6!important}
+/* First-person interaction revision: keep the scene and approved page background. */
+body[data-first-person=true] .immersive-body-controls{width:288px;top:74px;right:18px;max-height:calc(100vh - 94px);padding:15px;box-shadow:0 10px 32px #455a6414;font-size:16px}
+body[data-first-person=true] .immersive-body-controls>summary{font-size:18px;line-height:1.5;margin-bottom:10px}body[data-first-person=true] .immersive-body-controls>summary span{font-size:13px;font-weight:normal;margin-top:3px}
+body[data-first-person=true] .immersive-body-controls button{font-size:16px!important;padding:10px 8px;min-height:43px;line-height:1.3;border-radius:11px}
+body[data-first-person=true] .immersive-scope,body[data-first-person=true] .immersive-mode,body[data-first-person=true] .immersive-history{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0}
+body[data-first-person=true] .immersive-quick{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:12px 0}
+body[data-first-person=true] .immersive-quick[data-environment-buttons]{grid-template-columns:1fr 1fr}
+body[data-first-person=true] .immersive-body-controls button[aria-pressed=true]{background:#f5f5f0!important;border-color:#647580!important;color:#283c49!important;box-shadow:inset 0 0 0 1px #455a6414}
+body[data-first-person=true] .immersive-nudge{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px 0;border-top:1px solid #647580}
+body[data-first-person=true] .immersive-nudge button{background:#f5f5f0!important;touch-action:none;user-select:none}
+body[data-first-person=true] .immersive-nudge button:active{background:#f5f5f0!important;transform:translateY(1px)}body[data-first-person=true] .immersive-body-controls button:disabled{opacity:.42;cursor:default}
+body[data-first-person=true] .immersive-speed{display:flex;gap:12px;align-items:center}.immersive-speed select{flex:1;margin:0!important;width:110px!important}
+body[data-first-person=true] .immersive-body-controls .immersive-edit-status{font-size:14px!important;min-height:42px;line-height:1.5!important;margin:10px 0 0!important}
+body[data-first-person=true] .immersive-advanced{border-top:1px solid #647580;padding-top:8px;font-size:14px}.immersive-advanced summary{font-size:14px!important}
+.immersive-target{position:absolute;width:26px;height:26px;transform:translate(-50%,-50%);border:2px solid #647580;border-radius:50%;background:#f5f5f0;box-shadow:0 0 0 5px #455a6414;z-index:4;pointer-events:none}
+body[data-first-person=true] .immersive-task-panel{width:300px;font-size:16px}body[data-first-person=true] .immersive-task-panel p{font-size:16px!important}.immersive-task-panel button{min-height:43px}
+body[data-first-person=true]:has(dialog[open]) .immersive-target{visibility:hidden!important}
+@media(max-width:700px){body[data-first-person=true] .immersive-body-controls{top:172px;right:10px;width:256px;max-height:calc(100vh - 190px)}body[data-first-person=true] .immersive-task-panel{width:250px;max-height:38vh}body[data-first-person=true] .immersive-body-controls>summary{font-size:16px}.immersive-bottom{max-width:calc(100% - 20px)}}
+/* One quiet tool strip. Only the requested tool opens above it. */
+body[data-first-person=true] .immersive-label,body[data-first-person=true] .immersive-reticle{display:none}
+body[data-first-person=true] .immersive-top{justify-content:flex-end}
+body[data-first-person=true] .immersive-dock{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:0;padding:6px 10px;background:#f5f5f0;border-radius:24px;box-shadow:0 6px 28px #455a6414;pointer-events:auto;max-width:calc(100vw - 24px);box-sizing:border-box;color:#283c49}
+body[data-first-person=true] .immersive-dock>details{position:static;inset:auto;display:block;width:auto;max-width:none;max-height:none;padding:0;margin:0;border:0;border-radius:0;background:none;box-shadow:none;overflow:visible;backdrop-filter:none;font-size:16px}
+body[data-first-person=true] .immersive-dock>details>summary{list-style:none;padding:11px 18px;margin:0;border-radius:18px;font-size:16px;line-height:1.5;white-space:nowrap;cursor:pointer}
+body[data-first-person=true] .immersive-dock>details>summary::-webkit-details-marker{display:none}
+body[data-first-person=true] .immersive-dock>details>summary span{display:none}
+body[data-first-person=true] .immersive-dock>details[open]>summary{background:#f5f5f0;color:#283c49}
+body[data-first-person=true] .immersive-dock-content{position:absolute;bottom:calc(100% + 12px);right:0;width:300px;max-width:calc(100vw - 24px);max-height:calc(100dvh - 152px);box-sizing:border-box;overflow:auto;padding:18px;background:#f5f5f0;border:1px solid #647580;border-radius:22px;box-shadow:0 12px 36px #455a6414;text-align:left}
+body[data-first-person=true] .immersive-dock>details:not([open])>.immersive-dock-content{display:none}
+body[data-first-person=true] .immersive-dock button{box-shadow:none}
+body[data-first-person=true] .immersive-scope button,body[data-first-person=true] .immersive-quick button,body[data-first-person=true] .immersive-mode button,body[data-first-person=true] .immersive-history button{border-color:transparent!important;background:transparent!important}
+body[data-first-person=true] .immersive-bottom small{display:none}
+body[data-first-person=true] .immersive-bottom .immersive-dock-content>div{display:flex;gap:6px;flex-wrap:wrap}
+body[data-first-person=true] .immersive-bottom .immersive-dock-content>div button{flex:1;white-space:nowrap}
+body[data-first-person=true]:has(dialog[open]) .immersive-dock{visibility:hidden!important}
+@media(max-width:700px){body[data-first-person=true] .immersive-dock{bottom:12px;padding:4px 6px}body[data-first-person=true] .immersive-dock>details>summary{padding:10px 11px;font-size:14px}body[data-first-person=true] .immersive-dock-content{width:300px;max-height:calc(100dvh - 142px)}}
+/* Keep adjustment tools outside the selected limb's projected screen area. */
+body[data-first-person=true] .immersive-dock{left:0;right:0;width:max-content;margin-inline:auto;transform:none}
+body[data-first-person=true] .immersive-body-controls>.immersive-dock-content{position:fixed;inset:64px 14px auto auto;width:280px;max-height:calc(100dvh - 152px);padding:14px;transition:none}
+body[data-first-person=true] .immersive-object-chooser{padding:0 0 7px;border-bottom:1px solid #647580}
+body[data-first-person=true] .immersive-object-chooser>summary{cursor:pointer;font-size:15px;line-height:1.6}
+body[data-first-person=true] .immersive-body-controls .immersive-mode,body[data-first-person=true] .immersive-body-controls .immersive-history{margin:6px 0}
+body[data-first-person=true] .immersive-body-controls .immersive-nudge{padding:8px 0;gap:6px}
+body[data-first-person=true] .immersive-body-controls .immersive-edit-status{min-height:0;font-size:13px!important;margin:5px 0!important}
+body[data-first-person=true] .immersive-body-controls .immersive-advanced{padding-top:6px}
+@media(max-width:700px){body[data-first-person=true] .immersive-body-controls>.immersive-dock-content{width:250px;max-height:calc(100dvh - 152px)}}
+body[data-first-person=true] .immersive-objective{position:absolute;top:18px;left:22px;right:140px;max-width:720px;display:flex;gap:20px;align-items:center;color:#283c49;pointer-events:auto;text-shadow:0 1px 2px #455a6414}
+body[data-first-person=true] .immersive-objective strong{font-size:18px;font-weight:500}
+body[data-first-person=true] .immersive-objective>div{background:#f5f5f0;box-shadow:0 0 12px 6px #455a6414}
+body[data-first-person=true] .immersive-objective p{font-size:16px!important;line-height:1.5!important;margin:4px 0 0!important}
+body[data-first-person=true] .immersive-objective button{flex-shrink:0;font-size:15px!important}
+body[data-first-person=true]:has(dialog[open]) .immersive-objective{visibility:hidden!important}
+@media(max-width:700px){body[data-first-person=true] .immersive-objective{left:14px;right:100px;top:14px;display:block}body[data-first-person=true] .immersive-objective strong{font-size:16px}body[data-first-person=true] .immersive-objective p{font-size:14px!important}body[data-first-person=true] .immersive-objective button{margin-top:6px;padding:6px 10px}}

@@ -1,0 +1,13 @@
+{
+  "checks": [
+    "originalVideoCueOpensEditorWithVisibleToolsAndMatchingAddress",
+    "returnPreservesOriginalTimeAndAddress",
+    "cardUndoIsNeutralAndRestoresStep",
+    "toolbarUndoIsNeutralAndRestoresStep",
+    "keyboardUndoIsNeutralAndRestoresStep",
+    "undoCorrectStepIsAlsoNeutral",
+    "redoRestoresAdjustment"
+  ],
+  "originalTime": 7.029774,
+  "errors": []
+}

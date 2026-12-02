@@ -1,0 +1,9 @@
+{
+  "source": "existing 30.139s public workspace example; real decoder and pose inference; no injected events",
+  "frames": 234,
+  "first": 0.016414,
+  "last": 30.088869,
+  "usable": 117,
+  "finished": true,
+  "errors": []
+}

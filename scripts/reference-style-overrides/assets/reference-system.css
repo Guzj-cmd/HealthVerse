@@ -1,0 +1,95 @@
+/* Color samples and coordinates: docs/reference-palette.json. */
+:root{--paper:#f5ecea;--stage:#ede5e8;--module:#d3dceb;--lilac:#dcd4ec;--ink:#41495c;--muted:#86818b;--accent:#738cc4;--line:#dcd4ec;--font:'Microsoft YaHei UI','Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif;--clay-face:linear-gradient(135deg,#fbf3f1 0%,#f5ecea 45%,#ede5e8 100%);--clay-shadow:inset 1px 2px 2px #fbf3f1,inset -2px -3px 4px #b0a9ae40,0 6px 0 #b0a9ae68,6px 13px 22px #41495c24;--clay-button:inset 1px 2px 2px #fbf3f1,inset -1px -2px 3px #b0a9ae44,0 3px 0 #b0a9ae80,3px 6px 10px #41495c20}
+html,body,button,input,select,textarea,summary,h1,h2,h3,h4,p,span,small,b,strong,label,output,li,dt,dd,em,a{font-family:var(--font)!important;font-style:normal;letter-spacing:.015em}
+body{color:var(--ink);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1{font-size:30px!important;line-height:1.4!important;font-weight:600!important}h2{font-size:24px;line-height:1.5;font-weight:600}h3{font-weight:600}p{line-height:1.8}button{font-weight:500;line-height:1.45}small{line-height:1.6}
+:is(.panel,.studio-card,.demo-stage-card,.demo-guide,.jq-sheet,.jq-desk,.first-person-intro,.reflection-card,.reflection-record,.clean-details,.reflection-session,.reflection-item,.reflection-summary,.growth-card,.studio-results-card,.lesson-card){background:var(--clay-face)!important;border:1px solid #fbf3f1!important;box-shadow:var(--clay-shadow)!important;border-radius:28px!important;color:var(--ink)!important;backdrop-filter:none!important}
+:is(.demo-bubble,.fairy-speech-bubble,.fairy-scene-guide>div,#studioFeedbackCard,.immersive-dock,.immersive-dock-content,.modal,.toast,.jq-summary,.context-toolbar>span,.context-toolbar>div){background:var(--clay-face)!important;border:1px solid #fbf3f1!important;box-shadow:var(--clay-shadow)!important;color:var(--ink)!important;backdrop-filter:none!important}
+:is(.demo-bubble,.fairy-speech-bubble,#studioFeedbackCard) :is(h2,h3){font-size:21px!important;line-height:1.5!important;word-break:normal!important}
+:is(.demo-bubble,.fairy-speech-bubble,#studioFeedbackCard) p{font-size:17px!important;line-height:1.75!important}
+:is(button,select){background:var(--clay-face)!important;border-color:#fbf3f1!important;box-shadow:var(--clay-button)!important;color:var(--ink)!important}
+:is(button[aria-pressed=true],button[aria-selected=true],.primary-btn,.demo-primary){background:linear-gradient(135deg,#fbf3f1,#d3dceb)!important;border-color:#fbf3f1!important;color:var(--ink)!important}
+.nav-item{background:transparent!important;box-shadow:none!important}.nav-item.active{background:linear-gradient(135deg,#fbf3f1,#dcd4ec)!important;box-shadow:var(--clay-button)!important;color:var(--accent)!important}
+.demo-chapters button{background:transparent!important;box-shadow:none!important;border-color:transparent!important}
+:is(.demo-kicker,.eyebrow,.fairy-name,.demo-bubble-tag){color:var(--accent)!important;font-size:14px!important;font-weight:500!important}
+:is(.demo-chapters small,.screen-head p,.privacy-card p){color:var(--muted)!important}
+.fairy-mouth-tail path,.demo-mouth-tail path{fill:#f5ecea!important;stroke:#dcd4ec!important;stroke-width:1.5}
+.jq-option.right{background:#d3dceb!important}.jq-option.miss{background:#dcd4ec!important}
+.context-cinema.room-journey{background:#ede5e8!important}.room-journey .journey-chapters button{box-shadow:none!important;background:transparent!important;border:0!important;color:var(--muted)!important}.room-journey .journey-chapters button[aria-current=true]{color:var(--ink)!important;border-bottom:2px solid #738cc4!important}
+.context-fullscreen{background:#ede5e8!important}.context-fullscreen .context-toolbar button{font-size:15px!important}
+input[type=range],input[type=checkbox]{accent-color:#738cc4!important}
+:focus-visible{outline-color:#738cc4!important}
+@media(max-width:700px){h1{font-size:25px!important}:is(.demo-bubble,.fairy-speech-bubble,#studioFeedbackCard) p{font-size:16px!important}}
+
+/* Visible thickness and a broad, soft contact shadow, as in the sampled reference. */
+:root{--clay-shadow:inset 1px 2px 2px #fbf3f1,inset -2px -4px 6px #b0a9ae48,0 7px 0 #b0a9ae88,5px 17px 24px #41495c38;--clay-button:inset 1px 2px 2px #fbf3f1,inset -1px -3px 4px #b0a9ae60,0 4px 0 #b0a9ae90,3px 8px 12px #41495c30}
+
+/* Molded pastel surfaces share an upper-left key light with the lesson scene. */
+:root {
+  --ink:#41485c;
+  --muted:#706e80;
+  --accent:#637db4;
+  --clay-face:linear-gradient(125deg,#fff7f1 -12%,#f6eeeb 30%,#f1e9e9 69%,#e9e0e4 100%);
+  --clay-shadow:inset 1.5px 2px 2px #fffaf7,inset -2px -3px 4px #c8bac053,
+    0 2px 0 #e5dadd,0 5px 0 #d1c5ca,0 8px 0 #bfb2ba,
+    2px 11px 7px -3px #69586668,7px 22px 28px -8px #59475452;
+  --clay-button:inset 1px 2px 2px #fffaf8,inset -1px -2px 3px #cdbfc65c,
+    0 2px 0 #d9cbd0,0 4px 0 #c2b2ba,1px 6px 4px -1px #75647154,3px 10px 13px -5px #61505e50;
+}
+.chrome,.sidebar,.privacy-card {background:var(--clay-face)!important}
+.chrome .brandline,.sidebar-brand strong,.main-nav button,.demo-taskbar button,#postureDemo {color:var(--ink)!important}
+.chrome .brand-mark{background:linear-gradient(135deg,#a2b3dc,#788ec7 60%,#6476ab)!important}
+.sidebar-brand .home-glyph{filter:drop-shadow(0 2px 1px #776b8466)}
+.main-nav .nav-item.active{background:linear-gradient(130deg,#f5eef7,#e5dbef 55%,#d5cde7)!important;color:#526da5!important}
+.main-nav .nav-icon{font-family:'Segoe UI Symbol','Microsoft YaHei',sans-serif!important;font-size:23px!important}
+.privacy-card #privacyBtn{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;text-align:left;font-weight:600}
+#postureDemo button[aria-pressed=true]{background:linear-gradient(135deg,#e5eaf6,#d2dbec 64%,#cad3e6)!important;box-shadow:inset 1px 2px 2px #f6f7fb,inset -1px -3px 3px #b3bed35c,0 3px 0 #b2bdd1,0 6px 0 #a3aec4,2px 10px 8px -3px #716c805e,5px 15px 22px -7px #5544564d!important}
+#postureDemo .demo-taskbar button{box-shadow:var(--clay-shadow)!important;border-radius:24px!important}
+#postureDemo .demo-taskbar{padding:8px 8px 24px;gap:20px!important;scroll-padding-inline:8px}
+#postureDemo .demo-taskbar button[aria-pressed=true]{box-shadow:inset 1px 2px 2px #fbfbfc,0 3px 0 #bdc7da,0 7px 0 #a4afc7,2px 10px 8px -2px #746b8059,6px 18px 21px -7px #5849565e!important}
+#postureDemo .demo-taskbar i{font:34px/1 'Segoe UI Symbol',sans-serif!important;color:#7a8eb5!important}
+#postureDemo .demo-taskbar small{color:#565a6b!important;font-size:clamp(13px,1.04vw,17px)!important}
+#postureDemo :is(.demo-guide,.demo-stage-card){border-radius:34px!important}
+#postureDemo .demo-stage-card{background:radial-gradient(ellipse at 30% 18%,#faf1ef 0%,#f2eaeb 53%,#e8dfe5 100%)!important}
+#postureDemo .demo-viewport{margin:0!important;border-radius:0!important;background:transparent!important}
+#postureDemo .demo-stage-head{padding:24px 32px 9px}
+#postureDemo .demo-camera{left:32px;top:12px;gap:8px}
+#postureDemo .demo-camera button{padding:8px 13px}
+#postureDemo .demo-caption{bottom:10px;background:#f6edefe3;font-size:12px;color:#676579}
+#postureDemo .demo-guide{padding:26px 30px 32px}
+#postureDemo .demo-chapters b{font-size:clamp(15px,1.12vw,18px)!important;font-weight:500}
+#postureDemo .demo-chapters span{background:linear-gradient(140deg,#fff7f8,#e8dcec);color:#74728e;box-shadow:var(--clay-button);width:33px;height:33px}
+#postureDemo .demo-next button{font-size:17px!important;background:linear-gradient(125deg,#faf1f5,#e9ddec)!important}
+#postureDemo .demo-next p,.demo-timeline-note{color:#706e80!important}
+#postureDemo #demoState{padding:7px 16px;font-size:15px}
+@media(min-width:1101px){
+  body:not(.context-fullscreen) #postureDemo .demo-workspace{grid-template-columns:minmax(0,1fr) clamp(260px,19.7vw,320px)!important;gap:22px}
+  #postureDemo .demo-viewport{height:clamp(440px,59vh,630px)}
+  .chrome .chrome-actions button{font-size:18px!important;padding:9px 17px!important}
+  .main-nav .nav-item span{font-size:clamp(16px,1.25vw,20px)!important}
+  .privacy-card{padding:18px!important}
+  .privacy-card #privacyBtn{font-size:17px}
+  .content:has([data-screen=demonstration].active){padding-top:clamp(32px,5.2vh,56px)!important}
+}
+@media(max-width:700px){
+  #postureDemo .demo-stage-head,#postureDemo .demo-guide{padding:18px}
+  #postureDemo .demo-camera{left:12px;gap:5px}
+  #postureDemo .demo-camera button{padding:6px 9px}
+  #postureDemo .demo-viewport{height:clamp(390px,65svh,560px)}
+  #postureDemo .demo-taskbar button{min-width:210px!important;min-height:76px!important}
+}
+
+@media(min-width:1101px){
+  #postureDemo .demo-taskbar{margin-bottom:4px!important}
+  body:not(.context-immersed) .sidebar{height:calc(100dvh - 175px)!important;min-height:600px!important;align-self:start}
+}
+@media(max-width:700px){
+  .app-shell,.workspace,.content,.sidebar,.chrome{box-sizing:border-box;min-width:0!important;max-width:100%!important}
+  .workspace>.sidebar{width:calc(100% - 24px)!important}
+  .chrome{flex-wrap:wrap;gap:9px!important;padding:9px 12px!important}
+  .chrome .brandline{gap:6px!important;font-size:14px!important;flex:1 1 auto;white-space:nowrap}
+  .chrome .brand-mark{flex:none}
+  .chrome .chrome-actions{gap:5px!important;margin-left:auto}
+  .chrome .chrome-actions button{font-size:12px!important;padding:5px 8px!important}
+  #postureDemo .demo-viewport{min-width:0}
+}

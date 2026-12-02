@@ -1,0 +1,359 @@
+{
+  "buttonResults": [
+    {
+      "id": "neck",
+      "value": "neck",
+      "pressed": "true",
+      "steps": "已用 0 / 2 步"
+    },
+    {
+      "id": "torso",
+      "value": "trunk",
+      "pressed": "true",
+      "steps": "已用 0 / 2 步"
+    },
+    {
+      "id": "leftArm",
+      "value": "LElbow",
+      "pressed": "true",
+      "steps": "已用 0 / 2 步"
+    },
+    {
+      "id": "rightArm",
+      "value": "RElbow",
+      "pressed": "true",
+      "steps": "已用 0 / 2 步"
+    },
+    {
+      "id": "leftLeg",
+      "value": "LKnee",
+      "pressed": "true",
+      "steps": "已用 0 / 2 步"
+    },
+    {
+      "id": "rightLeg",
+      "value": "RKnee",
+      "pressed": "true",
+      "steps": "已用 0 / 2 步"
+    },
+    {
+      "id": "chair",
+      "value": "seat",
+      "pressed": "true",
+      "steps": "已用 0 / 2 步"
+    },
+    {
+      "id": "desk",
+      "value": "desk",
+      "pressed": "true",
+      "steps": "已用 0 / 2 步"
+    },
+    {
+      "id": "screen",
+      "value": "screen",
+      "pressed": "true",
+      "steps": "已用 0 / 2 步"
+    }
+  ],
+  "nudge": {
+    "old": "26",
+    "after": "25",
+    "steps": "已用 1 / 2 步",
+    "undo": "26",
+    "stepsUndo": "已用 0 / 2 步"
+  },
+  "direct": [
+    {
+      "angle": "front",
+      "hide": false,
+      "id": "neck",
+      "expected": "neck",
+      "actual": "neck",
+      "hover": "点选头颈"
+    },
+    {
+      "angle": "front",
+      "hide": false,
+      "id": "torso",
+      "expected": "trunk",
+      "actual": "screenX",
+      "hover": "点选显示器"
+    },
+    {
+      "angle": "front",
+      "hide": false,
+      "id": "leftArm",
+      "expected": "LElbow",
+      "actual": "screenX",
+      "hover": "点选显示器"
+    },
+    {
+      "angle": "front",
+      "hide": false,
+      "id": "rightArm",
+      "expected": "RElbow",
+      "actual": "screenX",
+      "hover": "点选显示器"
+    },
+    {
+      "angle": "front",
+      "hide": false,
+      "id": "leftLeg",
+      "expected": "LKnee",
+      "actual": "LKnee",
+      "hover": "点选左腿"
+    },
+    {
+      "angle": "front",
+      "hide": false,
+      "id": "rightLeg",
+      "expected": "RKnee",
+      "actual": "RKnee",
+      "hover": "点选右腿"
+    },
+    {
+      "angle": "front",
+      "hide": true,
+      "id": "neck",
+      "expected": "neck",
+      "actual": "neck",
+      "hover": "点选头颈"
+    },
+    {
+      "angle": "front",
+      "hide": true,
+      "id": "torso",
+      "expected": "trunk",
+      "actual": "trunk",
+      "hover": "点选躯干"
+    },
+    {
+      "angle": "front",
+      "hide": true,
+      "id": "leftArm",
+      "expected": "LElbow",
+      "actual": "LElbow",
+      "hover": "点选左臂"
+    },
+    {
+      "angle": "front",
+      "hide": true,
+      "id": "rightArm",
+      "expected": "RElbow",
+      "actual": "RElbow",
+      "hover": "点选右臂"
+    },
+    {
+      "angle": "front",
+      "hide": true,
+      "id": "leftLeg",
+      "expected": "LKnee",
+      "actual": "LKnee",
+      "hover": "点选左腿"
+    },
+    {
+      "angle": "front",
+      "hide": true,
+      "id": "rightLeg",
+      "expected": "RKnee",
+      "actual": "RKnee",
+      "hover": "点选右腿"
+    },
+    {
+      "angle": "side",
+      "hide": false,
+      "id": "neck",
+      "expected": "neck",
+      "actual": "neck",
+      "hover": "点选头颈"
+    },
+    {
+      "angle": "side",
+      "hide": false,
+      "id": "torso",
+      "expected": "trunk",
+      "actual": "LElbow",
+      "hover": "点选左臂"
+    },
+    {
+      "angle": "side",
+      "hide": false,
+      "id": "leftArm",
+      "expected": "LElbow",
+      "actual": "LElbow",
+      "hover": "点选左臂"
+    },
+    {
+      "angle": "side",
+      "hide": false,
+      "id": "rightArm",
+      "expected": "RElbow",
+      "actual": "LElbow",
+      "hover": "点选左臂"
+    },
+    {
+      "angle": "side",
+      "hide": false,
+      "id": "leftLeg",
+      "expected": "LKnee",
+      "actual": "LKnee",
+      "hover": "点选左腿"
+    },
+    {
+      "angle": "side",
+      "hide": false,
+      "id": "rightLeg",
+      "expected": "RKnee",
+      "actual": "LKnee",
+      "hover": "点选左腿"
+    },
+    {
+      "angle": "side",
+      "hide": true,
+      "id": "neck",
+      "expected": "neck",
+      "actual": "neck",
+      "hover": "点选头颈"
+    },
+    {
+      "angle": "side",
+      "hide": true,
+      "id": "torso",
+      "expected": "trunk",
+      "actual": "LElbow",
+      "hover": "点选左臂"
+    },
+    {
+      "angle": "side",
+      "hide": true,
+      "id": "leftArm",
+      "expected": "LElbow",
+      "actual": "LElbow",
+      "hover": "点选左臂"
+    },
+    {
+      "angle": "side",
+      "hide": true,
+      "id": "rightArm",
+      "expected": "RElbow",
+      "actual": "LElbow",
+      "hover": "点选左臂"
+    },
+    {
+      "angle": "side",
+      "hide": true,
+      "id": "leftLeg",
+      "expected": "LKnee",
+      "actual": "LKnee",
+      "hover": "点选左腿"
+    },
+    {
+      "angle": "side",
+      "hide": true,
+      "id": "rightLeg",
+      "expected": "RKnee",
+      "actual": "LKnee",
+      "hover": "点选左腿"
+    },
+    {
+      "angle": "oblique",
+      "hide": false,
+      "id": "neck",
+      "expected": "neck",
+      "actual": "neck",
+      "hover": "点选头颈"
+    },
+    {
+      "angle": "oblique",
+      "hide": false,
+      "id": "torso",
+      "expected": "trunk",
+      "actual": "trunk",
+      "hover": "点选躯干"
+    },
+    {
+      "angle": "oblique",
+      "hide": false,
+      "id": "leftArm",
+      "expected": "LElbow",
+      "actual": "LElbow",
+      "hover": "点选左臂"
+    },
+    {
+      "angle": "oblique",
+      "hide": false,
+      "id": "rightArm",
+      "expected": "RElbow",
+      "actual": "RElbow",
+      "hover": "点选右臂"
+    },
+    {
+      "angle": "oblique",
+      "hide": false,
+      "id": "leftLeg",
+      "expected": "LKnee",
+      "actual": "deskX",
+      "hover": "点选桌子与键盘"
+    },
+    {
+      "angle": "oblique",
+      "hide": false,
+      "id": "rightLeg",
+      "expected": "RKnee",
+      "actual": "deskX",
+      "hover": "点选桌子与键盘"
+    },
+    {
+      "angle": "oblique",
+      "hide": true,
+      "id": "neck",
+      "expected": "neck",
+      "actual": "neck",
+      "hover": "点选头颈"
+    },
+    {
+      "angle": "oblique",
+      "hide": true,
+      "id": "torso",
+      "expected": "trunk",
+      "actual": "trunk",
+      "hover": "点选躯干"
+    },
+    {
+      "angle": "oblique",
+      "hide": true,
+      "id": "leftArm",
+      "expected": "LElbow",
+      "actual": "LElbow",
+      "hover": "点选左臂"
+    },
+    {
+      "angle": "oblique",
+      "hide": true,
+      "id": "rightArm",
+      "expected": "RElbow",
+      "actual": "RElbow",
+      "hover": "点选右臂"
+    },
+    {
+      "angle": "oblique",
+      "hide": true,
+      "id": "leftLeg",
+      "expected": "LKnee",
+      "actual": "LKnee",
+      "hover": "点选左腿"
+    },
+    {
+      "angle": "oblique",
+      "hide": true,
+      "id": "rightLeg",
+      "expected": "RKnee",
+      "actual": "RKnee",
+      "hover": "点选右腿"
+    }
+  ],
+  "furnitureRestored": true,
+  "markerFocus": true,
+  "hoverRefreshes": 0,
+  "errors": []
+}

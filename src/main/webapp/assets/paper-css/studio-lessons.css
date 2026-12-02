@@ -1,0 +1,31 @@
+
+/* Lesson controls only: no global background, typography, or scene material overrides. */
+.studio-lesson{margin:14px 0 20px;padding:20px 24px;border:1px solid #647580;border-radius:22px;background:#f5f5f0}
+.lesson-heading{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.lesson-heading h2{margin:4px 0 8px}.lesson-heading label{display:grid;gap:6px}.lesson-heading select{min-width:230px}
+.lesson-heading span{color:#283c49}.lesson-footer{display:flex;gap:20px;align-items:center;flex-wrap:wrap}.lesson-footer strong{color:#283c49}
+.lesson-footer span{font-size:.87em}.studio-lesson[data-over=true] strong{color:#283c49}
+.lesson-controls>details:first-of-type,.lesson-controls>hr:first-of-type,.lesson-controls>h2:nth-of-type(2){display:none}
+#studioLegacyFeedback[hidden],#studioPracticeOrigin[hidden]{display:none!important}
+.lesson-result{margin-top:22px;border-top:1px solid #647580;padding-top:16px}
+.lesson-result ul{padding-left:22px}.lesson-result li{margin:9px 0;color:#283c49}
+.lesson-result li[data-pass=false]{color:#283c49}
+.lesson-result button,#lessonSelect{font:inherit;color:#283c49;background:#f5f5f0;border:1px solid #647580;border-radius:10px;padding:9px 12px;cursor:pointer}
+#lessonSubmit{background:#f5f5f0}#lessonNext{background:#f5f5f0}
+.lesson-result small{display:block;margin-top:14px;font-size:.8em;line-height:1.6}
+.lesson-result[data-passed=true]{border-top-color:#647580}
+#lessonHelp{padding:12px;background:#f5f5f0;border-radius:12px}
+.lesson-outcome-heading{display:flex;align-items:center;gap:12px}
+#lessonOutcomeIcon{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:50%;background:#f5f5f0;color:#283c49;font-size:28px}
+#lessonOutcomeIcon[hidden]{display:none}
+.lesson-result[data-outcome=success] .lesson-outcome-heading{padding:14px 12px;border:1px solid #647580;border-radius:14px;background:#f5f5f0}
+.lesson-result[data-outcome=success] #lessonOutcomeIcon{animation:lesson-celebrate .65s ease-out 1}
+.lesson-action-tip{margin:6px 0;line-height:1.65;font-size:.92em;color:#283c49}
+.lesson-result [data-fix]{padding:6px 12px;min-height:38px}
+#studioActionNotice{padding:10px 12px;margin:10px 0;border:1px solid #647580;border-radius:10px;background:#f5f5f0;color:#283c49;line-height:1.5}
+#studioActionNotice[hidden]{display:none}
+@keyframes lesson-celebrate{0%{transform:scale(.65) rotate(-20deg)}65%{transform:scale(1.16) rotate(8deg)}100%{transform:scale(1) rotate(0)}}
+@media(prefers-reduced-motion:reduce){.lesson-result[data-outcome=success] #lessonOutcomeIcon{animation:none}}
+#studioLesson~.studio-layout #studioHint{font-size:.85em}
+@media(max-width:800px){.studio-lesson{padding:16px}.lesson-heading select{min-width:0;max-width:100%}}
+

@@ -1,0 +1,8 @@
+{
+  "test": "UI export and delete fixture reuses actual analysis metadata",
+  "observed": 101,
+  "checks": [
+    "export",
+    "clearAll"
+  ]
+}

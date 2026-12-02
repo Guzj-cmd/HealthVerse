@@ -73,30 +73,34 @@ export class ObjectEvidenceTracker {
     this.maximumCenterShift = maximumCenterShift;
     this.immediateScore = immediateScore;
     this.tracks = new Map();
+    this.nextId = 0;
   }
 
   update(detections, atMs) {
     if (!Number.isFinite(atMs)) return this.snapshot();
-    const strongestByType = new Map();
-    (detections || []).forEach((item) => {
-      const previous = strongestByType.get(item.type);
-      if (!previous || item.score > previous.score) strongestByType.set(item.type, item);
+    this.tracks.forEach((item, id) => {
+      if (atMs - item.lastSeenAt > this.ttlMs) this.tracks.delete(id);
     });
-
-    strongestByType.forEach((item, type) => {
-      const previous = this.tracks.get(type);
-      const sameRegion = previous && distance(previous.center, item.center) <= this.maximumCenterShift;
-      this.tracks.set(type, {
-        ...item,
-        hits: sameRegion ? previous.hits + 1 : 1,
-        firstSeenAt: sameRegion ? previous.firstSeenAt : atMs,
-        lastSeenAt: atMs
-      });
-    });
-
-    this.tracks.forEach((item, type) => {
-      if (atMs - item.lastSeenAt > this.ttlMs) this.tracks.delete(type);
-    });
+    const candidates=[];
+    for(const item of [...(detections||[])].sort((a,b)=>b.score-a.score)){
+      if(!candidates.some(other=>other.type===item.type && boxOverlap(other.box,item.box)>.65))candidates.push(item);
+    }
+    const pairs=[];
+    for(const item of candidates)for(const track of this.tracks.values()){
+      if(track.type!==item.type)continue;
+      const overlap=boxOverlap(item.box,track.box);
+      const shift=distance(item.center,track.center);
+      if(overlap>.13 && shift<=this.maximumCenterShift)pairs.push({item,track,overlap});
+    }
+    const matches=new Map(), used=new Set();
+    for(const {item,track} of pairs.sort((a,b)=>b.overlap-a.overlap)){
+      if(matches.has(item)||used.has(track.id))continue;
+      matches.set(item,track);used.add(track.id);
+    }
+    for(const item of candidates){
+      const prev=matches.get(item), id=prev?.id ?? item.type+'-track-'+(++this.nextId);
+      this.tracks.set(id,{...item,id,hits:(prev?.hits||0)+1,firstSeenAt:prev?.firstSeenAt??atMs,lastSeenAt:atMs});
+    }
     return this.snapshot();
   }
 
@@ -109,6 +113,12 @@ export class ObjectEvidenceTracker {
   reset() {
     this.tracks.clear();
   }
+}
+
+function boxOverlap(a,b) {
+  const w=Math.max(0,Math.min(a.x+a.width,b.x+b.width)-Math.max(a.x,b.x));
+  const h=Math.max(0,Math.min(a.y+a.height,b.y+b.height)-Math.max(a.y,b.y));
+  return w*h/Math.max(.000001,a.width*a.height+b.width*b.height-w*h);
 }
 
 function containsWithMargin(box, point, margin = 0) {

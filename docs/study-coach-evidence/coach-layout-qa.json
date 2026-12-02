@@ -1,0 +1,11 @@
+{
+  "before": "controlled isolated run with new coaching module disabled, same existing page",
+  "checks": [
+    "singleModuleInstance",
+    "responsive390pxNoPanelOverflow"
+  ],
+  "overflow": {
+    "client": 356,
+    "scroll": 356
+  }
+}

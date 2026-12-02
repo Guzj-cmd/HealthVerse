@@ -1,0 +1,43 @@
+/* Full viewport WebGL world, with accessible HTML surfaces at different depths. */
+#spatialWorld{position:fixed;inset:0;z-index:0;pointer-events:none;background:#f5f5f0}
+#spatialWorld canvas{display:block;width:100%;height:100%}
+.spatial-ready .dream-field{display:none}
+.spatial-ready .app-shell,.spatial-ready .workspace,.spatial-ready .content{background:transparent}
+.spatial-ready .content{padding:32px 36px 60px;perspective:1800px}
+.spatial-ready .chrome{background:#f5f5f0;border-bottom:1px solid #647580;box-shadow:0 10px 50px #455a6414}
+.spatial-ready .sidebar{background:linear-gradient(120deg,#f5f5f0,#f5f5f0);backdrop-filter:blur(18px);box-shadow:12px 0 50px #455a6414}
+.spatial-ready .panel{background:linear-gradient(135deg,#f5f5f0,#f5f5f0);border:1px solid #647580;border-radius:26px;box-shadow:0 22px 45px #455a6414,inset 0 2px 0 #455a6414,0 3px 0 #455a6414;transform:rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg));transition:transform .45s ease,box-shadow .45s ease;backdrop-filter:blur(12px)}
+.spatial-ready .panel:hover{box-shadow:0 28px 60px #455a6414,inset 0 2px 0 #455a6414,0 3px 0 #455a6414}
+.spatial-ready .camera-card,.spatial-ready .body-visual,.spatial-ready .compare{background:transparent;backdrop-filter:none;transform:none;overflow:hidden}
+.spatial-ready .camera-toolbar,.spatial-ready .source-controls,.spatial-ready .method-panel-label,.spatial-ready .compare-head,.spatial-ready .compare-controls,.spatial-ready .compare-footer,.spatial-ready .stage-legend{background:#f5f5f0}
+.spatial-ready .scene,.spatial-ready #scenePlaceholder,.spatial-ready .body-stage,.spatial-ready .compare-scene{background:transparent!important;backdrop-filter:none;isolation:auto}
+.spatial-ready #scenePlaceholder{height:540px;position:relative}
+.spatial-ready #scenePlaceholder>svg,.spatial-ready #scenePlaceholder>.scanline,.spatial-ready #scenePlaceholder>.object-tag,.spatial-ready .body-avatar,.spatial-ready .reach-field,.spatial-ready .axis-note,.spatial-ready .compare-scene>.mini-person,.spatial-ready .compare-scene>.mini-desk,.spatial-ready .compare-scene>.mini-monitor,.spatial-ready .compare-scene>.mini-cup,.spatial-ready .compare-scene>.sightline,.spatial-ready .compare-scene>.ghost-monitor,.spatial-ready .compare-scene>.angle-badge{display:none!important}
+.spatial-slot{position:relative;min-height:460px;touch-action:pan-y;cursor:grab}
+.spatial-slot:active{cursor:grabbing}
+.spatial-tools{position:absolute;top:18px;left:18px;right:18px;display:flex;gap:6px;align-items:center;z-index:3;font-size:12px;pointer-events:auto}
+.spatial-tools>span{margin-right:auto;padding:8px 12px;color:#283c49;background:#f5f5f0;border-radius:30px}
+.spatial-tools button{border:1px solid #647580;background:#f5f5f0;color:#283c49;border-radius:20px;padding:7px 12px;box-shadow:0 5px 12px #455a6414}
+.spatial-hint{position:absolute;left:20px;bottom:22px;z-index:2;font-size:12px;color:#283c49;background:#f5f5f0;padding:8px 12px;border:1px solid #647580;border-radius:30px;pointer-events:none}
+.spatial-model-status{position:absolute;right:20px;bottom:60px;color:#283c49;font-size:11px;z-index:2}
+.spatial-ready .scene-caption{position:relative;background:#f5f5f0;border:0;border-top:1px solid #647580;bottom:auto;left:auto;right:auto;border-radius:0}
+.spatial-ready .agent-orb{background:radial-gradient(circle at 30% 20%,#f5f5f0,#f5f5f0 38%,#f5f5f0 80%);box-shadow:inset -3px -5px 8px #455a6414,0 8px 18px #455a6414;animation:none}
+.spatial-ready .nav-item{border-radius:16px;transition:transform .3s,background .3s,box-shadow .3s}
+.spatial-ready .nav-item:hover{transform:translate3d(4px,-2px,0);background:#f5f5f0;box-shadow:0 10px 20px #455a6414}
+.spatial-ready .nav-item.active{background:linear-gradient(135deg,#f5f5f0,#f5f5f0);box-shadow:0 8px 20px #455a6414,inset 0 1px #455a6414;color:#283c49}
+.spatial-ready .primary-btn{background:linear-gradient(135deg,#f5f5f0,#f5f5f0);border:1px solid #647580;box-shadow:inset 0 1px #455a6414,0 5px 0 #455a6414,0 12px 22px #455a6414;transition:transform .25s}
+.spatial-ready .primary-btn:hover{transform:translateY(-2px)}
+.spatial-ready .primary-btn:active{transform:translateY(2px)}
+.spatial-ready .screen-head h1{letter-spacing:.01em;color:#283c49;text-shadow:0 2px #455a6414}
+.spatial-ready .metric-card,.spatial-ready .method-stage{background:linear-gradient(135deg,#f5f5f0,#f5f5f0);box-shadow:0 12px 24px #455a6414,inset 0 1px #455a6414;border:1px solid #647580}
+.spatial-ready .method-loop-map{background:#f5f5f0;border:1px solid #647580;backdrop-filter:blur(6px)}
+.spatial-ready .method-flow-arrow{transform:none!important;filter:drop-shadow(0 3px 2px #b6cdf3)}
+.graph-node text{text-anchor:middle;transform:none;font-size:15px}
+.graph-node.main text{font-size:17px}
+.graph-node circle{filter:drop-shadow(0 8px 8px #638ed027)}
+.spatial-tools{flex-wrap:wrap}
+.spatial-tools button{font-size:12px}
+.spatial-ready .body-stage{height:520px}.spatial-ready .compare-scene{height:500px}
+.spatial-unavailable #spatialWorld{display:none}
+@media(max-width:1000px){.spatial-ready .content{padding:24px 16px}.spatial-tools>span{display:none}.spatial-ready #scenePlaceholder{height:430px}.spatial-slot{min-height:380px}}
+@media(prefers-reduced-motion:reduce){.spatial-ready .panel{transform:none!important;transition:none}.spatial-ready .nav-item{transition:none}}

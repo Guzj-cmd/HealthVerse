@@ -1,0 +1,6 @@
+{
+  "exactTextAudio": true,
+  "stop": true,
+  "nextCuePauses": true,
+  "src": "http://localhost:8080/HealthVerse_Submission/api/fairy-voice.jsp?audio=1&id=a6dde4cb970da72ac04cac6019183aa12d056cf60cefd887fb1ebf02adfb476d"
+}

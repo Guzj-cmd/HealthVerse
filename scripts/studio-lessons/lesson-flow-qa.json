@@ -1,0 +1,14 @@
+{
+  "checks": [
+    "continuousDragIsOneStep",
+    "cameraFree",
+    "alternateSolution",
+    "overBudgetFails",
+    "undoRefunds",
+    "retryRestoresProblem",
+    "sourceLesson",
+    "validationFlow",
+    "return12.37"
+  ],
+  "errors": []
+}
