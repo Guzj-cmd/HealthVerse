@@ -76,3 +76,4 @@ console.log('Created index-clay.jsp and first-person-clay.jsp; original files un
 await import('./apply-clay-functionality.mjs');
 
 await import('./apply-reference-style.mjs');
+await import('./apply-posture-scope.mjs');
