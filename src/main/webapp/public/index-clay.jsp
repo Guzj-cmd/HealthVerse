@@ -1,9 +1,9 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <!doctype html><html lang="zh-CN"><head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="app-context" content="${pageContext.request.contextPath}"><meta name="theme-color" content="#ede5e8">
+  <meta name="app-context" content="${pageContext.request.contextPath}"><meta name="theme-color" content="#edf5f3">
   <link rel="icon" href="data:,"><title>坐姿检测 · HealthVerse</title>
-  <link rel="stylesheet" href="${pageContext.request.contextPath}/assets/css/posture-workspace.css?v=questions3">
+  <link rel="stylesheet" href="${pageContext.request.contextPath}/assets/css/posture-workspace.css?v=mintblue1">
   <script type="module" src="${pageContext.request.contextPath}/assets/js/posture-workspace.mjs?v=questions3"></script>
 </head><body>
   <header class="chrome"><a class="brand" href="#sense"><span class="brand-mark">H</span>HealthVerse</a><span class="crumb" id="crumb">坐姿检测</span><span class="header-note">关注每一次舒适落座</span></header>

@@ -1,6 +1,8 @@
 # HealthVerse：个人健康 AI 工作台
 
-## 当前界面范围（2026-12-11）
+## 当前界面范围（2026-12-12）
+
+默认入口 `public/index.jsp` 播放 **A 版细线条开场**。绿蓝线条从上方逐段落下，拼成坐在笔记本电脑前的人。电脑和桌子向左移，人物和椅子向右移，中间显示“HealthVerse——实时坐姿检测与分析”。点击“开始使用”进入工作台。支持跳过、重播和系统减少动态效果偏好。也可以通过 `public/index-clay.jsp#sense` 直接进入工作台。
 
 导航保留 **询问问题、坐姿检测、数据分析、排行榜** 四个入口。“询问问题”按五组提供 18 个可选问题：使用场景、设备尺寸、测距校准、距离范围和提醒习惯。支持逐题拒答、本步不回答和跳过剩余；可以全部跳过直接使用基础功能。跳过的实际尺寸保持未知，提醒偏好使用已标明的默认值，再进入“坐姿检测”选择独立模块：
 
@@ -10,7 +12,9 @@
 
 数据分析提供本机摘要、今天 / 近 7 天 / 全部筛选及 JSON 导出；排行榜先实现个人每日榜，以摄像头有效观测和完成休息计时计分，不包含多人服务。设置与摘要保存在浏览器，摄像头画面不保存。旧的动作反思、坐姿练习、判断挑战、标准动作示范、第一人称体验及环境分析已从当前页面和加载链中移除。下文的原有功能说明及研究数据是历史记录，不代表本轮开放功能。
 
-最新调整见 [可跳过问卷迭代记录](docs/ITERATION-20261211-OPTIONAL-QUESTIONNAIRE.md)，此前实现见 [三模块迭代记录](docs/ITERATION-20261211-THREE-MODULES.md) 与 [入口精简记录](docs/ITERATION-20261211-POSTURE-SCOPE.md)。前端入口源模板位于 `scripts/clay-functional-overrides/public/index-clay.jsp`；运行 `node scripts/apply-posture-scope.mjs` 同步页面，完整主题生成流程也会在最后执行此步骤。纯计算回归检查：`node --test scripts/tests/wellbeing-core.test.mjs`。
+最新调整见 [A 版细线条开场记录](docs/ITERATION-20261212-LINE-INTRO.md)。此前功能见 [可跳过问卷记录](docs/ITERATION-20261211-OPTIONAL-QUESTIONNAIRE.md)、[三模块记录](docs/ITERATION-20261211-THREE-MODULES.md) 与 [入口精简记录](docs/ITERATION-20261211-POSTURE-SCOPE.md)。
+
+前端源模板位于 `scripts/clay-functional-overrides/public/`，其中 `welcome-clay.jsp` 为开场，`index-clay.jsp` 为工作台。插图由 `scripts/welcome-scene.mjs` 生成。运行 `node scripts/apply-posture-scope.mjs` 同步页面和插图，完整主题生成流程也会在最后执行此步骤。运行 `node --test scripts/tests/intro-flow.test.mjs scripts/tests/wellbeing-core.test.mjs` 检查开场和检测功能。
 
 团队成员从[协作开发与联调对接文档](docs/TEAM-HANDOFF.md)开始，可以找到本地启动步骤、前后端接口、模型入口和联调验收清单。
 
