@@ -62,7 +62,8 @@ for(const dir of ['css','js']){
   fs.writeFileSync(path.join(dest,name),text);
  }
 }
-for(const [a,b] of [['index.jsp','index-clay.jsp'],['first-person.jsp','first-person-clay.jsp']]){
+{
+ const a='index.jsp', b='index-clay.jsp';
  const archived=path.join(import.meta.dirname,'legacy-page-sources',a.replace('.jsp','-classic.jsp'));
  const source=fs.existsSync(archived)?archived:path.join(root,'public',a);originals[path.relative(root,source)]=hash(source);
  let html=fs.readFileSync(source,'utf8').replaceAll('/assets/css/','/assets/clay-css/').replaceAll('/assets/js/','/assets/clay-js/');
@@ -70,7 +71,7 @@ for(const [a,b] of [['index.jsp','index-clay.jsp'],['first-person.jsp','first-pe
  fs.writeFileSync(path.join(root,'public',b),html);
 }
 fs.writeFileSync(path.join(root,'assets/clay-manifest.json'),JSON.stringify({palette,reference:'codex-clipboard-2e2972f8-f44f-4c54-b6ca-67372693c8cb.png',originals},null,2));
-console.log('Created index-clay.jsp and first-person-clay.jsp; original files unchanged.');
+console.log('Created index-clay.jsp; original files unchanged.');
 
 // Reapply behavior independently of palette generation.
 await import('./apply-clay-functionality.mjs');

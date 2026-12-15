@@ -40,7 +40,7 @@ export function createSubjectPose(landmarker){
     close:()=>landmarker.close(),
     detect(video,box,live=false){
       const empty={landmarks:[],worldLandmarks:[],personBox:box||null};
-      if(box===null)return empty;
+      if(box===null&&!live)return empty;
       const W=video.videoWidth,H=video.videoHeight;
       let best=null,bestScore=-Infinity;
       function consider(input,x,y,w,h){
@@ -61,7 +61,15 @@ export function createSubjectPose(landmarker){
           if(bestScore>=2.16)break;
         }
       }
+      // A missed person box is not evidence that the subject has left.
       if(!box || (!live && bestScore<2.04))consider(video,0,0,1,1);
+      if(live && box && !best){
+        const full=landmarker.detect(video);
+        const pts=full.landmarks?.[0], metric=full.worldLandmarks?.[0];
+        if(quality(pts,metric,null,W/H)>.45)
+          return {landmarks:[pts],worldLandmarks:[metric],personBox:null};
+      }
+      if(live&&!box&&bestScore<.45)return empty;
       return best||empty;
     }
   };

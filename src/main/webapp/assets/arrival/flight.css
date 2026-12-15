@@ -1,0 +1,73 @@
+@font-face{font-family:WenKai;src:url('../fonts/lxgw-wenkai/WenKai-Regular.woff') format('woff');font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;font-family:WenKai,"Microsoft Yahei",sans-serif;color:#143467}
+#arrival{isolation:isolate;position:relative;overflow:hidden;height:100vh;height:100dvh;min-height:300px;
+  background:radial-gradient(ellipse at 14% 52%,#fffee6ad,transparent 45%),linear-gradient(168deg,#59adf6,#9addff 38%,#fff4d9 79%,#ffe9cc)}
+#sky,.fade,.light{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.light{background:radial-gradient(ellipse at 18% 48%,#ffffffc9,transparent 40%);transition:opacity 1s}
+.welcome{position:absolute;left:7.7%;top:48%;transform:translateY(-50%);text-align:left}
+.pulse{width:clamp(76px,8.4vw,147px);color:#287af0;margin-bottom:2.1vh;overflow:visible}
+h1{margin:0;font:750 min(6.75vw,13vh)/1.07 'Segoe UI',Arial,sans-serif;letter-spacing:-.065em;
+  text-shadow:0 3px 0 #ffffff90,0 12px 35px #2767be16}
+h1 span{color:#2075ef}
+p{margin:2.2vh 0 5.6vh;font-size:clamp(18px,1.9vw,35px);letter-spacing:.16em;color:#214f81;font-weight:600}
+#enter,#motion{display:inline-flex;align-items:center;justify-content:center;cursor:pointer;font-family:inherit;text-decoration:none;transition:transform .25s,box-shadow .25s}
+#motion{position:absolute;right:4.3%;top:max(4.3%,env(safe-area-inset-top));color:#164880;font-size:16px;padding:10px 20px;gap:10px;
+  border:1px solid #fff9;border-radius:40px;background:#ffffff9e;backdrop-filter:blur(10px);box-shadow:0 4px 16px #1355ae14}
+#motion[hidden]{display:none}
+#motion svg{width:17px;height:17px}
+#enter{gap:2.2em;color:white;padding:.9em 1.45em;font-size:clamp(18px,1.52vw,26px);font-weight:600;letter-spacing:.07em;
+  border:1px solid #7dc0ff;border-radius:4em;background:linear-gradient(155deg,#359cff,#165fe9);
+  box-shadow:inset 0 2px 3px #ffffff54,0 4px 0 #175ac3,0 14px 30px -6px #165de980}
+#enter svg{width:1.23em;transition:transform .35s}
+#enter:hover,#motion:hover{transform:translateY(-3px)}
+#enter:hover svg{transform:translateX(5px)}
+#enter:active,#motion:active{transform:translateY(2px)}
+:focus-visible{outline:3px solid #134590;outline-offset:6px}
+.fade{background:#fff;opacity:0}
+[data-stage=flight] :is(.welcome,.light){visibility:hidden;opacity:0}
+[data-stage=landing] .welcome>*{animation:rise .78s cubic-bezier(.16,.76,.16,1) both}
+[data-stage=landing] .pulse path{stroke-dasharray:1;animation:trace .76s both}
+#title .letter{
+  display:inline-block;color:inherit;transform-origin:50% 84%;
+  --entry-x:0px;--entry-y:-55vh;--tilt:-8deg;
+}
+#title .accent{color:#2075ef}
+#title .letter:nth-child(even){--tilt:8deg}
+#title .letter:first-child{--entry-x:-1.95em;--entry-y:-.72em;--tilt:-21deg}
+#title .letter:last-child{--entry-x:1.8em;--entry-y:-.85em;--tilt:19deg}
+[data-stage=landing] .welcome h1{animation:none}
+@media(prefers-reduced-motion:no-preference){
+  [data-stage=landing] #title .letter{
+    animation:letter-hop 940ms linear calc(50ms + var(--order)*92ms) both;
+  }
+}
+/* The next letter lands 92 ms after its neighbor. React on the rebound. */
+@keyframes letter-hop{
+  0%{opacity:0;transform:translate(var(--entry-x),var(--entry-y)) rotate(var(--tilt)) scale(.8);animation-timing-function:cubic-bezier(.36,.01,.76,.36)}
+  14%{opacity:1}
+  38%{transform:translateY(0) scale(.95,1.075);animation-timing-function:ease-out}
+  44%{transform:translateY(.02em) scale(1.06,.83);animation-timing-function:ease-out}
+  57%{transform:translateY(-.21em) rotate(-4deg) scale(.97,1.035);animation-timing-function:ease-in}
+  71%{transform:translateY(.01em) scale(1.025,.94);animation-timing-function:ease-out}
+  83%{transform:translateY(-.045em) rotate(1.5deg);animation-timing-function:ease-in-out}
+  100%{opacity:1;transform:none}
+}
+[data-stage=landing] .welcome p{animation-delay:.82s}
+[data-stage=landing] .welcome #enter{animation-delay:1.04s}
+[data-stage=entering] .fade{transition:opacity .5s ease-in;opacity:1;pointer-events:all}
+[data-stage=entering] .welcome{transition:opacity .28s,translate .55s;opacity:0;translate:-4vw}
+@keyframes rise{from{opacity:0;transform:translateY(24px);filter:blur(6px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+@keyframes trace{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+#arrival.still .welcome{left:50%;top:48%;transform:translate(-50%,-50%);text-align:center}
+@media(max-aspect-ratio: 1/1){
+  .welcome{left:0;width:100%;text-align:center;top:25%}
+  .light{background:radial-gradient(ellipse 85% 40% at 50% 25%,#ffffffb0,transparent)}
+  h1{font-size:min(13vw,9vh)}
+  p{font-size:clamp(17px,4.25vw,26px);margin:1.2vh 0 2.8vh}
+  .pulse{width:9vh;margin-bottom:1vh}
+  #motion{top:max(2.6vh,env(safe-area-inset-top));font-size:14px;padding:8px 14px}
+  #enter{font-size:clamp(16px,2.3vh,22px);padding:.68em 1.3em}
+}
+@media(max-height:500px){#motion{font-size:13px;padding:7px 12px}#enter{font-size:16px;padding:.64em 1.25em}.pulse{width:58px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

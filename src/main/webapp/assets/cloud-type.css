@@ -1,0 +1,26 @@
+@font-face{font-family:HV Round;src:url("fonts/cloud/fredoka.woff2") format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:HV Fun;src:url("fonts/cloud/zcoolkuaile.woff2") format("woff2");font-display:swap}
+@font-face{font-family:HV Text;src:url("fonts/cloud/notosanssc.woff2") format("woff2");font-display:swap}
+:root,html body {--font:"HV Round","HV Text","Microsoft YaHei",sans-serif;--display:"HV Round","HV Fun","HV Text",sans-serif}
+body,button,select,input,textarea,option {font-family:var(--font)!important}
+body :is(.welcome h1,.welcome p,.home-title,.home-title span,.sidebar-brand strong,.main-nav .nav-item span:not(.nav-icon),.screen-head h1,.insights h2,.ref-card h2,.agent-title h2,#memberTitle,.ref-empty h2,.modal h2,.hv-attempts h2){
+  font-family:var(--display)!important;font-weight:500!important;letter-spacing:.015em
+}
+/* Fredoka's h/V pair overlaps across the two brand colors. */
+body :is(.welcome h1,.welcome h1 span,.home-title,.home-title span,.sidebar-brand strong,#memberTitle) {
+  font-kerning:none!important;
+  letter-spacing:normal;
+}
+body :is(.welcome h1,.home-title,.sidebar-brand strong){white-space:nowrap}
+@media(max-width:520px){
+  body .app-shell .chrome .chrome-actions #memberBtn{padding-inline:10px!important}
+  body #memberDialog #memberTitle{font-size:clamp(21px,6.6vw,26px);line-height:1.3}
+}
+body .welcome h1{font-size:min(6.8vw,13vh);line-height:1.09}
+body .welcome p{letter-spacing:.1em;font-size:clamp(21px,2.15vw,38px)}
+body .main-nav .nav-item span:not(.nav-icon){font-size:19px}
+body .screen-head h1 {font-size:32px!important}
+body .app-shell .insights h2,body .app-shell .agent h2,body #reflectionRoot .ref-card h2{font-size:24px}
+body :is(#todayScore,#neutralPercent,#restClock,#trackedTime,.insight-metrics strong){font-family:"HV Round","HV Text",sans-serif!important;font-weight:550}
+@media(max-width:800px){body .main-nav .nav-item span:not(.nav-icon){font-size:17px}body .screen-head h1{font-size:27px!important}}
+@media(max-aspect-ratio:1/1){body .welcome h1{font-size:min(13vw,9vh)}body .welcome p{font-size:clamp(19px,5.3vw,28px)}}

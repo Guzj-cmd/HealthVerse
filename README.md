@@ -1,5 +1,16 @@
 # HealthVerse：个人健康 AI 工作台
 
+## 下载与运行
+
+在 [GitHub Releases](https://github.com/Guzj-cmd/HealthVerse/releases) 选择适合的版本。
+
+| 版本 | 文件 | 启动方式 |
+| --- | --- | --- |
+| Windows 10 / 11 x64 | `HealthVerse-Windows-x64.zip` | 完整解压后运行 `HealthVerse.exe`。已包含 Java 和 Tomcat，需要 .NET Framework 4.8 和 WebView2。 |
+| 网页版 | `HealthVerse_Submission.war` | 将文件放入 Tomcat 9 的 `webapps` 目录，启动服务后打开 [本地首页](http://localhost:8080/HealthVerse_Submission/public/index.jsp)。 |
+
+如需在其他设备上通过浏览器使用摄像头，请为站点配置 HTTPS。桌面版和网页版各自保存账号及设置。更多信息见[桌面端说明](desktop/README.md)和[便携版说明](desktop/Portable.txt)。
+
 团队成员从[协作开发与联调对接文档](docs/TEAM-HANDOFF.md)开始，可以找到本地启动步骤、前后端接口、模型入口和联调验收清单。
 
 HealthVerse 是一个面向现实空间的交互设计课程原型。系统将视觉观察、用户任务、环境约束、反事实方案和短时自我实验组织成可纠正、可撤销的协同闭环。AI 被设计为协作者，而不是自动诊断或替用户作决定的裁判。

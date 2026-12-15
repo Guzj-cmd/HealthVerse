@@ -18,7 +18,7 @@
   function database() {
     if (!opening) {
       opening = new Promise((resolve, reject) => {
-        const req = indexedDB.open('healthverse.reflection.v1', 2);
+        const req = indexedDB.open('healthverse.reflection.v1' + (document.body.dataset.member || ''), 2);
         req.onupgradeneeded = () => {
           if(!req.result.objectStoreNames.contains('media'))req.result.createObjectStore('media',{keyPath:'id'});
           if(!req.result.objectStoreNames.contains('sessions'))req.result.createObjectStore('sessions', { keyPath: 'id' });
@@ -76,12 +76,14 @@
   function begin(sourceName, sourceDigest,file=null) {
     end();
     current=sessionFor(sourceName);current.originalFile=file;
+    current.meta.source = file || sourceName !== '摄像头实时画面' ? 'file' : 'camera';
     if(sourceDigest)current.meta.sourceDigest=sourceDigest;
     return current.meta.id;
   }
 
   function beginFile(sourceName, denseJobId, sourceDigest) {
     const session=sessionFor(sourceName), id=session.meta.id;
+    session.meta.source = 'file';
     if(denseJobId)session.meta.denseJobId=denseJobId;
     if(sourceDigest)session.meta.sourceDigest=sourceDigest;
     session.meta.complete=false;
@@ -289,11 +291,14 @@
       session.meta.issueCount++;
       session.counted = true;
     }
+    const stamp = session.meta.source === 'camera' ? Date.now() : session.meta.startedAt;
+    session.meta.observations ??= [];
+    window.HealthVerseStats.addObservation(session.meta.observations, session.meta.id, session.meta.source, stamp, t, posture);
     session.lastTime = t;
     session.meta.frameCount++;
     if(Number.isFinite(video.duration) && video.duration>0)session.meta.sourceDuration=video.duration;
     session.meta.duration=session.meta.sourceDuration??t;
-    const meta = { ...session.meta };
+    const meta = { ...session.meta, observations: session.meta.observations.map(row => ({...row})) };
     function prediction(value) {
       return value ? { label: value.label, confidence: value.confidence } : null;
     }
@@ -354,6 +359,10 @@
   }
 
   window.ReflectionStore = {
+    interruptObservation() {
+      const row = current?.meta.observations?.at(-1);
+      if (row) row.previousTime = null;
+    },
     begin, beginFile, end, capture:(...args)=>captureInto(current,...args), remove, clear, saveSceneObservation,
     media:async id=>(await read('media',id))[0],
     saveMedia:(id,blob,offset=0)=>enqueue(()=>write((sessions,frames,media)=>{

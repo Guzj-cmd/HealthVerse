@@ -1,0 +1,402 @@
+/* Personal setup uses the same surfaces and type as the workspace. */
+:is(#hvSetup,#hvPopup,#hvMeasure){
+  width:min(860px,94vw);max-height:94dvh;overflow:auto;padding:clamp(16px,3vw,34px);
+  color:var(--ink);background:linear-gradient(150deg,#f6fbff,#dfedff);border:2px solid white;border-radius:30px;
+  box-sizing:border-box;box-shadow:var(--raised-rim);margin:auto;font:16px/1.55 var(--font);
+}
+:is(#hvSetup,#hvPopup,#hvMeasure)::backdrop{background:#17467466;backdrop-filter:blur(9px)}
+#hvSetup{text-align:center}
+#hvSetup:has(.hvChoices){width:min(675px,94vw)}
+#hvPopup,#hvMeasure{width:min(580px,94vw)}
+:is(#hvSetup,#hvPopup,#hvMeasure) h2{font:500 clamp(22px,3vw,30px)/1.32 var(--display);margin:12px 0 5px;outline:none}
+:is(#hvSetup,#hvPopup,#hvMeasure) p,#hvAim{color:var(--muted);margin:6px 0 18px;font-size:16px}
+:is(#hvSetup,#hvPopup,#hvMeasure) :is(button,select,input:not([type=radio],[type=checkbox]),textarea){
+  border:1px solid #fff;border-radius:18px;background:var(--clay-face);padding:9px 17px;
+  color:var(--ink);font-size:16px;line-height:1.45;box-shadow:var(--clay-button);min-height:39px;cursor:pointer
+}
+:is(#hvSetup,#hvPopup,#hvMeasure) button:enabled:hover{transform:translateY(-2px)}
+:is(#hvSetup,#hvPopup,#hvMeasure) button:disabled{opacity:.55;cursor:default}
+:is(#hvSetup,#hvPopup,#hvMeasure) button.hvPrimary,#hvSetup button[aria-pressed=true]{
+  background:var(--action);box-shadow:var(--action-depth);color:#144f91;border-color:#90c9ff;font-weight:600
+}
+#hvSetup .hvPrimary{min-width:155px;font-size:18px;padding:11px 25px}
+.hvLine,.hvActions,.hvSteps,.hvLinks{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.hvLine{justify-content:space-between}
+.hvActions,.hvSteps{justify-content:center}
+:is(#hvSetup,#hvPopup,#hvMeasure) .hvActions{margin:20px 0 6px}
+.hvSteps span{color:#52709a}
+.hvSteps .current{background:#d2eaff;color:#13549a;border-radius:20px;padding:3px 12px;font-weight:bold}
+#hvSetup #hvSkip{font-size:14px;padding:5px 12px;min-height:32px}
+.hvChoices{display:grid;gap:13px;margin:20px 0 24px}
+#hvSetup .hvChoices label{display:flex;flex-direction:row;align-items:center;text-align:left;gap:16px;cursor:pointer;border-radius:20px;
+  border:2px solid white;background:var(--clay-face);box-shadow:var(--inner-rim);padding:13px 17px;transition:transform .16s}
+.hvChoices label:hover{transform:translateY(-2px)}
+#hvSetup .hvChoices label:has(:checked){background:var(--action);border-color:#58a5ff;box-shadow:var(--action-depth)}
+#hvSetup .hvChoices input{order:3;margin-left:auto;flex:none;width:21px;height:21px;accent-color:#247cef}
+.hvChoices b,.hvChoices small{display:block}
+.hvChoices b{font-size:18px}
+.hvChoices small{font-size:15px;color:#385b83}
+.hvChoices i{display:grid;place-items:center;width:46px;height:46px;border-radius:15px;background:linear-gradient(145deg,#ffffff60,transparent),var(--ic,#f67255);flex:none;box-shadow:inset 0 2px 2px #fff7,0 4px 7px #1c509133}
+.hvChoices label:nth-child(2){--ic:#2881f6}.hvChoices label:nth-child(3){--ic:#f4a323}.hvChoices label:nth-child(4){--ic:#248d9e}
+.hvChoices svg{width:29px;fill:none;stroke:white;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hvPair{display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:24px;margin:22px auto}
+.hvPrivacy,.hvCheck,#hvShareCard{background:var(--clay-face);border:2px solid #fff;box-shadow:var(--inner-rim);padding:25px;border-radius:24px;max-width:500px;margin:auto}
+.hvCheck{font-size:80px;background:linear-gradient(145deg,#99e6d0,#24ac88);color:white;width:100%;box-sizing:border-box}
+.hvBot{display:inline-block;flex:none;width:60px;height:60px;border-radius:50%;background:radial-gradient(circle at 40% 38%,white 0 6%,transparent 7%),radial-gradient(circle,#ffa547 22%,#ef683a 31%,#214c8c 32% 42%,transparent 43%),radial-gradient(circle at 36% 28%,white,#b4e0ff 49%,#4986dd 78%,#1f4586);box-shadow:0 6px 10px #21539430}
+#hvPreview{position:relative;background:#244b7b;aspect-ratio:4/3;border-radius:20px;overflow:hidden;box-shadow:0 0 0 3px #6aaeff}
+#hvPreview :is(video,canvas){position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transform:scaleX(-1)}
+#hvTrack{position:absolute;bottom:8px;left:8px;color:white;background:#123364cf;border-radius:24px;padding:5px 12px;font-size:14px}
+#hvCount:not(:empty){position:absolute;inset:0;display:grid;place-items:center;color:white;font:600 84px var(--font);background:#0e31564d;text-shadow:0 4px 14px #123667}
+.hvTips{display:grid;gap:16px;list-style:none;padding:0;margin:0;counter-reset:step}
+.hvTips li{background:var(--clay-face);box-shadow:var(--inner-rim);border-radius:15px;padding:16px 10px;text-align:left}
+.hvTips li:before{counter-increment:step;content:counter(step);margin:0 10px;color:#1664bf;background:#d7ebff;padding:4px 10px;border-radius:50%}
+.hvPoses,.hvPrefs,#hvBars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#hvSetup .hvPoses button{padding:7px}
+.hvPoses svg{height:75px;display:block;margin:auto}
+.hvPoses button:last-child{grid-column:1/-1}
+#hvMeasure #hvPhoto{display:block;margin:14px auto;width:auto;max-width:100%;max-height:36vh;cursor:crosshair;border-radius:12px}
+#hvLength{width:106px}
+#hvMessage{display:block;width:100%;box-sizing:border-box;margin:18px 0}
+#hvPopup li{margin-bottom:8px}
+#hvPopup li button{padding:3px 12px;font-size:14px;margin-left:15px}
+#hvNudgeBox,#hvNotice{position:fixed;z-index:2000;right:20px;top:16px;max-width:min(310px,88vw);padding:15px;box-shadow:var(--raised-rim);border:2px solid white;border-radius:22px;background:#fff6df;color:#6b3f20}
+#hvNotice{bottom:22px;top:auto;background:var(--clay-face);color:var(--ink)}
+#hvNudgeBox.left{left:20px;right:auto}
+#hvNudgeBox:not([hidden]){display:flex;align-items:center;gap:12px;pointer-events:none}
+#hvNudgeBox p{margin:4px 0;font-size:15px}
+#hvNudgeBox .hvBot{width:44px;height:44px}
+#mainContent #hvPersonal details{border-top:1px solid #c4dcf3;margin-top:18px;padding:14px 0}
+#hvPersonal summary{cursor:pointer;font-weight:bold}
+#hvPersonal label{display:flex;align-items:center;gap:10px;flex-wrap:wrap;color:#214874}
+#hvPersonal input[type=checkbox]{width:19px;height:19px;accent-color:#2374dc}
+#hvPersonal select{max-width:100%}
+#hvPersonal .hvPrefs{padding:16px 0}
+#hvPersonal .hvActions{margin:14px 0}
+#hvPersonal .hvLinks{justify-content:flex-start}
+#hvStats progress{display:block;width:100%;accent-color:var(--sky)}
+#hvBars p{margin:0 0 12px}
+#mainContent #hvRange,#mainContent #hvNap{font-size:15px;padding:7px 12px!important;min-height:38px}
+:is(#hvNap,#hvRange,#hvPreview,#hvNotice,#hvNudgeBox,#hvManage)[hidden]{display:none!important}
+@media(prefers-reduced-motion:no-preference){
+  #hvSetup[open],#hvPopup[open],#hvNudgeBox:not([hidden]){animation:hvRise .34s cubic-bezier(.2,1.45,.55,1)}
+  .hvBot{animation:hvBob 2.6s ease-in-out infinite}
+  @keyframes hvRise{from{opacity:0;transform:translateY(16px) scale(.97)}}
+  @keyframes hvBob{50%{transform:translateY(-5px) rotate(-6deg)}}
+}
+@media(max-width:680px){
+ .hvPair,.hvPrefs,#hvBars{grid-template-columns:1fr;gap:14px}
+ .hvSteps{gap:8px;font-size:14px}
+ #hvSetup .hvLine small{display:none}
+ #hvSetup .hvChoices label{padding:10px;gap:9px}
+ #hvSetup .hvChoices b{font-size:16px}
+ #hvSetup .hvChoices small{font-size:14px}
+ .hvChoices i{width:37px;height:37px}
+ .hvTips{gap:6px}
+ .hvTips li{padding:8px}
+ .hvPoses svg{height:42px}
+ #hvPreview{max-width:315px;margin:auto}
+ #hvSetup .hvActions{gap:8px}
+}
+.chrome-actions .hvTool svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round}
+.chrome-actions #memberBtn:before{content:"";display:inline-block;vertical-align:middle;margin-right:7px;background:radial-gradient(circle at 50% 37%,white 18%,transparent 20%),radial-gradient(ellipse 40% 39% at 50% 98%,white 97%,transparent),linear-gradient(135deg,#58c0ff,#216aeb);width:24px;height:24px;border-radius:50%}
+#mainContent #hvPersonal{display:grid;grid-template-columns:clamp(190px,19vw,258px) minmax(0,1fr);padding:0;overflow:hidden;height:max(470px,calc(100dvh - 130px));margin-bottom:0;box-sizing:border-box;grid-template-rows:minmax(0,1fr)}
+#hvMenu{padding:18px 14px;min-height:0;overflow:auto;background:#e7f4ff99;border-right:1px solid #bfdaf1;scrollbar-width:thin}
+#hvMenu small{display:block;color:#43638e;margin:13px 8px 6px;font-size:14px}
+#hvMenu #hvSearch{width:100%;min-width:0;padding:9px 14px!important;margin-bottom:6px}
+#mainContent #hvMenu button{display:block;text-align:left;width:100%;min-height:37px;font-size:16px;padding:5px 10px!important;margin-bottom:3px;border:0!important;box-shadow:none!important;background:transparent!important}
+#mainContent #hvMenu button:hover{background:#ffffffb0!important}
+#mainContent #hvMenu button[aria-pressed=true],#mainContent #hvDays button[aria-pressed=true]{box-shadow:var(--action-depth)!important;background:var(--action)!important;color:#123b79!important}
+#hvMenu b{color:#255fc3;display:inline-block;min-width:23px;text-align:center}
+#hvPersonal [hidden],.hvNoReview{display:none!important}
+#hvOptions{padding:clamp(14px,2vw,30px);min-width:0;display:flex;flex-direction:column;gap:20px;min-height:0;overflow:auto;scrollbar-width:thin}
+#hvOptions>section>h2{border-bottom:1px solid #bdd7ef;padding:2px 0 16px;margin:0 0 10px}
+#hvOptions footer{margin-top:auto;display:flex;justify-content:flex-end}
+#mainContent #hvTry{background:linear-gradient(140deg,#ffe4a0,#ffc872)!important;color:#76410e!important;box-shadow:inset 0 2px 2px #fffd,0 3px #e09a49,0 5px 9px #9f5b1921!important}
+#hvOptions>section>label,#hvKinds label{justify-content:space-between;padding:16px 0;border-bottom:1px solid #cadaed;font-size:17px}
+#hvOptions label small{display:block;font-size:14px;margin-top:5px;color:var(--muted)}
+#hvPersonal input[role=switch]{appearance:none;display:block;border:none;border-radius:50px;background:#a7bfd9!important;width:45px;height:25px;position:relative;cursor:pointer;box-shadow:inset 0 1px 3px #12366733}
+#hvPersonal input[role=switch]:checked{background:#3785f5!important}
+#hvPersonal input[role=switch]:before{content:'';position:absolute;left:3px;top:3px;height:19px;width:19px;border-radius:50%;background:white;transition:transform .2s;box-shadow:0 2px 4px #12366733}
+#hvPersonal input[role=switch]:checked:before{transform:translateX(20px)}
+#hvCamera{width:min(100%,460px);border-radius:16px;display:block;margin-top:16px;transform:scaleX(-1)}
+#hvOptions select{max-width:min(100%,254px)}
+#hvOptions :is(p,small){line-height:1.7}
+#hvDays{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(3px,.6vw,9px);max-width:354px}
+#mainContent #hvOptions #hvDays button{
+  display:grid;place-items:center;padding:0!important;min-width:0!important;width:100%;max-width:44px;
+  height:auto!important;min-height:0!important;aspect-ratio:1;line-height:1!important;text-align:center;
+  letter-spacing:0;text-indent:0;margin:0!important;justify-self:center
+}
+#hvOptions .mine-progress{margin-top:14px}
+#hvNudgeBox{scale:var(--size,1);transform-origin:top right}
+#hvNudgeBox.bottomRight,#hvNudgeBox.bottomLeft,#hvNudgeBox.bottom{bottom:24px;top:auto;transform-origin:bottom right}
+#hvNudgeBox.bottomLeft,#hvNudgeBox.left{left:20px;right:auto;transform-origin:left}
+#hvNudgeBox.center,#hvNudgeBox.bottom{left:50%;translate:-50% 0;right:auto;transform-origin:center}
+#hvNudgeBox canvas{width:108px;border-radius:10px}
+#hvNudgeBox:has(canvas){flex-wrap:wrap}
+.hvEdge:after,.hvPulse:after{content:'';position:fixed;inset:0;pointer-events:none;z-index:1998;box-shadow:inset 0 0 50px #ff773476}
+.hvPulse:after{animation:hvFlash .6s}
+body.hvPulse:not(.hvEdge):after{animation:hvFlash .6s forwards;box-shadow:none}
+@keyframes hvFlash{50%{box-shadow:inset 0 0 85px #ff7a5599}}
+#hvNudgeBox[data-appearance="直接显示"]{animation:none}
+#hvNudgeBox[data-appearance="滑入"]{animation:hvSlide .32s}
+@keyframes hvSlide{from{transform:translateY(-25px);opacity:0}}
+.hvStill :is(.hvBot,#hvNudgeBox,#hvSetup,#hvPopup),.hvStill:after{animation:none!important}
+@media(max-width:850px){
+ #mainContent #hvPersonal{grid-template-columns:1fr;height:auto;grid-template-rows:auto auto;min-height:0}
+ #hvMenu{display:flex;flex-wrap:wrap;gap:5px;max-height:168px;overflow:auto}
+ #hvMenu small{display:none}
+ #mainContent #hvMenu button{width:auto;font-size:14px}
+ #hvOptions{max-height:none}
+ .chrome-actions{gap:6px!important}
+ .chrome-actions .hvTool{display:grid!important;place-items:center}
+}
+@media(max-width:680px){
+ .app-shell .chrome .chrome-actions .quiet-btn,.chrome .brandline :is(b,#crumb){display:none!important}
+ .app-shell .chrome .chrome-actions #memberBtn{font-size:0!important;min-width:38px!important;padding:6px!important}
+ .chrome-actions #memberBtn:before{margin:0}
+ .app-shell .chrome .chrome-actions button{margin:0!important;min-width:32px!important;width:35px!important;height:36px!important}
+}
+html body .app-shell .chrome .chrome-actions button.hvTool{padding:0!important;display:grid;place-items:center}
+.chrome-actions .hvTool svg{min-width:21px}
+#mainContent #hvOptions button:not([data-remove]),#mainContent #hvOptions select{padding:9px 16px!important;min-height:40px;font-size:16px!important}
+#mainContent #hvOptions #hvPreviewBtn{margin:14px 0}
+#mainContent #hvMenu #hvSearch{background:#f3faff!important;color:#214874!important;box-shadow:inset 0 2px 5px #598cc838!important;border:1px solid #b4d6f8!important;border-radius:14px!important}
+#hvMenu{scrollbar-color:#8ebdec #dcedff}
+#hvMenu button b{font-family:"Segoe UI Symbol",sans-serif;font-size:18px}
+#hvOptions input[type=time]{font-size:16px;padding:7px}
+
+#hvSetup #hvTitle { text-wrap:balance; letter-spacing:normal }
+#hvTitle .hvWordmark, #hvTitle .hvQuestion { white-space:nowrap }
+#hvTitle .hvWordmark { letter-spacing:.018em; font-kerning:none }
+#hvTitle .hvWordmark span { margin-inline-start:.095em; color:#2476dd }
+/* Settings use the same lifted surfaces and daylight palette as the workspace. */
+#hvPersonal{--rule:#b9d6f0;--soft:#eff8ffe0;--sub:#365982;--heading:#153765}
+#hvOptions>section>h2{margin:0 0 14px;padding:3px 0 16px;border-color:var(--rule)}
+#hvOptions>section>label,#hvKinds label{border-color:var(--rule)}
+#hvMenu,#hvOptions{scrollbar-color:#78abe1aa transparent;scrollbar-width:thin;overscroll-behavior:contain}
+#hvMenu {padding:15px 13px 22px}
+#hvMenu b {margin-right:6px}
+#hvMenu small {font-weight:600;letter-spacing:.05em;font-size:13px}
+#hvOptions>section{min-width:0}
+#hvOptions .hvThemes{padding:0;border:0;margin:20px 0 15px;min-width:0}
+#hvOptions .hvThemes legend{color:var(--heading);font-size:17px;margin-bottom:14px}
+#hvOptions .hvThemes>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.3vw,22px)}
+#hvOptions .hvThemes label{
+  position:relative;display:grid;justify-items:center;gap:10px;min-width:0;
+  padding:7px 7px 12px;background:var(--soft);box-shadow:var(--inner-rim);
+  color:var(--heading);border:2px solid transparent;border-radius:19px;cursor:pointer;
+}
+#hvOptions .hvThemes svg{display:block;width:100%;border-radius:12px}
+#hvOptions .hvThemes input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;margin:0}
+#hvOptions .hvThemes label:has(:checked){border-color:#4198f7;box-shadow:0 3px 0 #478fe2,0 7px 14px #2664b629;font-weight:700}
+#hvOptions .hvThemes label:has(:checked):after{
+  position:absolute;content:"✓";top:12px;right:12px;border-radius:50%;width:23px;height:23px;
+  background:#2378e6;color:white;font:700 15px/23px system-ui;text-align:center;border:2px solid white;pointer-events:none
+}
+#hvOptions .hvThemes label:has(:focus-visible){outline:3px solid #519ded;outline-offset:3px}
+#hvOptions .hvThemes label:hover{border-color:#7cb9f3}
+#hvOptions .hvCamStage{background:var(--soft);margin-top:24px;text-align:center;border-radius:23px;
+  padding:clamp(14px,2vw,28px);box-shadow:var(--inner-rim)}
+.hvCamTips{display:flex;align-items:center;justify-content:center;gap:3%;text-align:left;flex-wrap:wrap}
+.hvCamTips svg{width:min(230px,52%)}
+#hvOptions .hvCamTips strong{font-size:20px;color:var(--heading)}
+#hvOptions .hvCamTips p{font-size:15px;margin:8px 0;color:var(--sub)}
+.hvCamStage:has(video:not([hidden])) .hvCamTips{display:none}
+#hvOptions #hvCamera{display:block;width:min(100%,560px);max-height:39dvh;margin:0 auto;object-fit:contain}
+#mainContent #hvOptions #hvPreviewBtn{margin:21px 0 4px;background:var(--action)!important;box-shadow:var(--action-depth)!important}
+#hvPersonal #hvOptions .hvActions{justify-content:flex-start}
+#mainContent #hvOptions select{max-width:min(100%,255px);text-overflow:ellipsis}
+#hvOptions select:focus-visible,#hvOptions button:focus-visible,#hvMenu button:focus-visible{outline:3px solid #599aeb!important;outline-offset:3px}
+@supports (appearance:base-select){
+  #hvPersonal select,#hvPersonal select::picker(select){appearance:base-select}
+  #hvPersonal select::picker(select){
+    min-width:anchor-size(width);max-width:min(350px,90vw);padding:6px;margin-block:7px;
+    background:#f1f8ff;border-radius:18px;border:1px solid #fff;color:#153765;
+    box-shadow:0 3px 1px #96bde8,0 12px 30px #1b497f40
+  }
+  #hvPersonal select option{
+    color:inherit;background:transparent;padding:10px 12px;line-height:1.45;
+    font-size:16px;border-radius:12px;white-space:normal;overflow-wrap:anywhere;cursor:pointer
+  }
+  #hvPersonal select option:checked{background:#d5ebff;color:#154f99}
+  #hvPersonal select option:is(:hover,:focus-visible){background:#c4e3ff;color:#143765}
+  #hvPersonal select option::checkmark{order:2;margin-left:auto}
+  #hvPersonal select::picker-icon{color:currentColor;align-self:center}
+}
+/* Night keeps the artwork and surface highlights. Never dim the whole UI. */
+html body.hvNight #spatialWorld{background:linear-gradient(#18366a,#4774a9 64%,#91b4d8)!important}
+body.hvNight #spatialWorld:after{position:absolute;inset:0;content:"";background:linear-gradient(165deg,#203970de,#24458175);pointer-events:none}
+body.hvNight .app-shell :is(.chrome,.sidebar),body.hvNight #mainContent #hvPersonal{
+  background:linear-gradient(140deg,#305486f7,#213d69fa)!important;color:#f0f7ff!important;
+  border:1px solid #7498c2!important;box-shadow:inset 1px 2px 1px #c8e2ff46,0 4px #193357,0 14px 28px -6px #12294c80!important
+}
+body.hvNight .app-shell .chrome :is(.home-title,#crumb),body.hvNight .app-shell .sidebar .sidebar-brand :is(strong,span),
+body.hvNight .app-shell .main-nav button.nav-item:not(.active):not(:hover),
+body.hvNight #mainContent .screen-head :is(h1,p){color:#eef7ff!important}
+body.hvNight .app-shell .chrome .home-title span{color:#86cdff!important}
+body.hvNight #hvPersonal{--rule:#5376a0;--heading:#f6faff;--sub:#c7def9;--soft:#385b88;
+  --inner-rim:inset 0 2px 1px #dbedff26,0 3px #142f5499,0 6px 12px #13284d42}
+body.hvNight #hvMenu{background:#203c67b0;border-color:var(--rule)}
+body.hvNight #mainContent #hvMenu button:not([aria-pressed=true]){color:#e6f1ff!important}
+body.hvNight #mainContent #hvMenu button:not([aria-pressed=true]):hover{background:#4671a5!important}
+body.hvNight #hvMenu button:not([aria-pressed=true]) b,body.hvNight #hvMenu small{color:#9ad3ff}
+body.hvNight #mainContent #hvPersonal #hvSearch{background:#233e65!important;border-color:#5c81ae!important;color:white!important}
+body.hvNight #hvSearch::placeholder{color:#b7d0ee}
+body.hvNight #mainContent #hvOptions>section>:is(label,h2,p,strong,summary,h3),body.hvNight #hvOptions #hvKinds label,
+body.hvNight #mainContent #hvOptions #hvAccountArea+p{color:var(--heading)!important}
+body.hvNight #hvOptions label small{color:var(--sub)!important}
+body.hvNight #hvOptions .panel{color:#153765!important}
+body.hvNight #hvOptions .hvThemes label:has(:checked){border-color:#95d7ff}
+body.hvNight #hvOptions select,body.hvNight #hvOptions select::picker(select){background:#375a85!important;color:#f1f8ff!important;border-color:#6486b0!important;box-shadow:var(--inner-rim)!important}
+@media(max-width:850px){
+  #hvMenu{max-height:185px;padding:12px 14px}
+  #hvOptions{padding:18px 16px}
+  #hvOptions .hvThemes label{padding:4px 4px 8px;border-radius:14px;font-size:14px}
+  #hvOptions .hvThemes label:has(:checked):after{width:16px;height:16px;font-size:11px;line-height:16px;right:6px;top:6px}
+  .hvCamTips{text-align:center}
+  #hvOptions .hvCamTips strong{font-size:18px}
+  #hvOptions .hvCamTips p{font-size:14px}
+}
+
+#hvOptions #hvDays{margin:12px 0 16px}
+#hvOptions #hvStreak{margin-bottom:18px}
+#hvOptions>section:has(.hvCamStage){display:flex;flex-direction:column;flex:1}
+#hvOptions .hvCamStage{display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1;max-height:510px}
+#hvOptions .hvCamTips{width:100%}
+@media(min-width:851px){
+  #mainContent #hvMenu button{min-height:32px;font-size:15px;line-height:1.3;padding:4px 8px!important;margin-bottom:2px}
+  #hvMenu small{margin:9px 8px 4px}
+}
+@media(max-width:680px){
+  html body .app-shell .chrome .chrome-actions:has(#hvShare) button.quiet-btn{display:none!important}
+  #hvMenu{border-right:0;border-bottom:1px solid var(--rule)}
+}
+
+@media(min-width:851px){
+  #hvMenu small{line-height:1.35;margin:8px 8px 3px}
+  #mainContent #hvMenu button{min-height:30px;margin-bottom:2px;padding-block:3px!important}
+}
+
+/* Keep the settings title inside its searchable menu. */
+#mainContent .view[data-screen=mine]>.screen-head{display:none}
+#mainContent .view:not([data-screen=mine])>.screen-head{
+  display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;
+  gap:12px;min-height:0;margin:0 0 18px;padding:0
+}
+#mainContent .view>.screen-head>div:has(>h1){min-width:0}
+#mainContent .view>.screen-head>:is(.launch-summary,.review-actions){margin:0}
+#mainContent [data-screen=sense]:not(.is-monitoring) .status-cluster,
+#mainContent [data-screen=sense].is-monitoring .launch-summary,
+#mainContent [data-screen=body]:not(:has(#reviewLaunch:not([hidden]))) .launch-summary,
+#mainContent .view .review-actions:not(:has(button:not([hidden]))){display:none}
+#mainContent .view > .screen-head .status-cluster {flex-wrap:wrap;max-width:100%}
+#mainContent :is(#scenePlaceholder,#reviewLaunch) .input-choices {margin-top:0}
+
+/* The section name and search stay with the settings list, even when scrolled. */
+#hvMenu{padding-top:0}
+#hvMenu .hvMenuHead{position:sticky;z-index:2;top:0;flex:0 0 100%;padding:15px 1px 8px;background:linear-gradient(#e7f4ff 90%,transparent)}
+#hvMenu .hvMenuHead h2{margin:0 7px 10px;color:var(--heading);font-size:22px;line-height:1.35}
+#hvMenu .hvMenuHead label{position:relative;display:block}
+#hvMenu .hvMenuHead svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:18px;color:var(--sub);pointer-events:none}
+#mainContent #hvMenu .hvMenuHead #hvSearch{margin:0;padding:8px 10px 8px 38px!important;width:100%;box-sizing:border-box}
+body.hvNight #hvMenu .hvMenuHead{background:linear-gradient(#233f69 90%,transparent)}
+#hvOptions .hvTraining,#hvOptions .hvTrainingFoot,#hvOptions .hvMode{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+#hvOptions .hvTraining>div:first-of-type,#hvOptions .hvTrainingFoot strong{flex:1 1 140px;min-width:0;overflow-wrap:anywhere}
+#hvOptions .hvTraining strong{font-size:19px}
+#hvOptions .hvTraining small{display:block;margin-top:4px;color:var(--sub)}
+#hvOptions .hvBot{flex:none;margin:0}
+#mainContent #hvOptions .hvMode [aria-pressed=true],#mainContent #hvQuickGood,#mainContent #hvTrain{background:var(--action)!important;box-shadow:var(--action-depth)!important;color:#153c71!important}
+#mainContent #hvQuickBad{background:linear-gradient(#ffedbd,#ffd282)!important;box-shadow:0 3px #ebaa55,0 6px 10px #c3782529!important;color:#7a4215!important}
+#hvOptions .hvTrainingGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,224px),1fr));gap:18px;margin:22px 0}
+#hvOptions .hvTrainingGrid>div{display:flex;flex-direction:column;gap:12px;padding:18px;background:var(--soft);border:1px solid var(--rule);border-radius:20px;box-shadow:inset 0 2px 2px #ffffff55,0 4px 0 #417cc82b,0 8px 16px #22549415}
+#hvOptions .hvTrainingGrid h3,#hvOptions .hvTrainingGrid p{margin:0}
+#hvOptions .hvTrainingGrid p{flex:1;color:var(--sub);font-size:15px;line-height:1.5}
+#hvOptions .hvTrainingGrid label{justify-content:space-between;min-height:40px}
+#hvOptions .hvTrainingFoot{margin-bottom:16px}
+@media(max-width:850px){
+  #hvMenu .hvMenuHead{display:flex;gap:12px;align-items:center;padding:8px 0}
+  #hvMenu .hvMenuHead h2{margin:0;font-size:19px}
+  #hvMenu .hvMenuHead label{flex:1;min-width:0}
+}
+
+/* Use the workspace type scale for navigation, headings and controls. */
+#mainContent #hvPersonal :is(h2,h3,strong,#hvMenu small,#hvMenu button,#hvSearch,#hvOptions button,#hvOptions label),
+#mainContent :is(#scenePlaceholder,#reviewLaunch) .input-choice strong,
+#mainContent #sceneShortcuts button span,#taskList strong{
+  font-family:var(--display)!important;font-weight:500!important;letter-spacing:.015em
+}
+#mainContent #hvPersonal :is(p,small:not(#hvMenu small),select,textarea){font-family:var(--font)!important}
+#mainContent #hvMenu button{font-size:16px}
+#mainContent #hvMenu small{font-size:14px}
+#mainContent #hvMenu .hvMenuHead h2{font-size:24px}
+.app-shell .sidebar .sidebar-brand{display:none!important}
+.app-shell .sidebar .main-nav{margin-top:0!important}
+#mainContent :is(#scenePlaceholder,#reviewLaunch) .input-choices{
+  gap:clamp(18px,2vw,28px);margin:0 0 24px;align-items:stretch
+}
+.app-shell #mainContent :is(#scenePlaceholder,#reviewLaunch) .input-choice:is(#startCameraBtn,#importVideoBtn,#myVideosBtn,#showDemosBtn):enabled{
+  min-height:clamp(288px,39dvh,420px);gap:7px;padding:clamp(20px,3dvh,34px) 16px!important
+}
+#mainContent :is(#scenePlaceholder,#reviewLaunch) .input-art{height:clamp(105px,14.8dvh,175px);width:75%;margin:0 0 7px}
+#mainContent :is(#scenePlaceholder,#reviewLaunch) .input-choice strong{font-size:clamp(24px,2.1vw,31px)}
+#mainContent :is(#scenePlaceholder,#reviewLaunch) .choice-go{margin-top:11px}
+#mainContent #scenePlaceholder .shoot-guide{display:grid;gap:clamp(18px,2vw,28px);grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:22px}
+#mainContent #scenePlaceholder .entry-strip{margin:0;min-height:152px;align-content:center;justify-content:flex-start;gap:14px;padding:19px 24px}
+#mainContent #scenePlaceholder .entry-strip h2{margin-right:auto}
+#mainContent #scenePlaceholder .entry-strip button{padding:8px 15px!important;min-height:40px;white-space:normal}
+#mainContent #scenePlaceholder .shoot-tips ol{display:grid;gap:7px;margin:0;width:100%}
+#mainContent #scenePlaceholder .shoot-tips li{font-size:15px}
+#mainContent #scenePlaceholder .launch-footer h2{width:100%}
+#mainContent #scenePlaceholder .launch-footer button{flex:1;min-height:52px}
+#mainContent [data-screen=sense]:not(.is-monitoring)>.source-options{margin:0!important;width:100%!important}
+#mainContent #sceneShortcuts{display:block;margin:0}
+#mainContent #sceneShortcuts>div{margin-top:16px;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+#mainContent #sceneShortcuts button{justify-content:flex-start;text-align:left;padding:12px 6%!important;gap:12px;min-height:clamp(74px,10vh,105px)}
+#sceneShortcuts button span{font-size:17px}
+#sceneShortcuts button small{display:block;color:var(--muted);font:14px/1.5 var(--font);margin-top:3px}
+#sceneShortcuts [data-picture]{width:42px;height:42px;background:#fff9;border-radius:14px}
+@container launch (max-width:820px){
+  #mainContent #sceneShortcuts>div{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #mainContent #scenePlaceholder .shoot-guide{grid-template-columns:1fr}
+  #mainContent #scenePlaceholder .entry-strip{min-height:0;padding:16px}
+}
+@container launch (max-width:560px){
+  .app-shell #mainContent :is(#scenePlaceholder,#reviewLaunch) .input-choice:is(#startCameraBtn,#importVideoBtn,#myVideosBtn,#showDemosBtn):enabled{
+    min-height:0;display:grid;grid-template-columns:30% 1fr;justify-items:start;gap:5px 12px;text-align:left;padding:17px 14px!important
+  }
+  #mainContent :is(#scenePlaceholder,#reviewLaunch) .input-art{grid-row:1/4;width:100%;height:auto;margin:0}
+  #mainContent :is(#scenePlaceholder,#reviewLaunch) .input-choice strong{font-size:21px}
+  #mainContent :is(#scenePlaceholder,#reviewLaunch) .choice-go{margin-top:3px;padding:6px 13px;gap:8px}
+  #mainContent #sceneShortcuts button{display:flex;flex-direction:column;justify-content:center;gap:6px;text-align:center;white-space:normal}
+  #sceneShortcuts button small{font-size:12px}
+}
+
+#mainContent .launch-summary{
+  display:flex;align-items:center;gap:10px;padding:9px 13px;
+  border-radius:21px;background:linear-gradient(105deg,#f7fcff,#dfedffed);border:2px solid #fffc;
+  box-shadow:0 4px 0 #8abdf0,0 8px 15px #3b7eb421;color:var(--ink)
+}
+#mainContent .launch-summary i{color:#287ae4}
+#mainContent .launch-summary strong{font-size:18px}
+#mainContent .launch-summary span{font-size:15px}
+#mainContent .launch-summary progress{accent-color:#2187ef;width:clamp(70px,7vw,135px);height:9px}
+#mainContent .launch-summary button{font-size:15px;padding:6px 14px!important;min-height:34px;margin-left:auto}
+body.hvNight #mainContent .launch-summary{background:#193255;border-color:#5e88ac;color:#effaff}
+@media(min-width:1100px){
+  #mainContent .view:is([data-screen=analytics],[data-screen=ranking],[data-screen=body]:has(#reviewLaunch:not([hidden])),[data-screen=sense]:not(.is-monitoring)){margin-top:-6px}
+}
+@media(max-width:760px){
+  #mainContent .launch-summary{width:100%;display:grid;grid-template-columns:auto 1fr auto;gap:4px 8px;padding:10px 12px}
+  #mainContent .launch-summary button{grid-area:1/3/3/4;padding:5px 9px!important;font-size:13px}
+  #mainContent .launch-summary strong{font-size:16px}
+  #mainContent .launch-summary span{grid-column:1/3;font-size:13px}
+  #mainContent .launch-summary progress{display:none}
+}
+
+@media(max-width:1380px){
+  #mainContent .launch-summary progress{display:none}
+}
+@media(min-width:961px){
+  #mainContent .view:is([data-screen=sense],[data-screen=body])>.screen-head:has(.launch-summary)>div:has(>h1){flex:1 1 280px}
+}

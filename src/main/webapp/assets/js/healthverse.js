@@ -5,7 +5,7 @@
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
   const appContext = document.querySelector('meta[name="app-context"]')?.content?.replace(/\/$/, '') || '';
 
-  const labels = {sense:'视频分析',body:'动作反思',studio:'坐姿练习',judgment:'判断挑战',demonstration:'标准动作示范',firstperson:'第一人称体验'};
+  const labels = {sense:'视频分析',body:'动作反思纠正',analytics:'数据分析',ranking:'排行榜',mine:'设置'};
 
   const state = {
     view: 'sense',
@@ -34,7 +34,6 @@
     spatialRelations: [],
     spatialRuntime: null,
     spatialRuntimePromise: null,
-    temporalTracker: null,
     temporalSnapshot: null,
     latestPosture: null,
     sessionStartedAt: null,
@@ -54,9 +53,6 @@
     postureModel: null,
     postureRuntime: null,
     postureModelPromise: null,
-    postureCandidate: null,
-    postureCandidateSince: 0,
-    lastPostureInferenceAt: 0
   };
 
   const crumb = $('#crumb');
@@ -82,6 +78,7 @@
     importBatch.abort();
     importBatch = null;
     $('#cancelReflectionImports').hidden = true;
+    $('#importReview').disabled = false;
     $('#reflectionImportStatus').textContent = '补录已停止，已分析的部分可以回看。';
   }
 
@@ -91,16 +88,7 @@
     LCL: '左腿交叉', LLR: '双腿偏右', LLL: '双腿偏左'
   };
 
-  const POSTURE_GUIDANCE = {
-    TLF: '如果这个前倾不是当前任务所需，可以让背部稍作支撑或把内容移近；也可以忽略。',
-    TLB: '如果后倾影响当前操作，可以轻微调整椅背或桌面距离；也可以保持现状。',
-    TLL: '左倾已持续出现，可以尝试把常用物品移近身体中线；先确认是否由任务造成。',
-    TLR: '右倾已持续出现，可以尝试把常用物品移近身体中线；先确认是否由任务造成。'
-  };
-
-  const MIN_PHASE_EVIDENCE_MS = 5000;
-
-  const PROFILE_STORAGE_KEY = 'healthverse.profile.v1';
+  const PROFILE_STORAGE_KEY = 'healthverse.profile.v1' + (document.body.dataset.member || '');
 
   function emptyLocalProfile() {
     return {
@@ -148,6 +136,7 @@
     const memories = state.localProfile.memories;
     updateVisionMetric('#memoryCount', `已保存 ${memories.length} 条偏好`);
     const legacy=$('#legacyExperiments');
+    if ($('#savedPreferences')) $('#savedPreferences').hidden = !memories.length && !state.localProfile.experiments.length;
     if(legacy)legacy.replaceChildren(...state.localProfile.experiments.map(item=>{
       const p=document.createElement('p');p.textContent='旧版体验记录 · '+(item.startedAt||item.createdAt||'日期未记录')+' · '+(Number.isFinite(item.comfort)?'舒适度 '+item.comfort+'/10':'未填写感受');return p;
     }));
@@ -195,18 +184,12 @@
     toastTimeout = window.setTimeout(() => toastNode.classList.remove('show'), duration);
   }
 
-  const POSE_CONNECTIONS = [
-    [0,1],[1,2],[2,3],[3,7],[0,4],[4,5],[5,6],[6,8],[9,10],
-    [11,12],[11,13],[13,15],[15,17],[15,19],[15,21],[17,19],
-    [12,14],[14,16],[16,18],[16,20],[16,22],[18,20],[11,23],[12,24],
-    [23,24],[23,25],[25,27],[27,29],[29,31],[27,31],
-    [24,26],[26,28],[28,30],[30,32],[28,32]
-  ];
-
   function setSourceStatus(text, mode = 'idle') {
     if (!sourceStatus) return;
     sourceStatus.textContent = text;
+    sourceStatus.title = text;
     sourceStatus.dataset.state = mode;
+    $('#launchStatus').textContent = mode==='idle'?'':text;
   }
 
   function updateVisionMetric(id, text) {
@@ -222,12 +205,12 @@
   async function ensureVisionRuntime() {
     try {
       if (!state.visionModulePromise) {
-        state.visionModulePromise = import('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.2.3/+esm');
+        state.visionModulePromise = import(`${appContext}/assets/vendor/vision/vision_bundle.mjs`);
       }
       const visionModule = await state.visionModulePromise;
       if (!state.visionFilesetPromise) {
         state.visionFilesetPromise = visionModule.FilesetResolver.forVisionTasks(
-          'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.2.3/wasm'
+          `${appContext}/assets/vendor/vision/wasm`
         );
       }
       return { visionModule, vision: await state.visionFilesetPromise };
@@ -244,7 +227,6 @@
       const runtimeUrl = appContext ? `${appContext}/assets/js/spatial-inference.mjs?v=instances2` : './spatial-inference.mjs?v=instances2';
       state.spatialRuntimePromise = import(runtimeUrl).then((runtime) => {
         state.spatialRuntime = runtime;
-        state.temporalTracker = new runtime.TemporalEvidenceTracker();
         state.objectTracker = new runtime.ObjectEvidenceTracker({ minimumHits: 2, ttlMs: 1800 });
         return runtime;
       });
@@ -257,7 +239,7 @@
     if (state.poseModelPromise) return state.poseModelPromise;
     state.poseModelPromise = (async () => {
       const { visionModule, vision } = await ensureVisionRuntime();
-      const poseInput = await import(`${appContext}/assets/js/reflection-pose-input.mjs?v=subject1`);
+      const poseInput = await import(`${appContext}/assets/js/reflection-pose-input.mjs?v=subject2`);
       state.selectPerson = poseInput.selectPerson;
       const landmarker = await visionModule.PoseLandmarker.createFromOptions(vision, {
         baseOptions: {modelAssetPath: `${appContext}/assets/models/mediapipe/pose_landmarker_full.task`},
@@ -348,9 +330,6 @@
   }
 
   function resetPostureInference() {
-    state.postureCandidate = null;
-    state.postureCandidateSince = 0;
-    state.lastPostureInferenceAt = 0;
     updateVisionMetric('#confidenceText', '—');
     const bar = $('#confidenceBar');
     if (bar) bar.style.width = '0%';
@@ -363,101 +342,41 @@
     return `${Math.floor(seconds / 60)}分${String(seconds % 60).padStart(2, '0')}秒`;
   }
 
-  function updateTemporalEvidence(label, confidence, timestamp) {
-    if (!state.temporalTracker) return;
-    state.temporalSnapshot = state.temporalTracker.update(label, confidence, timestamp);
-    const current = state.temporalSnapshot.current;
-    const total = state.temporalSnapshot.totals[label] || 0;
-    updateVisionMetric('#temporalMetric', current
-      ? `${POSTURE_LABELS[current.label] || current.label}持续 ${formatDuration(current.durationMs)}`
-      : '时序事件等待中');
-    updateVisionMetric('#sessionBehavior', `${POSTURE_LABELS[label] || label}累计 ${formatDuration(total)}`);
-    if (state.sessionStartedAt) {
-      updateVisionMetric('#taskDuration', `当前会话：${formatDuration(Date.now() - state.sessionStartedAt)}`);
-    }
-    updateVisionMetric('#interruptReason', current && current.durationMs >= 5000
-      ? `“${POSTURE_LABELS[current.label] || current.label}”已持续 ${formatDuration(current.durationMs)}，此时显示一条可忽略建议。`
-      : '尚未达到持续触发阈值，不打断当前任务。');
-  }
+  window.addEventListener('hv-coach-evidence', e => { state.temporalSnapshot = e.detail; });
 
   function rawPrivacyBoxes(result,video){
     return (result?.detections||[]).filter(d=>['person','tv','laptop','cell phone'].includes(d.categories?.[0]?.categoryName))
       .map(d=>({x:d.boundingBox.originX/video.videoWidth,y:d.boundingBox.originY/video.videoHeight,
         width:d.boundingBox.width/video.videoWidth,height:d.boundingBox.height/video.videoHeight}));
   }
+  function recordObservation(landmarks, posture) {
+    window.dispatchEvent(new CustomEvent('hv-coach-sample', {detail: {
+      source: state.visionMode, time: visionVideo.currentTime, posture, points: landmarks, objects: state.objectDetections, person: !!state.personBox, stamp: state.lastInferenceAt
+    }}));
+    if (archiveToggle.checked) {
+      captureLive(landmarks, posture);
+      return;
+    }
+    window.dispatchEvent(new CustomEvent('hv-summary-sample', {detail: {
+      source: state.visionMode, time: visionVideo.currentTime, posture
+    }}));
+  }
   function captureLive(landmarks,posture){
     const ref=window.ReflectionStore.capture(visionVideo,landmarks,posture,state.objectDetections,state.scenePrivacyBoxes||[],state.poseEvidence);
     void window.ReflectionLocalDetector.observe(visionVideo,ref,undefined,false,state.scenePrivacyBoxes||[]);
   }
-  function applyPostureInference(landmarks, timestamp) {
-    if (!state.postureModel || !state.postureRuntime || timestamp - state.lastPostureInferenceAt < 250) return;
-    state.lastPostureInferenceAt = timestamp;
+  function applyPostureInference(landmarks) {
+    if (!state.postureModel || !state.postureRuntime) return;
     const prediction = state.postureRuntime.classifyPose(state.postureModel, landmarks);
     const upper = prediction.upper;
     const lower = prediction.lower;
     state.latestPosture = { upper, lower, confidenceThreshold: prediction.confidenceThreshold, at: Date.now(), sourceTime: visionVideo.currentTime };
-    updateTemporalEvidence(upper.label, upper.confidence, timestamp);
     const confidence = Math.round(upper.confidence * 100);
     updateVisionMetric('#confidenceText', `${confidence}%`);
     const bar = $('#confidenceBar');
     if (bar) bar.style.width = `${confidence}%`;
     updateVisionMetric('#modelEvidence', `${POSTURE_LABELS[upper.label] || upper.label} ${confidence}% · 下身：${POSTURE_LABELS[lower.label] || lower.label}`);
 
-    if (upper.confidence < prediction.confidenceThreshold) {
-      state.postureCandidate = null;
-      state.postureCandidateSince = 0;
-      $('#agentFinding').textContent = '模型正在等待更多证据';
-      $('#agentReason').textContent = '当前分类置信度不足，因此不生成姿态建议。可以继续活动或调整摄像头视角。';
-      updateAgentStatus('收集证据', '当前模型置信度未达到部署阈值');
-      return;
-    }
-    if (upper.label === 'TUP') {
-      state.postureCandidate = null;
-      state.postureCandidateSince = 0;
-      $('#agentFinding').textContent = '当前躯干关系较稳定';
-      $('#agentReason').textContent = `真实训练模型识别为“${POSTURE_LABELS[upper.label]}”（${confidence}%）。姿态变化本身是正常的，系统不会要求你始终保持同一姿势。`;
-      updateAgentStatus('保持观察', '当前无需生成姿态建议');
-      return;
-    }
-    if (state.postureCandidate !== upper.label) {
-      state.postureCandidate = upper.label;
-      state.postureCandidateSince = timestamp;
-    }
-    const sustained = (timestamp - state.postureCandidateSince) / 1000;
-    if (sustained < 5) {
-      $('#agentFinding').textContent = `正在确认“${POSTURE_LABELS[upper.label]}”是否持续`;
-      $('#agentReason').textContent = `真实模型置信度 ${confidence}%，已持续 ${sustained.toFixed(1)} / 5.0 秒。按照 CHI 的低打扰反馈方法，单帧或短暂动作不会触发建议。`;
-      updateAgentStatus('低打扰等待', `持续 ${sustained.toFixed(1)} / 5.0 秒，尚未触发`);
-      return;
-    }
-    $('#agentFinding').textContent = `${POSTURE_LABELS[upper.label]}已持续 5 秒`;
-    $('#agentReason').textContent = `${POSTURE_GUIDANCE[upper.label]} 这是基于关键点关系的非医疗建议，原始画面仍只在本机处理。`;
-    updateAgentStatus('建议可用', '已有姿态置信度与持续时间证据');
-  }
-
-  function renderObjects(context, width, height) {
-    if (!context || !state.objectDetections.length || $('#scene')?.classList.contains('hide-objects')) return;
-    context.save();
-    context.font = `${Math.max(14, Math.round(width / 70))}px "Microsoft YaHei", sans-serif`;
-    context.textBaseline = 'top';
-    state.objectDetections.forEach((item, index) => {
-      const x = item.box.x * width;
-      const y = item.box.y * height;
-      const boxWidth = item.box.width * width;
-      const boxHeight = item.box.height * height;
-      const label = `${item.label} ${Math.round(item.score * 100)}%`;
-      context.strokeStyle = index % 2 ? '#a69bc1' : '#91a9d0';
-      context.fillStyle = 'rgba(251, 248, 241, .92)';
-      context.lineWidth = Math.max(2, width / 500);
-      context.setLineDash(index % 2 ? [9, 5] : [15, 4, 3, 4]);
-      context.strokeRect(x, y, boxWidth, boxHeight);
-      const textWidth = context.measureText(label).width + 14;
-      const textY = Math.max(0, y - 24);
-      context.fillRect(x, textY, textWidth, 23);
-      context.fillStyle = '#171717';
-      context.fillText(label, x + 7, textY + 3);
-    });
-    context.restore();
   }
 
   function updateSpatialEvidence() {
@@ -469,6 +388,13 @@
     state.spatialRelations = state.latestLandmarks
       ? state.spatialRuntime.inferSpatialRelations(state.latestLandmarks, objectsCopy)
       : [];
+    if(state.latestLandmarks){
+      const l=state.latestLandmarks[11],r=state.latestLandmarks[12];
+      if(l&&r&&Math.abs(l.z-r.z)>Math.abs(l.x-r.x)){
+        // Horizontal separation in a side view is expected, not lateral misalignment.
+        state.spatialRelations=state.spatialRelations.filter(item=>!['screen_off_center','table_work_area_off_center'].includes(item.type));
+      }
+    }
     const review = state.spatialRelations.find((item) => item.severity === 'review');
     const relation = review || state.spatialRelations[0];
     updateVisionMetric('#relationMetric', relation ? relation.label : '等待人–物关系');
@@ -476,16 +402,13 @@
     updateVisionMetric('#spatialSummaryDetail', relation
       ? `${relation.evidence}；置信度 ${Math.round(relation.confidence * 100)}%`
       : '需要同时看到人体和支持的工作区物体');
-    if (review && (!state.latestPosture || state.latestPosture.upper.label === 'TUP')) {
-      $('#agentFinding').textContent = review.label;
-      $('#agentReason').textContent = `${review.evidence}。${review.recommendation} 这是二维单目证据，不声称真实厘米距离。`;
-      updateAgentStatus('请求确认', '已形成二维人–物关系证据');
-    }
     renderPersonalModelSummary();
   }
 
   function setLiveStage(active) {
     if (liveVisionStage) liveVisionStage.hidden = !active;
+    $('[data-screen="sense"]').classList.toggle('is-monitoring',active);
+    $('#senseTitle + p').textContent=active?'根据画面查看姿态与环境建议。':'选择一种方式开始。保存后，可在「动作反思纠正」中回看关键时刻。';
     if (scenePlaceholder) scenePlaceholder.hidden = active;
     $('#scene')?.classList.toggle('has-live-input', active);
     if (stopSourceBtn) stopSourceBtn.disabled = !active;
@@ -546,7 +469,7 @@
     state.visionSessionToken += 1;
     window.dispatchEvent(new CustomEvent('hv-vision-state',{detail:{stopped:true}}));
     endReflection();
-    if (state.visionRaf) cancelAnimationFrame(state.visionRaf);
+    if (state.visionRaf) cancelVision();
     state.visionRaf = null;
     if (visionVideo) {
       visionVideo.pause();
@@ -577,10 +500,6 @@
     state.objectTracker?.reset();
     state.latestLandmarks = null;
     state.spatialRelations = [];
-    if (state.temporalTracker) {
-      state.temporalTracker.close(performance.now());
-      state.temporalSnapshot = state.temporalTracker.snapshot(performance.now());
-    }
     resetPostureInference();
     setLiveStage(false);
     resetVisionMetrics();
@@ -617,49 +536,25 @@
     if (!visionCanvas || !visionVideo) return;
     const width = visionVideo.videoWidth || 1280;
     const height = visionVideo.videoHeight || 720;
-    if (visionCanvas.width !== width || visionCanvas.height !== height) {
-      visionCanvas.width = width;
-      visionCanvas.height = height;
-    }
-    const context = visionCanvas.getContext('2d');
-    context.clearRect(0, 0, width, height);
     state.poseEvidence={personBox:result?.personBox||null,worldLandmarks:result?.worldLandmarks?.[0]||[],
       faceObservation:result?.faceObservation};
     const landmarks = result?.landmarks?.[0];
     window.dispatchEvent(new CustomEvent('hv-live-observation',{detail:{points:landmarks||[],mode:state.visionMode,session:state.visionSessionToken,time:visionVideo.currentTime,stamp:performance.now()}}));
     if (!landmarks) {
       state.latestLandmarks = null;
-      if (archiveToggle.checked) captureLive([],null);
+      state.latestPosture=null;
+      updateVisionMetric('#neckMetric','头颈偏移 —');
+      updateVisionMetric('#shoulderMetric','肩线角度 —');
+      updateVisionMetric('#confidenceText','—');
+      updateVisionMetric('#modelEvidence','等待有效姿态');
+      $('#confidenceBar').style.width='0%';
+      recordObservation([], null);
       updateVisionMetric('#poseMetric', '画面中未检测到人体');
       updateVisionMetric('#visionPoseMetric', '姿态关键点 0');
-      renderObjects(context, width, height);
       updateSpatialEvidence();
       return;
     }
     state.latestLandmarks = landmarks;
-
-    context.lineCap = 'round';
-    context.lineJoin = 'round';
-    context.strokeStyle = '#91a9d0';
-    context.fillStyle = '#fbf8f1';
-    context.lineWidth = Math.max(3, width / 360);
-    POSE_CONNECTIONS.forEach(([from, to]) => {
-      const first = landmarks[from];
-      const second = landmarks[to];
-      if (!landmarkVisible(first) || !landmarkVisible(second)) return;
-      context.beginPath();
-      context.moveTo(first.x * width, first.y * height);
-      context.lineTo(second.x * width, second.y * height);
-      context.stroke();
-    });
-    landmarks.forEach((landmark) => {
-      if (!landmarkVisible(landmark)) return;
-      context.beginPath();
-      context.arc(landmark.x * width, landmark.y * height, Math.max(3, width / 300), 0, Math.PI * 2);
-      context.fill();
-      context.stroke();
-    });
-    renderObjects(context, width, height);
 
     const leftShoulder = landmarks[11];
     const rightShoulder = landmarks[12];
@@ -674,30 +569,40 @@
       if (landmarkVisible(head)) {
         const dx = Math.abs(head.x - shoulders.x);
         const dy = Math.max(0.001, Math.abs(shoulders.y - head.y));
-        neckAngle = Math.round(Math.atan2(dx, dy) * 180 / Math.PI);
+        neckAngle = Math.round(Math.atan2(dx * width, dy * height) * 180 / Math.PI);
       }
-      shoulderAngle = Math.round(Math.abs(Math.atan2(rightShoulder.y - leftShoulder.y, rightShoulder.x - leftShoulder.x) * 180 / Math.PI));
+      shoulderAngle = Math.round(Math.abs(Math.atan2((rightShoulder.y - leftShoulder.y)*height, Math.abs(rightShoulder.x - leftShoulder.x)*width) * 180 / Math.PI));
     }
     updateVisionMetric('#poseMetric', '已检测 33 个姿态关键点');
     updateVisionMetric('#visionPoseMetric', '姿态关键点 33');
     updateVisionMetric('#visionSummaryDetail', 'MediaPipe 已从当前真实画面检测到人体姿态');
     updateVisionMetric('#neckMetric', neckAngle == null ? '头颈偏移 —' : `头颈偏移 ${neckAngle}°`);
     updateVisionMetric('#shoulderMetric', shoulderAngle == null ? '肩线角度 —' : `肩线角度 ${shoulderAngle}°`);
-    applyPostureInference(landmarks, performance.now());
-    if (archiveToggle.checked) {
-      const recent = Date.now()-(state.latestPosture?.at||0)<320 ? state.latestPosture : null;
-      captureLive(landmarks,recent);
-    }
+    applyPostureInference(landmarks);
+    const recent = Date.now() - (state.latestPosture?.at || 0) < 320 ? state.latestPosture : null;
+    recordObservation(landmarks, recent);
     updateSpatialEvidence();
-    if (neckAngle != null && !state.postureModel) {
-      $('#agentFinding').textContent = neckAngle >= 12 ? '真实画面中检测到头部相对肩线偏移' : '真实画面中的头肩关系较稳定';
-      $('#agentReason').textContent = `当前帧来自${state.visionMode === 'camera' ? '摄像头' : '导入视频'}，MediaPipe 估计头颈偏移约 ${neckAngle}°、肩线约 ${shoulderAngle ?? '—'}°。这是二维姿态线索，不是医疗诊断；你可以暂停、纠正或更换视角。`;
-    }
   }
 
+  // Hidden desktop windows stop receiving animation frames. Keep a single
+  // low-frequency camera loop alive until pause or stop, never start a camera here.
+  let visionTimer=false;
+  function cancelVision(){
+    if(visionTimer)clearTimeout(state.visionRaf);
+    else cancelAnimationFrame(state.visionRaf);
+  }
+  function scheduleVision(){
+    visionTimer=!!window.healthVerseDesktop&&state.visionMode==='camera'&&document.hidden;
+    return visionTimer?setTimeout(()=>visionLoop(performance.now()),180):requestAnimationFrame(visionLoop);
+  }
+  document.addEventListener('visibilitychange',()=>{
+    if(window.healthVerseDesktop&&state.visionMode==='camera'&&state.visionRaf){
+      cancelVision();state.visionRaf=scheduleVision();
+    }
+  });
   function visionLoop(timestamp) {
     if (!visionVideo || !state.visionMode) return;
-    if (!state.paused && visionVideo.readyState >= 2 && visionVideo.currentTime !== state.lastVideoTime && timestamp - state.lastInferenceAt >= 66) {
+    if (!state.paused && !visionVideo.seeking && !visionVideo.ended && visionVideo.readyState >= 2 && visionVideo.currentTime !== state.lastVideoTime && timestamp - state.lastInferenceAt >= 66) {
       state.lastVideoTime = visionVideo.currentTime;
       state.lastInferenceAt = timestamp;
       if (!state.inferenceWindowStarted) state.inferenceWindowStarted = timestamp;
@@ -729,11 +634,13 @@
             state.inferenceWindowStarted = timestamp;
           }
         } catch (error) {
+          console.warn('Pose observation unavailable',error);
+          renderPose(null);
           setSourceStatus('画面播放中 · 姿态分析暂不可用', 'warning');
         }
       }
     }
-    state.visionRaf = requestAnimationFrame(visionLoop);
+    state.visionRaf = scheduleVision();
   }
 
   async function sourceDigest(file){
@@ -774,6 +681,7 @@
     if(denseRecordButton) denseRecordButton.hidden=mode !== 'camera' || !window.MediaRecorder;
     state.visionLabel = label;
     sessionArchiveIds.clear();
+    window.dispatchEvent(new Event('hv-summary-start'));
     if (archiveToggle.checked) beginReflection();
     state.paused = false;
     state.lastVideoTime = -1;
@@ -783,7 +691,6 @@
     state.lastObjectInferenceAt = 0;
     state.objectDetections = [];
     state.spatialRelations = [];
-    if (state.temporalTracker) state.temporalTracker.reset();
     setLiveStage(true);
     updateVisionMetric('#visionSourceMetric', label);
     updateVisionMetric('#visionSummary', mode === 'camera' ? '摄像头在线' : '视频已导入');
@@ -797,8 +704,8 @@
     updateVisionMetric('#visionStatusPill', mode === 'camera' ? '摄像头在线' : '视频分析中');
     updateAgentStatus('分析中', '正在收集姿态、物体关系与持续时间');
     renderPersonalModelSummary();
-    if (state.visionRaf) cancelAnimationFrame(state.visionRaf);
-    state.visionRaf = requestAnimationFrame(visionLoop);
+    if (state.visionRaf) cancelVision();
+    state.visionRaf = scheduleVision();
     ensurePoseLandmarker().then(() => {
       if (state.visionSessionToken !== sessionToken) return;
       setSourceStatus(`${label} · MediaPipe 本地分析中`, 'live');
@@ -833,7 +740,7 @@
     if (startCameraBtn) startCameraBtn.disabled = true;
     try {
       const stream = await navigator.mediaDevices.getUserMedia({
-        video: { facingMode: 'user', width: { ideal: 1280 }, height: { ideal: 720 } },
+        video: { ...(document.getElementById('hvDevice')?.value ? {deviceId:{exact:document.getElementById('hvDevice').value}} : {facingMode:'user'}), width: { ideal: 1280 }, height: { ideal: 720 } },
         audio: false
       });
       if (cameraToken !== state.visionSessionToken) {
@@ -864,6 +771,7 @@
     }
     stopVisionInput({ announce: false });
     const importToken = state.visionSessionToken;
+    setSourceStatus('正在读取视频…','loading');
     label = label || `本地视频 · ${file.name}`;
     state.mediaObjectUrl = URL.createObjectURL(file);
     visionVideo.controls = true;
@@ -902,25 +810,58 @@
   }
 
   startCameraBtn?.addEventListener('click', startCamera);
-  $('#sampleVideoBtn')?.addEventListener('click', async () => {
-    stopVisionInput({ announce: false });
-    const token = state.visionSessionToken;
-    setSourceStatus('正在读取书桌示例…', 'loading');
-    stopSourceBtn.disabled = false;
-    try {
-      const response = await fetch(`${appContext}/demo/workspace.mp4`);
-      if (!response.ok) throw new Error('sample unavailable');
-      const clip = await response.blob();
-      if (state.visionSessionToken === token) {
-        await importVideo(new File([clip], 'MUAR4.mp4', {type:'video/mp4'}), '示例视频 · 书桌前使用电脑');
-      }
-    } catch {
-      if (state.visionSessionToken !== token) return;
-      stopVisionInput({ announce: false });
-      setSourceStatus('本机示例暂不可用，可选择导入视频', 'warning');
-    }
+  $('#realExampleBtn').addEventListener('click', async event=>{
+    const button=event.currentTarget;
+    button.disabled=true;
+    const token=state.visionSessionToken;
+    try{
+      const res=await fetch(appContext+'/assets/arrival/study-notes.mp4');
+      if(!res.ok)throw new Error('Video unavailable');
+      const file=new File([await res.blob()],'侧面阅读.mp4',{type:'video/mp4'});
+      if(token===state.visionSessionToken&&state.view==='sense')
+        await importVideo(file,'实拍示例 · 侧面阅读');
+    }catch{toast('暂时无法播放实拍示例，请稍后重试。');}
+    finally{button.disabled=false;}
   });
-  videoFileInput?.addEventListener('change', () => importVideo(videoFileInput.files?.[0]));
+  // Keep the guided tour out of the capture, archive and scoring pipelines.
+  $('#sampleVideoBtn')?.addEventListener('click', () => {
+    const dialog=$('#analysisTour'), movie=dialog.querySelector('video');
+    const playFrom=time=>{
+      movie.currentTime=time;
+      movie.play().catch(error=>{
+        if(dialog.open && error.name!=='AbortError')toast('请点击播放键继续观看示例。');
+      });
+    };
+    dialog.querySelectorAll('[data-tour]').forEach(btn=>btn.onclick=()=>playFrom(Number(btn.dataset.tour)));
+    dialog.querySelector('.tour-close').onclick=()=>dialog.close();
+    dialog.onclose=()=>movie.pause();
+    dialog.showModal();
+    playFrom(0);
+  });
+  window.addEventListener('hv-view-change',()=>$('#analysisTour')?.close());
+  $('#importVideoBtn')?.addEventListener('click', () => videoFileInput?.click());
+  videoFileInput?.addEventListener('change', () => {
+    const file=videoFileInput.files?.[0];
+    videoFileInput.value='';
+    importVideo(file);
+  });
+  const dropZone=$('#importVideoBtn');
+  dropZone.addEventListener('dragover',event=>{
+    if(!event.dataTransfer.types.includes('Files'))return;
+    event.preventDefault();
+    event.dataTransfer.dropEffect='copy';
+    dropZone.classList.add('drop-ready');
+  });
+  dropZone.addEventListener('dragleave',event=>{
+    if(!dropZone.contains(event.relatedTarget))dropZone.classList.remove('drop-ready');
+  });
+  dropZone.addEventListener('drop',event=>{
+    event.preventDefault();
+    dropZone.classList.remove('drop-ready');
+    const files=event.dataTransfer.files;
+    if(files.length!==1)return toast('请一次导入一个视频。');
+    importVideo(files[0]);
+  });
   async function readFrameTimeline(file, signal) {
     if (!['localhost','127.0.0.1','[::1]'].includes(location.hostname)) return null;
     try {
@@ -1039,30 +980,21 @@
     event.target.value = '';
     if (files.length) await archiveBatch(files);
   });
-  $('#reflectionDemo').addEventListener('click', async (event) => {
-    const button = event.currentTarget;
-    button.disabled = true;
-    try {
-      const response = await fetch(appContext + '/demo/workspace.mp4');
-      if (!response.ok || !response.headers.get('Content-Type')?.startsWith('video/')) throw Error('示例视频不可用');
-      if (importBatch || state.view !== 'body') return;
-      await archiveBatch([new File([await response.blob()], '教学示例 · 书桌场景.mp4', {type:'video/mp4'})]);
-    } catch { $('#reflectionImportStatus').textContent = '示例视频无法载入，可选择本地视频。'; }
-    finally { button.disabled = false; }
-  });
+  $('#importReview').addEventListener('click', () => $('#reflectionImports').click());
   async function archiveBatch(files) {
     stopVisionInput({announce: false});
     const batch = new AbortController();
     importBatch = batch;
     const status = $('#reflectionImportStatus');
     $('#cancelReflectionImports').hidden = false;
+    $('#importReview').disabled = true;
     let completed = 0, completedId=null;
     const errors = [];
     for (const [index, file] of files.entries()) {
       status.textContent = `正在分析 ${index + 1}/${files.length} · ${file.name}`;
       try {
         completedId=await archiveFile(file, batch, percent => {
-          status.textContent = `正在重建 ${index + 1}/${files.length} · ${file.name} · ${percent}%`;
+          status.textContent = `正在分析 ${index + 1}/${files.length} · ${file.name} · ${percent}%`;
         });
         if (batch.signal.aborted) return;
         completed++;
@@ -1075,6 +1007,7 @@
     importBatch = null;
     stopVisionInput({announce: false});
     $('#cancelReflectionImports').hidden = true;
+    $('#importReview').disabled = false;
     status.textContent = `已分析 ${completed}/${files.length} 个视频。` + (errors.length ? '未完成：' + errors.join('、') : '可在历史记录中回看。');
     if (state.view === 'body') window.dispatchEvent(new CustomEvent('reflection-open',{detail:{completedId}}));
   }
@@ -1089,10 +1022,20 @@
     endReflection();
     toast('动作记录未能保存。请检查浏览器存储权限和剩余空间。');
   });
+  visionVideo.addEventListener('seeking', () => {
+    window.ReflectionStore.interruptObservation();
+    window.dispatchEvent(new Event('hv-summary-interrupt'));
+    state.latestLandmarks=null;
+    state.personBox=null;
+    state.objectDetections=[];
+    state.objectTracker?.reset();
+    state.lastObjectInferenceAt=state.lastVideoTime=-Infinity;
+    state.latestPosture = null;
+  });
   stopSourceBtn?.addEventListener('click', () => stopVisionInput());
   visionVideo?.addEventListener('ended', () => {
     if (state.visionMode !== 'file') return;
-    if (state.visionRaf) cancelAnimationFrame(state.visionRaf);
+    if (state.visionRaf) cancelVision();
     endReflection();
     state.visionRaf = null;
     state.paused = true;
@@ -1105,38 +1048,31 @@
     }
   });
 
+  let renderedHash;
   function showView(view, announce = false) {
     if (!labels[view]) return;
-    const commit = () => {
-      const previousView = state.view;
-      state.view = view;
-      $$('.view').forEach((screen) => {
-        const isActive = screen.dataset.screen === view;
-        screen.classList.toggle('active', isActive);
-        screen.setAttribute('aria-hidden', String(!isActive));
-        screen.inert = !isActive;
-      });
-      $$('.nav-item').forEach((item) => {
-        const isActive = item.dataset.view === view;
-        item.classList.toggle('active', isActive);
-        item.setAttribute('aria-current', isActive ? 'page' : 'false');
-      });
-      if (crumb) crumb.textContent = labels[view];
-      if (mainContent) mainContent.scrollTo({ top: 0, behavior: 'auto' });
-      document.title = `${labels[view]} · HealthVerse`;
-      if (view === 'body') window.dispatchEvent(new Event('reflection-open'));
-      else if (previousView === 'body') window.dispatchEvent(new Event('reflection-close'));
-      if (view === 'judgment') window.dispatchEvent(new Event('judgment-open'));
-      else if (previousView === 'judgment') window.dispatchEvent(new Event('judgment-close'));
-    };
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (document.startViewTransition && !reduceMotion && state.view !== view) {
-      const transition=document.startViewTransition(commit);
-      transition.ready.catch(()=>{}); // Rapid navigation may skip the previous visual transition.
-      transition.finished.catch(()=>{});
-    } else {
-      commit();
-    }
+    renderedHash = location.hash;
+    // Reset the previous page before swapping panels, avoiding a forced layout of the new one.
+    if (mainContent) mainContent.scrollTop = 0;
+    window.scrollTo({top:0,behavior:'instant'});
+    const previousView = state.view;
+    state.view = view;
+    $$('.view').forEach((screen) => {
+      const isActive = screen.dataset.screen === view;
+      screen.classList.toggle('active', isActive);
+      screen.setAttribute('aria-hidden', String(!isActive));
+      screen.inert = !isActive;
+    });
+    $$('.nav-item').forEach((item) => {
+      const isActive = item.dataset.view === view;
+      item.classList.toggle('active', isActive);
+      item.setAttribute('aria-current', isActive ? 'page' : 'false');
+    });
+    if (crumb) crumb.textContent = labels[view];
+    document.title = `${labels[view]} · HealthVerse`;
+    window.dispatchEvent(new CustomEvent('hv-view-change', {detail: view}));
+    if (view === 'body') window.dispatchEvent(new Event('reflection-open'));
+    else if (previousView === 'body') window.dispatchEvent(new Event('reflection-close'));
     if (announce) toast(`已进入「${labels[view]}」`);
   }
 
@@ -1164,17 +1100,23 @@
     }, 160);
   }
 
-  $$('.nav-item').forEach((button) => button.addEventListener('click', () => showView(button.dataset.view, true)));
-  $$('[data-go]').forEach((button) => button.addEventListener('click', () => showView(button.dataset.go, true)));
+  function openSection(view, route) {
+    const hash=view==='body'?route:view==='mine'?'#settings':'#'+view;
+    if (location.hash !== hash) location.hash = hash;
+    // Render during the click. Preserve hash navigation for links, back and forward.
+    showView(pageFromHash());
+  }
+  $$('.nav-item').forEach(button => button.addEventListener('click', () => openSection(button.dataset.view, '#reflection')));
+  $$('[data-go]').forEach(button => button.addEventListener('click', () => openSection(button.dataset.go, '#reflection-mine')));
 
   $('#helpBtn')?.addEventListener('click',()=>openModal(`
-    <h2 id="modalTitle">从观察到掌握，按需选择</h2>
+    <h2 id="modalTitle">功能说明</h2>
     <div class="modal-list">
       <div><b>视频分析</b><span>摄像头或导入视频，查看当下的姿态与环境建议。</span></div>
-      <div><b>动作反思</b><span>回看保存的原片和问题标记，查看调整后的验证记录。</span></div>
-      <div><b>坐姿练习</b><span>调整人体与家具。从原片提示进入，可以返回同一时刻。</span></div>
-      <div><b>判断挑战</b><span>独立练习辨认坐姿和布置桌面，不是验证的必经步骤。</span></div>
-      <div><b>标准动作示范</b><span>分步观察身体支撑与桌椅配合，再进入坐姿练习。</span></div>
+      <div><b>动作反思纠正</b><span>回看自己的视频和调整建议，或观看六种日常场景的坐姿示范。</span></div>
+      <div><b>数据分析</b><span>按日期查看有效观测时长、躯干中性占比和最近记录。</span></div>
+      <div><b>排行榜</b><span>参加每日任务，查看同学榜和当天获得的积分。</span></div>
+      <div><b>设置</b><span>管理账号，设置个人目标，使用休息计时并查看每日进度。</span></div>
     </div>`));
 
   async function refreshFederatedStatus() {
@@ -1233,8 +1175,28 @@
   });
 
   const pauseBtn = $('#pauseBtn');
+  // Keep native player actions and the assistant's play button synchronized.
+  visionVideo.addEventListener('pause',()=>{
+    if(state.visionMode==='file'&&!state.paused&&!visionVideo.ended&&!visionVideo.seeking)pauseBtn.click();
+  });
+  visionVideo.addEventListener('play',()=>{
+    if(state.visionMode!=='file'||!state.paused)return;
+    if(!state.visionRaf){
+      pauseBtn.disabled=false;
+      state.visionRaf=scheduleVision();
+      window.dispatchEvent(new Event('hv-summary-start'));
+    }
+    pauseBtn.click();
+  });
   pauseBtn?.addEventListener('click', () => {
     state.paused = !state.paused;
+    if(state.visionMode==='file'){
+      if(state.paused)visionVideo.pause();
+      else if(visionVideo.paused)visionVideo.play().catch(()=>{
+        if(state.visionMode==='file' && !state.paused && visionVideo.paused)pauseBtn.click();
+      });
+    }
+    window.ReflectionStore.interruptObservation();
     window.dispatchEvent(new CustomEvent('hv-vision-state',{detail:{paused:state.paused}}));
     pauseBtn.textContent = state.paused ? '继续分析' : (state.visionMode ? '暂停分析' : '暂停感知');
     pauseBtn.setAttribute('aria-pressed', String(state.paused));
@@ -1245,14 +1207,23 @@
       const label = state.visionMode === 'camera' ? '摄像头实时画面' : '本地视频';
       setSourceStatus(state.paused ? `${label} · 分析已暂停` : `${label} · MediaPipe 本地分析中`, state.paused ? 'paused' : 'live');
     }
-    toast(state.paused ? '感知已暂停，画面不会继续分析。' : '已恢复实时空间感知。');
+
   });
+
+  // Keep the player's own controls and the analysis buttons in sync.
+  function syncFilePlayback(){
+    if(state.visionMode==='file' && !visionVideo.ended && !pauseBtn.disabled &&
+       state.paused!==visionVideo.paused)pauseBtn.click();
+  }
+  visionVideo.addEventListener('pause',syncFilePlayback);
+  visionVideo.addEventListener('play',syncFilePlayback);
 
   $$('.toolbar-chip[data-overlay]').forEach((button) => button.addEventListener('click', () => {
     button.classList.toggle('active');
     const active = button.classList.contains('active');
     button.setAttribute('aria-pressed', String(active));
     $('#scene')?.classList.toggle(`hide-${button.dataset.overlay}`, !active);
+    window.dispatchEvent(new Event('hv-overlay-change'));
     toast(`${button.textContent.trim()}已${active ? '显示' : '隐藏'}`);
   }));
 
@@ -1292,10 +1263,10 @@
     needed: ['任务需要', '已记录：当前姿态由任务需要造成，Agent 将暂缓提醒。'],
     error: ['识别错误', '已标记为识别错误，本次判断不会用于后续方案。'],
     task: ['任务需要', '已记录：当前姿态由任务需要造成，Agent 将暂缓提醒。'],
-    mute: ['不再提醒', '本次会话将不再提示这一问题，你可以在隐私控制中恢复。'],
+    mute: ['不再提醒', '本次分析将不再提醒这一动作。'],
     '识别错误': ['识别错误', '已标记为识别错误，本次判断不会用于后续方案。'],
     '任务需要': ['任务需要', '已记录：当前姿态由任务需要造成，Agent 将暂缓提醒。'],
-    '不再提醒': ['不再提醒', '本次会话将不再提示这一问题，你可以在隐私控制中恢复。']
+    '不再提醒': ['不再提醒', '本次分析将不再提醒这一动作。']
   };
 
   document.addEventListener('click', (event) => {
@@ -1313,6 +1284,7 @@
       relations: state.spatialRelations.map((item) => item.type),
       createdAt: new Date().toISOString()
     });
+    window.dispatchEvent(new CustomEvent('hv-coach-feedback',{detail:key}));
     toast(copy[1], 3200);
   });
 
@@ -1325,9 +1297,9 @@
     const relationEvidence = state.spatialRelations.length
       ? state.spatialRelations.slice(0, 5).map((item) => `${item.label}：${item.evidence}`).join('；')
       : '尚未建立可报告的人–物关系';
-    const temporalEvidence = state.temporalSnapshot?.current
+    const temporalEvidence = $('#taskDuration')?.textContent || (state.temporalSnapshot?.current
       ? `${POSTURE_LABELS[state.temporalSnapshot.current.label] || state.temporalSnapshot.current.label}持续 ${formatDuration(state.temporalSnapshot.current.durationMs)}`
-      : '尚未形成持续行为事件';
+      : '尚未形成持续行为事件');
     const upperEvaluation = state.postureModel?.upper?.evaluation;
     const lowerEvaluation = state.postureModel?.lower?.evaluation;
     const modelEvaluation = upperEvaluation && lowerEvaluation
@@ -1342,7 +1314,13 @@
           <li><b>输入来源</b><span>${hasLiveEvidence ? `${escapeHtml(source)}，原始画面未上传` : '尚未启用摄像头或导入视频'}</span></li>
           <li><b>姿态检测</b><span>${escapeHtml($('#poseMetric')?.textContent || '无检测结果')}</span></li>
           <li><b>部署模型冻结评估</b><span>${escapeHtml(modelEvaluation)}</span></li>
-          <li><b>头肩线索</b><span>${escapeHtml([$('#neckMetric')?.textContent, $('#shoulderMetric')?.textContent].filter(Boolean).join(' · ') || '无检测结果')}</span></li>
+          <li><b>头肩线索</b><span>${escapeHtml([$('#neckMetric')?.textContent, $('#shoulderReadout')?.textContent].filter(Boolean).join(' · ') || '无检测结果')}</span></li>
+          <li><b>眼睛与目标</b><span>${escapeHtml($('#gapMetric')?.textContent || '等待观察')}</span></li>
+          <li><b>肩髋关系</b><span>${escapeHtml($('#trunkReadout')?.textContent || '等待观察')}</span></li>
+          <li><b>手臂位置</b><span>${escapeHtml($('#armReadout')?.textContent || '等待观察')}</span></li>
+          <li><b>脚部位置</b><span>${escapeHtml($('#footReadout')?.textContent || '等待观察')}</span></li>
+          <li><b>身体支撑</b><span>${escapeHtml($('#supportReadout')?.textContent || '等待观察')}</span></li>
+          <li><b>姿势变化</b><span>${escapeHtml($('#timeReadout')?.textContent || '等待观察')}</span></li>
           <li><b>真实物体检测</b><span>${escapeHtml(objectEvidence)}</span></li>
           <li><b>人–物关系</b><span>${escapeHtml(relationEvidence)}</span></li>
           <li><b>时序证据</b><span>${escapeHtml(temporalEvidence)}</span></li>
@@ -1352,74 +1330,6 @@
       <p class="modal-note">MediaPipe 本地姿态估计 · 可暂停、纠正或立即停止，不是医疗诊断。</p>
     `);
   });
-
-  $('#previewBtn')?.addEventListener('click',()=>showView('studio'));
-  async function submitAgentPrompt() {
-    const input = $('#agentInput');
-    const value = input?.value.trim();
-    if (!value) {
-      input?.focus();
-      toast('请先输入你的目标或限制。');
-      return;
-    }
-    const sendButton = $('#sendPrompt');
-    const previousLabel = sendButton?.textContent || '发送';
-    if (sendButton) {
-      sendButton.disabled = true;
-      sendButton.textContent = '思考中';
-    }
-    $('#agentFinding').textContent = 'Agent 正在结合空间证据推理';
-    $('#agentReason').textContent = '正在分析你的目标、当前任务和已识别的人–物关系…';
-    input.value = '';
-    try {
-      const response = await fetch(`${appContext}/api/agent`, {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({
-          message: value,
-          context: {
-            task: state.sessionStartedAt ? `当前视觉会话已持续 ${formatDuration(Date.now() - state.sessionStartedAt)}` : '当前尚未开始视觉会话',
-            visualSource: state.visionMode === 'camera' ? '用户授权的实时摄像头' : state.visionMode === 'file' ? '用户导入的本地视频' : '尚无真实视觉输入',
-            observations: state.visionMode ? [
-              $('#poseMetric')?.textContent || '姿态检测状态未知',
-              $('#neckMetric')?.textContent || '头颈偏移未知',
-              $('#shoulderMetric')?.textContent || '肩线角度未知'
-            ] : ['尚未启用摄像头或导入视频，不能声称已观察真实姿态'],
-            objects: state.objectDetections.map((item) => ({
-              type: item.type, label: item.label, confidence: Number(item.score.toFixed(3)), box: item.box
-            })),
-            spatialRelations: state.spatialRelations.map((item) => ({
-              type: item.type, label: item.label, severity: item.severity,
-              confidence: Number(item.confidence.toFixed(3)), evidence: item.evidence
-            })),
-            temporalEvidence: state.temporalSnapshot,
-            evidenceBoundary: '二维单目画面不提供真实厘米深度；不得生成医疗诊断',
-            userControl: '用户要求方案可比较、可纠正、可撤销'
-          }
-        })
-      });
-      if (!response.ok) throw new Error(`Agent request failed: ${response.status}`);
-      const payload = await response.json();
-      $('#agentFinding').textContent = payload.title || 'Agent 已更新当前推理';
-      $('#agentReason').textContent = payload.reply || '已将你的限制加入本次方案。';
-      toast('真实 Agent 已返回结合当前空间证据的建议。');
-    } catch (error) {
-      $('#agentFinding').textContent = '已把你的限制加入当前推理';
-      $('#agentReason').textContent = `“${value}” 已记录为本次会话约束。当前使用本地规则推理；生成方案时仍会优先保留你的选择。`;
-      toast('Agent 接口暂不可用，已切换到本地规则。');
-    } finally {
-      if (sendButton) {
-        sendButton.disabled = false;
-        sendButton.textContent = previousLabel;
-      }
-    }
-  }
-
-  $('#sendPrompt')?.addEventListener('click', submitAgentPrompt);
-  $('#agentInput')?.addEventListener('keydown', (event) => {
-    if (event.key === 'Enter') submitAgentPrompt();
-  });
-
 
   function stopTimer(){window.clearInterval(state.timerHandle);state.timerHandle=null;}
 
@@ -1445,7 +1355,7 @@
   $('#clearMemory')?.addEventListener('click', () => openModal(`
     <span class="modal-kicker">MEMORY CONTROL</span>
     <h2 id="modalTitle">管理本机数据</h2>
-    <p>清空会永久删除本机的个人记忆、实验结果和全部反思记录及其本机原片。</p>
+    <p>清空会永久删除本机的个人记忆、实验结果、统计摘要、休息计时和全部反思记录及其本机原片。</p>
     <div class="modal-actions">
       <button class="secondary-btn" data-modal-action="disable-memory" type="button">全部停用</button>
       <button class="danger-btn" data-modal-action="delete-memory" type="button">清空全部本机记录</button>
@@ -1458,9 +1368,9 @@
       schema: 'healthverse.user-export.v1',
       exportedAt: new Date().toISOString(),
       localProfile: state.localProfile,
-      studyCoach: (()=>{try{return JSON.parse(localStorage.getItem('healthverse.study.coach.v1')||'{}')}catch{return {}}})(),
-      studioLessons: (()=>{try{return JSON.parse(localStorage.getItem('healthverse.studio.lessons.v1')||'{}')}catch{return {}}})(),
-      learningAttempts: (()=>{try{const list=JSON.parse(localStorage.getItem('healthverse.learning.attempts.v1')||'[]');return Array.isArray(list)?list:[];}catch{return [];}})(),
+      studyCoach: (()=>{try{return JSON.parse(localStorage.getItem('healthverse.study.coach.v1' + (document.body.dataset.member || ''))||'{}')}catch{return {}}})(),
+      studioLessons: (()=>{try{return JSON.parse(localStorage.getItem('healthverse.studio.lessons.v1' + (document.body.dataset.member || ''))||'{}')}catch{return {}}})(),
+      learningAttempts: (()=>{try{const list=JSON.parse(localStorage.getItem('healthverse.learning.attempts.v1' + (document.body.dataset.member || ''))||'[]');return Array.isArray(list)?list:[];}catch{return [];}})(),
       currentSession: {
         startedAt: state.sessionStartedAt ? new Date(state.sessionStartedAt).toISOString() : null,
         source: state.visionMode,
@@ -1510,10 +1420,10 @@
         await Promise.all(Array.from(sessionArchiveIds, id => window.ReflectionStore.remove(id)));
         sessionArchiveIds.clear();
         if (state.view === 'body') window.dispatchEvent(new Event('reflection-open'));
-      } catch { toast('本次动作记录删除失败，请在动作反思页重试。'); return; }
+      } catch { toast('本次动作记录删除失败，请在动作反思纠正页重试。'); return; }
+      window.dispatchEvent(new Event('hv-summary-delete'));
       state.appliedPlan = false;
       state.sessionCorrections = [];
-      state.temporalTracker?.reset();
       state.temporalSnapshot = null;
       state.objectDetections = [];
       state.spatialRelations = [];
@@ -1535,7 +1445,7 @@
       catch { toast('本机动作记录清空失败，请重试。'); return; }
       sessionArchiveIds.clear();
       if (state.view === 'body') window.dispatchEvent(new Event('reflection-open'));
-      try{localStorage.removeItem('healthverse.study.coach.v1');localStorage.removeItem('healthverse.studio.lessons.v1');localStorage.removeItem('healthverse.learning.attempts.v1');window.dispatchEvent(new Event('hv-attempts-cleared'));}
+      try{localStorage.removeItem('healthverse.sessions.v2' + (document.body.dataset.member || ''));localStorage.removeItem('healthverse.study.coach.v1' + (document.body.dataset.member || ''));localStorage.removeItem('healthverse.studio.lessons.v1' + (document.body.dataset.member || ''));localStorage.removeItem('healthverse.learning.attempts.v1' + (document.body.dataset.member || ''));window.dispatchEvent(new Event('hv-attempts-cleared'));}
       catch{toast('空间实验记录尚未清空，请检查浏览器存储后重试。');return;}
       state.localProfile.memories = [];
       state.localProfile.experiments = [];
@@ -1572,14 +1482,14 @@
   function initializeDreamField() {
     const field = $('.dream-field');
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    if (!field || reducedMotion.matches) return;
+    if (!field || reducedMotion.matches || getComputedStyle(field).display === 'none') return;
     let frame = 0;
     let targetX = 0;
     let targetY = 0;
     const render = () => {
       frame = 0;
-      document.documentElement.style.setProperty('--dream-x', targetX.toFixed(3));
-      document.documentElement.style.setProperty('--dream-y', targetY.toFixed(3));
+      field.style.setProperty('--dream-x', targetX.toFixed(3));
+      field.style.setProperty('--dream-y', targetY.toFixed(3));
     };
     window.addEventListener('pointermove', (event) => {
       targetX = (event.clientX / Math.max(window.innerWidth, 1) - .5) * 2;
@@ -1596,7 +1506,19 @@
   initializeDreamField();
   state.localProfile = loadLocalProfile();
   renderMemories();
-  const pageFromHash = () => ({'#reflection':'body','#reflection-example':'body','#records':'body','#memory':'body','#experiment':'body','#studio':'studio','#studio-growth':'studio','#design':'studio','#judgment':'judgment','#demonstration':'demonstration','#firstperson':'firstperson'})[location.hash] || 'sense';
+  const reflectionRoutes = new Set(['#reflection', '#reflection-mine', '#reflection-demo', '#reflection-example', '#records', '#memory', '#experiment']);
+  function pageFromHash() {
+    if(location.hash==='#mine')history.replaceState(history.state,'',location.pathname+location.search+'#settings');
+    if(location.hash==='#settings')return 'mine';
+    if (reflectionRoutes.has(location.hash)) return 'body';
+    if (location.hash === '#analytics' || location.hash === '#ranking' || location.hash === '#mine') return location.hash.slice(1);
+    if (location.hash && location.hash !== '#sense') {
+      history.replaceState(history.state, '', location.pathname + location.search + '#sense');
+    }
+    return 'sense';
+  }
   showView(pageFromHash());
-  window.addEventListener('hashchange', () => showView(pageFromHash()));
+  window.addEventListener('hashchange', () => {
+    if (renderedHash !== location.hash) showView(pageFromHash());
+  });
 })();

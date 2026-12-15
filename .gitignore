@@ -37,6 +37,8 @@ machine-learning/runs/behave-relation-v2/model.joblib
 captures/
 preferences/*.jsonl
 *.mp4
+!src/main/webapp/assets/arrival/analysis-tour.mp4
+!src/main/webapp/assets/arrival/study-notes.mp4
 *.webm
 
 # IDE and operating-system files

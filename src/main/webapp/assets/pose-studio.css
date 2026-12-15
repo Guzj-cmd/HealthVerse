@@ -1,0 +1,79 @@
+#mainContent [data-screen=body] :is(#reviewBack,#importReview,#reflectionRecordsPanel,#reflectionVideoPanel,#poseStudio,.review-source,.review-empty)[hidden]{display:none!important}
+#bodyTitle:focus{outline:none}
+.review-actions,.studio-tools{display:flex;flex-wrap:wrap;gap:12px}
+.review-actions:not(:has(button:not([hidden]))){display:none}
+#mainContent [data-screen=body] :is(.review-empty,.studio-stage,.studio-layout aside){
+  background:var(--raised-face)!important;box-shadow:var(--raised-rim)!important;
+  border:2px solid #ffffffcc;border-radius:28px;color:var(--ink);min-width:0;
+}
+#reflectionRoot .review-empty{text-align:center;padding:clamp(40px,11vh,120px) 18px}
+#reflectionRoot .review-empty p{margin:12px auto 24px;color:var(--muted)}
+#poseStudio{container:studio / inline-size}
+#poseChoices{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin:6px 0 24px}
+#mainContent #poseStudio button{min-width:0;padding:10px 12px!important;letter-spacing:0;font-size:16px;min-height:44px}
+#mainContent #poseStudio button[aria-pressed=true]{color:#104e88!important;background:var(--action)!important;box-shadow:var(--action-depth)!important;font-weight:700}
+#mainContent #poseChoices button{padding-inline:4px!important}
+.studio-layout{display:grid;grid-template-columns:minmax(0,1fr) clamp(260px,30%,370px);gap:14px 22px;align-items:start}
+.studio-stage{overflow:hidden;padding:10px}
+#poseViewport{display:grid;place-items:center;width:100%;height:clamp(286px,calc(100svh - 475px),590px);border-radius:19px;background:linear-gradient(#96d6ff,#dcf5ff 69%,#fff7dc);overflow:hidden;position:relative}
+#poseViewport canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#poseStudio .studio-tools{padding:14px 5px 9px}
+#poseStudio .studio-tools button{min-width:80px}
+#poseSide{margin-left:auto}
+#poseStudio aside{padding:24px}
+#poseName{margin:0;font:600 25px/1.4 var(--display)}
+#poseTips{list-style:none;padding:0;margin:12px 0 0;counter-reset:cue}
+@container studio (max-width:850px){
+  #poseChoices{grid-template-columns:repeat(3,1fr);gap:10px}
+  .studio-layout{grid-template-columns:1fr}
+  #poseViewport{height:clamp(275px,76cqw,420px)}
+}
+@container studio (max-width:450px){
+  #poseChoices{gap:10px 5px}
+  #mainContent #poseStudio button{font-size:14px;min-width:0;padding:8px 6px!important}
+  #mainContent #poseChoices button{padding-inline:0!important}
+  #poseStudio .studio-tools{gap:8px}
+}
+#poseVariants{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#mainContent #poseVariants button{font-size:16px;padding:8px 3px!important}
+#mainContent #poseVariants button[aria-pressed=true]{color:#753b09!important;background:linear-gradient(145deg,#fff0c8,#ffcd7c)!important;box-shadow:inset 0 2px 2px #fff9,0 3px 0 #eaa044,0 6px 10px -4px #a85c2540!important}
+#poseEvidence{margin-top:18px;border-top:1px solid #b6d7f2;padding-top:13px;font-size:15px;line-height:1.6}
+#poseEvidence summary{cursor:pointer;color:#1e579c}
+#poseEvidence p{margin:8px 0}
+#poseEvidence a{display:block;padding:5px 0;color:#155699;text-decoration:underline;text-underline-offset:4px;overflow-wrap:anywhere}
+#mainContent .review-actions button{font-size:16px;padding:10px 15px!important;min-height:42px}
+@container studio (min-width:851px){
+  .studio-stage{grid-column:1;grid-row:1/3}
+  #poseVariants{grid-column:2;grid-row:1}
+  .studio-layout{grid-template-rows:auto 1fr}
+  #poseStudio aside{grid-column:2;grid-row:2;padding:18px 20px}
+  #poseTips{margin-top:2px}
+}
+@media(max-width:520px){
+  .app-shell .main-nav .nav-item[data-view=body]{padding-inline:5px!important;gap:4px!important}
+  .app-shell .main-nav .nav-item[data-view=body] span{font-size:clamp(13px,4vw,17px)!important;letter-spacing:0;white-space:nowrap}
+}
+
+#poseCaption{font-size:17px;line-height:1.55;color:var(--ink);padding:9px 10px 0;margin:0;min-height:66px}
+#mainContent #poseSeek{display:block;width:calc(100% - 20px);margin:2px 10px;height:18px;cursor:pointer;accent-color:#297eed}
+#poseStudio #poseTips{display:grid;gap:5px;padding:0;list-style:none;margin-top:12px}
+#mainContent #poseStudio #poseTips li{min-width:0;list-style:none}
+#mainContent #poseStudio #poseTips button{display:flex;align-items:center;width:100%;gap:12px;min-height:34px;font-size:16px;line-height:1.4;padding:6px 10px!important;border:none!important;border-radius:13px!important;background:transparent!important;box-shadow:none!important;color:var(--muted)!important;text-align:left}
+#mainContent #poseStudio #poseTips button b{font-size:14px;color:#215f9a}
+#mainContent #poseStudio #poseTips button[aria-current=step]{background:var(--action)!important;box-shadow:var(--action-depth)!important;color:#104677!important;font-weight:600}
+#mainContent #poseStudio #poseTips button:hover{background:#d4edff!important}
+@container studio (max-width:850px){
+  #poseStudio #poseTips{grid-template-columns:1fr 1fr}
+  #mainContent #poseStudio #poseTips button{gap:5px;font-size:14px;padding-inline:3px!important;white-space:normal}
+  #poseCaption{font-size:16px;min-height:88px}
+}
+#analysisTour{padding:12px;border:2px solid white;background:var(--raised-face);box-shadow:var(--raised-rim);border-radius:26px;width:min(1120px,94vw);max-height:95dvh;overflow:auto}
+#analysisTour::backdrop{background:#0a345a77;backdrop-filter:blur(6px)}
+#analysisTour video{display:block;width:100%;aspect-ratio:16/9;border-radius:16px}
+#analysisTour footer{display:flex;flex-wrap:wrap;gap:8px;padding:12px 3px 5px}
+#analysisTour button{font-size:16px;color:var(--ink);background:var(--raised-face);border:1px solid #fff;border-radius:20px;padding:8px 16px;box-shadow:var(--inner-rim);cursor:pointer}
+#analysisTour .tour-close{margin-left:auto}
+
+@media (min-width:800px){#analysisTour{width:min(1120px,94vw,max(590px,calc((100dvh - 128px)*1.78)))}}
+#mainContent #poseStudio .studio-tools button{padding:8px 17px!important;min-height:40px}
+#poseViewport canvas{border-radius:inherit}

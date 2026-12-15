@@ -1,0 +1,102 @@
+<%@ page pageEncoding="UTF-8" %>
+<div class="screen-head">
+  <div><h1 id="bodyTitle" tabindex="-1">动作反思纠正</h1><p id="reviewIntro">回看自己的动作，或跟着示范练习不同场景下的坐姿。</p></div>
+  <div class="launch-summary">
+    <i data-picture="play"></i><strong id="recentLesson">试试跟练</strong><span id="recentTitle">使用电脑</span>
+    <button type="button" id="resumeLesson">开始练习 →</button>
+  </div>
+  <div class="review-actions">
+    <button type="button" id="reviewBack" hidden>← 返回选择</button>
+    <button type="button" id="importReview" hidden>＋ 导入视频</button>
+  </div>
+</div>
+<div class="input-launch" id="reviewLaunch">
+  <div class="input-choices">
+    <button class="input-choice" type="button" id="myVideosBtn">
+      <svg class="input-art" viewBox="0 0 260 170" aria-hidden="true">
+        <defs>
+          <linearGradient id="movieRim" x2=".28" y2="1"><stop stop-color="#96e6ff"/><stop offset="1" stop-color="#2674e8"/></linearGradient>
+          <linearGradient id="movieGlass" x2=".65" y2="1"><stop stop-color="#143c89"/><stop offset="1" stop-color="#367ee4"/></linearGradient>
+          <linearGradient id="movieClock" x2=".5" y2="1"><stop stop-color="#fffef5"/><stop offset="1" stop-color="#ffe0a1"/></linearGradient>
+        </defs>
+        <ellipse cx="129" cy="151" rx="84" ry="9" fill="#387ad4" opacity=".17"/>
+        <g class="camera-art"><g transform="rotate(-7 130 80)">
+          <rect x="48" y="32" width="161" height="106" rx="21" fill="#1956b6"/>
+          <rect x="46" y="24" width="161" height="107" rx="21" fill="url(#movieRim)" stroke="#d8f6ff" stroke-width="2"/>
+          <rect x="56" y="34" width="141" height="86" rx="14" fill="url(#movieGlass)"/>
+          <path d="M63 58v-6q0-11 11-11h31" stroke="#92dafa" stroke-width="4" stroke-linecap="round" opacity=".6" fill="none"/>
+          <path d="M111 55q0-6 6-3l30 17q6 4 0 8l-30 17q-6 3-6-3z" fill="white"/>
+          <path d="M71 106h107" stroke="#add9ff" stroke-width="4" stroke-linecap="round"/><path d="M71 106h40" stroke="#ff9773" stroke-width="4" stroke-linecap="round"/><circle cx="111" cy="106" r="5" fill="#ff794e" stroke="white" stroke-width="2"/>
+        </g></g>
+        <g><circle cx="191" cy="119" r="33" fill="#e98b23"/><circle cx="190" cy="115" r="32" fill="#ffbc41" stroke="#ffecae" stroke-width="2"/>
+          <circle cx="190" cy="115" r="25" fill="url(#movieClock)"/><path d="M190 99v16l12 7" stroke="#204c8c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        </g>
+        <path class="art-twinkle" d="M39 10q1 14 14 16-13 1-14 16-2-15-14-16 12-2 14-16" fill="#ffb331"/>
+      </svg>
+      <strong>回看我的视频</strong><span>定位关键时刻，查看动作和调整建议</span>
+      <span class="choice-go">查看记录 <b aria-hidden="true">→</b></span>
+    </button>
+    <button class="input-choice" type="button" id="showDemosBtn">
+      <svg class="input-art" viewBox="0 0 260 170" aria-hidden="true">
+        <defs>
+          <linearGradient id="tutorGold" x2=".3" y2="1"><stop stop-color="#ffe68d"/><stop offset="1" stop-color="#ff941b"/></linearGradient>
+          <radialGradient id="tutorFace" cx=".38" cy=".26" r=".81"><stop stop-color="#ffe0ba"/><stop offset="1" stop-color="#f39d6f"/></radialGradient>
+          <linearGradient id="tutorHair" x2=".3" y2="1"><stop stop-color="#795043"/><stop offset="1" stop-color="#352036"/></linearGradient>
+          <linearGradient id="tutorBook" x2=".3" y2="1"><stop stop-color="#92ddff"/><stop offset="1" stop-color="#246fe6"/></linearGradient>
+        </defs>
+        <ellipse cx="130" cy="151" rx="83" ry="9" fill="#aa6720" opacity=".16"/>
+        <rect x="99" y="74" width="95" height="66" rx="15" fill="url(#tutorBook)"/>
+        <path d="M84 136q3-57 48-53t43 53" fill="url(#tutorGold)"/>
+        <g class="camera-art">
+          <circle cx="129" cy="53" r="48" fill="url(#tutorHair)"/>
+          <g fill="url(#tutorFace)"><circle cx="86" cy="66" r="10"/><circle cx="172" cy="66" r="10"/><ellipse cx="129" cy="59" rx="42" ry="40"/></g>
+          <path d="M84 58Q71 29 108 13q37-17 62 13 14 14 3 32-12-4-19-24-23 22-43 11l5-10Q99 53 84 58" fill="url(#tutorHair)"/>
+          <g fill="none" stroke="#253658" stroke-width="4"><circle cx="110" cy="65" r="15"/><circle cx="147" cy="65" r="15"/><path d="M125 65h7m-47-4 10 3m67 0 11-4"/></g>
+          <g fill="#322439"><ellipse cx="111" cy="66" rx="3" ry="5"/><ellipse cx="147" cy="66" rx="3" ry="5"/></g>
+          <path d="M122 83q7 6 14 0" stroke="#a64834" stroke-width="3" stroke-linecap="round" fill="none"/>
+        </g>
+        <rect x="43" y="134" width="175" height="15" rx="7" fill="#d6822f"/><rect x="41" y="129" width="176" height="14" rx="7" fill="url(#tutorGold)"/>
+        <g><path d="M66 132l-7-31q35-2 60 10 26-12 60-10l-7 31-53 7z" fill="#246ac2"/>
+        <path d="M69 128l-6-30q31-2 56 10 25-12 56-10l-6 30-50 7z" fill="#fff" stroke="#b5ddff" stroke-width="2"/>
+        <path d="M119 108v26" stroke="#b5ddff" stroke-width="3"/>
+        <g fill="url(#tutorFace)"><ellipse cx="65" cy="120" rx="10" ry="9"/><ellipse cx="174" cy="120" rx="10" ry="9"/></g></g>
+        <path class="art-twinkle" d="M200 17q1 14 14 16-13 1-14 16-2-15-14-16 12-2 14-16" fill="#459eff"/>
+      </svg>
+      <strong>标准姿势示范</strong><span>6 个场景，12 个连贯动作示范</span>
+      <span class="choice-go">观看示范 <b aria-hidden="true">→</b></span>
+    </button>
+  </div>
+  <section class="entry-strip" id="sceneShortcuts">
+    <h2>按场景练习</h2>
+    <div>
+      <button type="button" data-lesson="0"><i data-picture="computer"></i><span>使用电脑<small>头颈与屏幕距离</small></span></button>
+      <button type="button" data-lesson="1"><i data-picture="writing"></i><span>写作业<small>前倾与手臂支撑</small></span></button>
+      <button type="button" data-lesson="2"><i data-picture="reading"></i><span>阅读书籍<small>视线与书本距离</small></span></button>
+      <button type="button" data-lesson="3"><i data-picture="phone"></i><span>使用手机<small>低头与肘部支撑</small></span></button>
+      <button type="button" data-lesson="4"><i data-picture="classroom"></i><span>上课听讲<small>抬头与重心变化</small></span></button>
+      <button type="button" data-lesson="5"><i data-picture="rest"></i><span>短暂休息<small>后仰与腰背支撑</small></span></button>
+    </div>
+  </section>
+</div>
+<div id="poseStudio" hidden>
+  <div id="poseChoices" role="group" aria-label="选择示范场景"></div>
+  <div class="studio-layout">
+    <div id="poseVariants" role="group" aria-label="选择具体任务"></div>
+    <div class="studio-stage">
+      <div id="poseViewport"><span role="status">正在准备示范…</span></div>
+      <p id="poseCaption" aria-live="polite"></p>
+      <input type="range" id="poseSeek" min="0" step="0.01" value="0" aria-label="示范进度">
+      <div class="studio-tools">
+        <button type="button" id="posePlay">暂停</button>
+        <button type="button" id="poseReplay">重播</button>
+        <button type="button" id="poseSide" aria-pressed="false">侧面观察</button>
+      </div>
+    </div>
+    <aside><h2 id="poseName"></h2><ol id="poseTips"></ol>
+      <details id="poseEvidence"><summary>查看依据</summary>
+        <p>动画演示动作要点，人物和物品未按实际比例绘制。距离与角度请对照原文和实际环境。</p>
+        <div id="poseSources"></div>
+      </details>
+    </aside>
+  </div>
+</div>

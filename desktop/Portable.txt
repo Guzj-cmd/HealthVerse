@@ -1,0 +1,15 @@
+﻿HealthVerse · Windows x64 便携版
+
+请完整解压 ZIP 到本地文件夹，双击 HealthVerse.exe。请勿单独移动 exe。
+如果已打开其他版本，请先从托盘退出，以免打开已有窗口。
+需要 Windows 10 或 11 x64、.NET Framework 4.8 和 Microsoft Edge WebView2 Runtime。
+依赖下载地址 https://developer.microsoft.com/microsoft-edge/webview2/
+首次运行若需使用摄像头，请在系统中允许桌面应用访问摄像头。
+
+应用使用本机回环端口 49183。账号及个人设置保存在 %LOCALAPPDATA%\HealthVerse\Desktop。
+同一 Windows 账户的安装版和便携版共用这些数据。退出后删除解压目录即可移除程序，个人数据会保留。
+
+软件包包含 Apache Tomcat 9、Microsoft WebView2 SDK 运行库和 Eclipse Temurin 8u514。
+各组件许可证见 LICENSE、NOTICE、WebView2-License.txt、WebView2-Notice.txt 和 runtime 目录。
+Temurin 源码与发行版 https://github.com/adoptium/temurin8-binaries/releases/tag/jdk8u514-b01
+项目源码 https://github.com/Guzj-cmd/HealthVerse

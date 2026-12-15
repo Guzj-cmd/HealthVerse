@@ -1,0 +1,96 @@
+/* Local additions to the two launchers and the personal area. */
+#mainContent .is-monitoring .agent #activeCoach{grid-template-rows:auto minmax(0,1fr) auto auto auto;gap:8px;--meter:#4e9afc}
+#mainContent .is-monitoring .agent #activeCoach[data-phase=alert]{--meter:#ed753b}
+#mainContent .is-monitoring .agent #activeCoach[data-phase=recovery]{--meter:#14957c}
+#mainContent #activeCoach[data-phase=alert] .reasoning-card{background:linear-gradient(140deg,#fffbef,#ffe9cf)!important}
+#mainContent #activeCoach[data-phase=recovery] .reasoning-card{background:linear-gradient(140deg,#f5fcff,#cbf4ed)!important}
+#mainContent #activeCoach #agentFinding{font-size:19px;line-height:1.45;margin:7px 0}
+#mainContent #activeCoach #agentReason{font-size:16px;line-height:1.58;margin:0}
+#coachMeter label{display:flex;justify-content:space-between;font-size:15px;font-variant-numeric:tabular-nums}
+#coachProgress,.mine-line progress{width:100%;display:block;appearance:none;height:8px;margin:6px 0;border:none;overflow:hidden;border-radius:9px;accent-color:var(--meter)}
+#coachProgress::-webkit-progress-bar{background:#c7e1fc}
+#coachProgress::-webkit-progress-value{background:var(--meter);border-radius:9px}
+#mainContent .entry-strip,#mainContent :is(.daily-missions,.mine-profile,.mine-progress){
+  padding:clamp(16px,1.65vw,28px);border:2px solid #ffffffcf;border-radius:26px;
+  color:var(--ink);background:linear-gradient(160deg,#f7fcfffa,#dfedffed);box-shadow:var(--raised-rim);margin-bottom:24px;
+}
+#mainContent :is(.entry-strip,.daily-missions,.mine-profile,.mine-progress) h2{margin:0;font-size:21px;line-height:1.4}
+#mainContent .entry-strip{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
+#sceneShortcuts>div{flex:1 1 650px;display:grid;gap:10px;grid-template-columns:repeat(6,minmax(0,1fr))}
+#mainContent #sceneShortcuts button{display:flex;align-items:center;justify-content:center;gap:6px;padding:8px 4px!important;white-space:nowrap;font-size:16px;border-radius:16px!important}
+[data-picture]{--ic:#367fea;display:inline-grid;place-items:center;color:var(--ic);width:34px;height:34px;flex:none}
+[data-picture] svg{width:80%;stroke:currentColor;fill:none;stroke-width:1.95;stroke-linecap:round;stroke-linejoin:round}
+:is([data-picture=writing],[data-picture=target],[data-picture=classroom]){--ic:#e36a36}
+:is([data-picture=reading],[data-picture=cup]){--ic:#168979}
+:is([data-picture=phone],[data-picture=rest]){--ic:#645bbb}
+#mainContent .shoot-guide .launch-footer{margin:0;gap:8px}
+.shoot-guide ol{display:flex;flex-wrap:wrap;gap:10px 22px;padding:0;margin:12px 0 0;list-style:none;counter-reset:tips}
+.shoot-guide li{display:flex;align-items:center;gap:7px;font-size:16px}
+.shoot-guide li:before{counter-increment:tips;content:counter(tips);border-radius:50%;background:#cfe8ff;color:#175497;box-shadow:inset 0 1px 3px #5da6db33;display:grid;place-items:center;width:26px;height:26px;font-weight:bold}
+#mainContent .input-launch .input-choices{margin-top:clamp(10px,2vh,28px)}
+#taskList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:18px 0}
+#mainContent #taskList button{display:flex;align-items:center;text-align:left;white-space:normal;gap:12px;padding:16px!important;border-radius:18px!important;min-width:0}
+#taskList button span,.mine-profile>div{flex:1}
+#taskList strong,#taskList small{display:block}
+#taskList strong{font-size:18px}
+#taskList small,.mine-profile p{font-size:15px;color:#416085;margin:4px 0 0;line-height:1.55}
+#taskList b,#taskScore,.mine-progress header>strong{color:#8b4804;background:#fff1c9;border-radius:18px;padding:6px 12px;font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap}
+#taskList .done b{background:#d8edff;color:#195392}
+:is(#taskList,.mine-line,.mine-profile) [data-picture]{width:46px;height:46px;background:linear-gradient(145deg,#ffffff55,transparent),var(--ic);border-radius:15px;color:white;box-shadow:inset 0 2px 3px #ffffff96,0 3px 0 var(--ic),0 6px 10px #3868b224}
+#mainContent .mine-profile,.mine-line{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.mine-profile>div{min-width:145px;overflow-wrap:anywhere}
+#mainContent .mine-profile [data-picture]{height:62px;width:62px;border-radius:50%}
+#mainContent .mine-line{margin-top:18px}
+#mainContent .mine-line label{margin:0 0 10px;font-size:16px}
+#mainContent .mine-line .insight-actions{gap:12px}
+#mainContent .mine-line #restClock{font-size:22px;color:#205692}
+#mainContent .mine-line .insight-goals{min-width:140px}
+.goal-edit{border-top:1px solid #b9dbf7;padding-top:14px;margin-top:12px}
+.goal-edit summary{cursor:pointer;color:#194b89}
+#goalForm{margin-top:10px}
+#mainContent :is(.mine-progress,.daily-missions) .insight-foot{margin:14px 0 0;font-size:15px}
+@container launch (max-width:940px){
+  #mainContent #sceneShortcuts button{flex-direction:column;gap:2px}
+}
+@container launch (max-width:670px){
+  #sceneShortcuts>div{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .shoot-guide ol{display:grid}
+}
+@media(max-width:1140px){
+  #taskList{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  #mainContent #taskList button{display:grid;grid-template-columns:auto 1fr;padding:12px!important;gap:8px}
+  #taskList b{grid-column:2;justify-self:start}
+  #mainContent .mine-line .insight-goals{flex:1 1 160px}
+  #mainContent .mine-line>button,#mainContent .mine-line .insight-actions{margin-left:auto}
+}
+
+:is([data-view=mine],[data-screen=mine]){--key:#647be5;--deep:#2645a9}
+#mainContent .mine-profile button,#mainContent .mine-line>button{padding:9px 17px!important;min-height:40px}
+
+#mainContent #scenePlaceholder #realExampleBtn{min-height:44px;padding:10px 18px!important;background:var(--action)!important;box-shadow:var(--action-depth)!important}
+#mainContent #scenePlaceholder .launch-footer{gap:14px}
+#mainContent #activeCoach .coach-metrics span[hidden]{display:none!important}
+#mainContent #activeCoach .coach-metrics>span{line-height:1.55;font-size:15px}
+#mainContent #activeCoach .coach-metrics>span+span{border-top:1px solid #cbdff5;padding-top:4px}
+#mainContent #activeCoach #coachMeter{padding-inline:2px}
+
+@media(max-width:800px){
+  .app-shell .main-nav .nav-item[data-view]{display:flex!important;justify-content:flex-start!important;padding-inline:10px!important;gap:7px!important}
+  .app-shell .main-nav .nav-item .nav-icon{flex:0 0 32px}
+  .app-shell .main-nav .nav-item em{margin-left:auto}
+}
+@media(max-width:430px){
+  .app-shell .main-nav .nav-item[data-view] span{font-size:15px!important}
+  #mainContent .mine-profile{display:grid;grid-template-columns:auto 1fr;gap:10px}
+  #mainContent .mine-profile #profileAccount{grid-column:2;justify-self:start}
+}
+
+#mainContent .is-monitoring .agent #activeCoach:has(.coach-detail[open]){grid-template-rows:minmax(0,1fr) auto}
+#mainContent #activeCoach:has(.coach-detail[open])>:is(.coach-time,#coachMeter,.correction-row){display:none!important}
+#mainContent #activeCoach .coach-readout .coach-metrics{gap:3px}
+#mainContent #activeCoach .coach-readout .coach-metrics span{line-height:1.45;padding-top:2px}
+#mainContent #activeCoach .coach-readout .coach-metrics #gapMetric{order:-3;color:#194e85}
+#mainContent #activeCoach .coach-readout .coach-metrics #poseMetric{order:1}
+#mainContent #activeCoach .coach-readout .coach-metrics #neckMetric{order:1}

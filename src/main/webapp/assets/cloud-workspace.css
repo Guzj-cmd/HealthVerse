@@ -1,0 +1,167 @@
+/* The shared sky sits behind the WebGL canvas. Only UI surfaces are tinted. */
+:root {
+  --ink:#123667;--muted:#315782;--accent:#1869dc;--line:#bfdbf6;--sky:#2982f6;
+  --paper:#edf7ff;--stage:#deefff;
+  --raised-face:linear-gradient(146deg,#f1fafff7,#dcedfff2);
+  --clay-face:linear-gradient(145deg,#f9fcff,#e5f2ff);
+  --raised-rim:inset 1px 2px 1px #ffffffda,inset -2px -3px 8px #679cdc21,
+    0 3px 0 #b1d4fa,0 6px 0 #8bb9ed,0 9px 9px -4px #27599454,0 18px 36px -12px #3365a945;
+  --inner-rim:inset 1px 2px 2px #fff,0 3px 0 #b2d1f3,0 7px 13px -5px #427bb74f;
+  --clay-button:inset 1px 2px 1px #fff,0 2px 0 #aacdf5,0 5px 8px -3px #3c71b642;
+  --action:linear-gradient(148deg,#d9f2ff,#a7d9ff);
+  --action-depth:inset 0 2px 2px #ffffff95,0 3px 0 #88bced,0 7px 12px -4px #4988c847;
+}
+html body,html body #spatialWorld {
+  background:linear-gradient(164deg,#59adf6 0%,#91d5ff 38%,#c5eafa 68%,#ffeac7 100%) fixed!important;
+}
+.app-shell .chrome {background:linear-gradient(155deg,#d5edfffa,#b7dcfffa)!important}
+.app-shell .sidebar {background:linear-gradient(145deg,#e7f5fffa,#c9e5fff5)!important}
+.app-shell .chrome .brand-mark {background:linear-gradient(135deg,#41a7ff,#1663ee)!important}
+.chrome .home-title,.sidebar .sidebar-brand strong {font:700 22px/1.1 "Segoe UI",Arial,sans-serif!important;letter-spacing:-.05em;color:#143467!important;text-decoration:none}
+.chrome .home-title span {color:#166be9!important;font:inherit!important;letter-spacing:inherit}
+.sidebar .sidebar-brand span{color:#345b89!important}
+.app-shell .main-nav .nav-item {color:#1a4070!important}
+.app-shell .main-nav .nav-item.active {background:linear-gradient(120deg,#fff,#edf7ff)!important;color:#114897!important;box-shadow:var(--inner-rim)!important}
+#mainContent .screen-head h1 {font-weight:700!important;color:#0e3060!important;letter-spacing:.025em}
+#mainContent .screen-head p,#mainContent .screen-head .eyebrow {color:#173d70!important}
+#mainContent .screen-head h1:before {background:#ff8356;box-shadow:0 1px 2px #f36e4b66}
+#mainContent .screen-head .eyebrow{display:none}
+#mainContent .screen-head {margin-bottom:20px}
+#mainContent .camera-card {background:transparent!important}
+#mainContent :is(.camera-toolbar,.source-controls,.scene-caption),#mainContent .camera-card .source-controls[role=group]{
+ background:#e3f1ff!important;border-color:#bfdafa!important
+}
+#mainContent .camera-card .source-options>summary {background:var(--clay-face)!important}
+#mainContent .scene-caption,#mainContent .spatial-tools>span,#mainContent .agent .reasoning-card p,
+#mainContent .agent .agent-title p,#mainContent .agent .correction-row span {color:#214c7a!important}
+#mainContent .spatial-tools>span {background:#ebf7ffdb!important}
+#mainContent .agent .reasoning-card {background:linear-gradient(147deg,#e3f2ff,#cde4ff)!important}
+#mainContent .agent .agent-orb {background:radial-gradient(circle at 27% 20%,#fff,#85cfff 28%,#206cea 78%)!important}
+#mainContent .agent .autonomy-note {background:#fff0cc!important}
+#mainContent .agent .prompt-box {background:#e0efff!important}
+#mainContent .agent .model-evidence {background:#f1f8ff!important;color:#17529b!important}
+#mainContent #reflectionRoot .ref-stage {background:linear-gradient(150deg,#bedfff,#e6f2ff)!important}
+#mainContent .insight-ring {background:radial-gradient(closest-side,#eaf5ff 78%,transparent 80%),conic-gradient(#237bf5 var(--progress,0%),#c0dafa 0)}
+#mainContent .insight-track,#mainContent .insight-goals progress::-webkit-progress-bar {background:#c5e1fc}
+#mainContent .insight-ring strong,#mainContent #restClock {color:#1359bb}
+#mainContent .insights .insight-foot {color:#345778}
+#mainContent .insight-metrics strong {color:#1459ad}
+#mainContent .ref-card h2,#mainContent .insights h2 {color:#123665}
+.app-shell #mainContent :is(#startCameraBtn,#restAction,#goalForm button,.clean-tabs button[aria-selected=true],.insight-ranges button[aria-pressed=true],.join-action,.camera-toolbar button[aria-pressed=true],.ref-controls button[data-r=play],.ref-original-note button):enabled,
+.app-shell .chrome #memberBtn,#memberDialog button.join-action {
+  border:1px solid #a1d4fc!important;background:var(--action)!important;color:#154d87!important;
+  box-shadow:var(--action-depth)!important;font-weight:600!important
+}
+.app-shell #mainContent .camera-toolbar button[data-overlay][aria-pressed=true]::before{background:#ffac50;border-color:#fff6da}
+#mainContent :is(button,select,.source-button):not(.nav-item),.app-shell .chrome-actions button {border-radius:22px!important}
+.app-shell #mainContent :is(#startCameraBtn,#restAction,.join-action,.camera-toolbar button[aria-pressed=true]):enabled:hover,
+.app-shell .chrome #memberBtn:hover,#memberDialog button.join-action:hover {background:linear-gradient(145deg,#c8edff,#9ad3ff)!important}
+.app-shell .chrome #memberBtn {max-width:13em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block!important}
+#memberDialog {width:min(410px,92vw);border:1px solid #fff;border-radius:30px;padding:30px;color:var(--ink);
+  background:linear-gradient(150deg,#f0f9ff,#dceeff);box-shadow:var(--raised-rim)}
+#memberDialog::backdrop {background:#0b305772;backdrop-filter:blur(7px)}
+#memberDialog [hidden],#classBoard [hidden] {display:none!important}
+#memberDialog h2 {margin:10px 0 18px;font-size:26px;text-align:center;overflow-wrap:anywhere}
+#memberClose {position:absolute;right:18px;top:18px;width:35px;height:35px;padding:0;font-size:22px}
+.member-badge {display:block;margin:auto;border-radius:20px;width:54px;height:54px;background:linear-gradient(135deg,#68bcff,#2879ef);color:white;padding:9px;box-shadow:var(--action-depth)}
+#memberForm label{display:block;color:#1e4777;margin:15px 0;font-size:16px}
+#memberForm input:not([type=checkbox]){display:block;margin-top:6px;padding:12px;width:100%;font-size:16px;border-radius:14px!important;background:#f8fcff!important;box-shadow:inset 1px 2px 4px #92bae73b!important;border:1px solid #acd0f6!important;color:var(--ink)!important}
+#memberForm #optIn {display:flex;align-items:center;gap:8px}
+#memberDialog .join-action{width:100%;font-size:18px;border-radius:28px!important;padding:10px;margin-top:10px}
+#memberMode {display:block;margin:15px auto 0;border:0!important;background:none!important;box-shadow:none!important;color:#1858b0!important}
+#memberError {color:#ab361c;margin:8px 0 0}
+#memberError:empty {display:none}
+#boardRows {padding:0;max-height:355px;overflow:auto;margin:0}
+#boardRows li {display:grid;grid-template-columns:42px 1fr auto;align-items:center;padding:10px 14px;margin:6px 0;gap:10px;border-radius:17px;background:#f4faff}
+#boardRows li span {overflow-wrap:anywhere}
+#boardRows li.my-rank{background:#cce5ff;box-shadow:inset 0 0 0 1px #85bbfd}
+#boardRows li b {display:grid;place-items:center;width:34px;height:34px;background:#cfe4ff;border-radius:50%;box-shadow:inset 0 2px 2px #fff9,0 2px 0 #5f89b538}
+#boardRows li:first-child b {background:#ffd26c;color:#824100}
+#boardRows li:nth-child(2) b {background:#afd7ff}
+#boardRows li:nth-child(3) b {background:#ffb491;color:#7f3418}
+#boardStatus {margin:15px 0 10px;color:#214e88}
+#classBoard header{flex-wrap:wrap;gap:10px}
+@media(max-width:800px){
+  .app-shell .chrome {display:flex!important;gap:8px;flex-wrap:wrap;height:auto!important;padding:10px 12px!important;justify-content:space-between}
+  .app-shell .chrome .brandline {min-width:0}
+  .app-shell .chrome .brandline :is(b,#crumb,.brand-mark){display:none}
+  .app-shell .chrome .home-title{font-size:18px!important}
+  .app-shell .chrome .chrome-actions{gap:6px;display:flex;min-width:0}
+  .app-shell .chrome .chrome-actions button{font-size:13px!important;padding:5px 9px!important;min-height:32px!important}
+  .app-shell .chrome #memberBtn{max-width:7em}
+  #boardRows li{padding:8px;grid-template-columns:32px 1fr auto}
+}
+@media (prefers-reduced-motion:no-preference){
+  #memberDialog[open]{animation:cloud-in .43s cubic-bezier(.17,.76,.23,1) both}
+  @keyframes cloud-in {from{opacity:0;translate:0 9px}to{opacity:1;translate:0 0}}
+}
+#mainContent .spatial-tools>span {display:none!important}
+#mainContent .spatial-tools {gap:8px;justify-content:center;inset-inline:10px;top:13px;flex-wrap:wrap}
+#mainContent .spatial-tools button[data-camera] {min-height:34px;padding:5px 12px!important}
+#mainContent .spatial-hint {color:#144887!important;background:#e9f5ffdd!important}
+#classBoard .insight-actions button {padding:8px 16px;min-height:38px}
+#mainContent .insight-history header h2 {margin:0}
+#mainContent .insights .insight-ring {
+  background:radial-gradient(closest-side,#eff9ff 76%,transparent 78%),conic-gradient(#237bf5 var(--progress,0%),#c0dafa 0);
+  box-shadow:inset 1px 3px 4px #fff9,inset -2px -3px 4px #417db92b,0 5px 0 #9fc8f4,0 10px 14px #42698d26
+}
+#mainContent .insight-break {background:radial-gradient(ellipse at 78% 5%,#fff4cf,transparent 63%),linear-gradient(130deg,#fff9ea,#ffdfb6)!important}
+#mainContent .insight-break #restClock {color:#984216}
+#mainContent .insight-break :is(p,h2) {color:#703514}
+#memberDialog form[hidden],#memberDialog div[hidden]{display:none!important}
+#memberDialog p {line-height:1.65}
+#mainContent .insights .insight-track i {transition:height .55s cubic-bezier(.15,.6,.25,1)}
+#mainContent .camera-card .source-options {margin-block:7px 12px!important}
+#mainContent .camera-card .source-options>summary::before {border-color:#1f67c7}
+#mainContent #reflectionRoot .ref-original {background:linear-gradient(155deg,#c4e5ff,#a9d5ff)!important}
+#mainContent #reflectionRoot .ref-cloud {background:var(--raised-face)!important}
+@media(max-width:650px){
+  #mainContent .spatial-tools button[data-camera]{padding-inline:7px!important;font-size:13px!important}
+  #mainContent .spatial-tools{gap:5px}
+  #mainContent .insights .insight-history {padding-inline:14px}
+  #mainContent .insights .insight-actions{gap:8px}
+}
+
+#memberForm input:focus-visible {outline:2px solid #6ab5fa!important;outline-offset:2px}
+.app-shell #mainContent .camera-toolbar button[data-overlay][aria-pressed=true]:enabled {background:linear-gradient(145deg,#e3f5ff,#c7e8ff)!important}
+.app-shell #mainContent :is(#startCameraBtn,.camera-toolbar button[aria-pressed=true],.join-action):enabled:active{box-shadow:inset 0 2px 4px #629bd454,0 1px 1px #a7cffa!important}
+
+#mainContent .agent.panel {padding:20px;gap:18px;min-width:0;align-self:start;overflow:visible}
+#mainContent .agent .agent-title {padding:0;gap:12px}
+.agent-title svg{width:38px;height:38px;border-radius:14px;background:linear-gradient(135deg,#79caff,#2877ed);box-shadow:0 3px 0 #80b9f6}
+#mainContent .agent section[hidden]{display:none!important}
+#mainContent .agent section {display:grid;gap:14px;min-width:0}
+#mainContent .agent h3,#mainContent .agent p {margin:0;line-height:1.65}
+#mainContent .agent h3{font-size:18px}
+#mainContent .agent #setupCoach>p{margin-top:-9px;color:#345b8a;font-size:15px}
+.coach-views {display:grid;gap:14px}
+#mainContent .agent .coach-views button {display:flex;gap:12px;align-items:center;border-radius:18px!important;text-align:left;padding:15px 12px;white-space:normal}
+.coach-views button i {flex:none;display:grid;place-items:center;color:#104a87;background:#b8e3ff;width:34px;height:34px;border-radius:13px;box-shadow:inset 0 2px 2px #fff9,0 2px 0 #6f9bd256}
+.coach-views button:nth-child(2) i{background:#ffe5b2;color:#884114}
+.coach-views button:nth-child(3) i{background:#ffd8ce;color:#a43b1d}
+.coach-views button small {display:block;margin-top:4px;color:#315782!important;font-size:14px;line-height:1.55;font-weight:400}
+.coach-views button span{font-weight:600;font-size:16px}
+#mainContent .agent .coach-views button[aria-pressed=true]{background:linear-gradient(135deg,#def4ff,#badfff)!important;border:1px solid #72bdff!important}
+#mainContent .agent .join-action{margin:6px 0 2px;min-height:46px;font-size:16px}
+#mainContent .agent .reasoning-card,#mainContent .agent .correction-row {margin:0;padding:14px;min-width:0}
+#mainContent .agent .correction-row{padding:0}
+#mainContent .agent .reasoning-card h3 {margin-block:6px}
+#mainContent .agent .reasoning-card p{font-size:16px}
+#mainContent .agent .coach-detail {padding:10px 12px;border-radius:15px;background:#f6fbffb8;color:#224978;overflow-wrap:anywhere}
+.coach-detail>*+*{margin-top:10px;font-size:14px}
+.coach-detail summary{cursor:pointer}
+.coach-time{display:flex;align-items:center;justify-content:space-between}
+.coach-time strong{font-size:26px;color:#1e65c7}
+@media(max-width:1000px) and (min-width:701px){.coach-views{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){
+ .app-shell .chrome .chrome-actions .quiet-btn {font-size:12px!important;padding-inline:6px!important}
+ .app-shell .chrome .chrome-actions{margin-left:auto}
+}
+
+/* One composited transition per route. Keep the title and cards in sync. */
+#mainContent .view.active{animation:stage-in .22s ease-out}
+#mainContent .view.active>:is(.screen-head,.sense-grid,.body-layout,.metric-grid){animation:none}
+@media(prefers-reduced-motion:reduce){
+  #mainContent .view.active{animation:none}
+}
+.hvStill #mainContent .view.active{animation:none}

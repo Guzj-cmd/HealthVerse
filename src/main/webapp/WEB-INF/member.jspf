@@ -1,0 +1,18 @@
+<%@ page pageEncoding="UTF-8" %>
+<dialog id="memberDialog" aria-labelledby="memberTitle">
+  <button type="button" id="memberClose" aria-label="关闭">×</button>
+  <span class="member-badge" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="16" cy="10" r="5"/><path d="M5 27a11 10 0 0 1 22 0"/></svg></span>
+  <h2 id="memberTitle">登录 HealthVerse</h2>
+  <form id="memberForm">
+    <label>昵称<input type="text" name="name" minlength="2" maxlength="16" autocomplete="username" required placeholder="2–16 位，请使用昵称"></label>
+    <label>密码<input type="password" name="password" minlength="8" maxlength="128" autocomplete="current-password" required placeholder="至少 8 位"></label>
+    <label id="optIn" hidden><input type="checkbox" name="join" value="yes"> 加入同学榜，同步观测时长、休息计时和任务进度，公开昵称和积分</label>
+    <button class="join-action" type="submit">登录</button>
+    <button id="memberMode" type="button">没有账号？立即注册</button>
+  </form>
+  <div id="signedIn" hidden>
+    <p>视频和反思记录保存在当前浏览器。退出后将回到访客空间。</p>
+    <button class="join-action" type="button" id="memberLogout">退出登录</button>
+  </div>
+  <p id="memberError" role="alert"></p>
+</dialog>

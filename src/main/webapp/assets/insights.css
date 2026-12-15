@@ -1,0 +1,211 @@
+/* Only arrange the two reports. Controls and panels inherit the app theme. */
+.insights .insight-ranges, .insights .insight-actions, .insights header,
+.insights .insight-legend, .insights .insight-goals label {
+  display:flex; align-items:center; gap:12px; flex-wrap:wrap;
+}
+#mainContent .insights :is(#saveSummary,#restCancel)[hidden], .insights [hidden] {display:none!important}
+.insights #dailyGoal {width:5em; text-align:center; font:inherit}
+.insights .insight-layout {display:grid; grid-template-columns:minmax(0, 1.8fr) minmax(270px, 1fr); gap:22px}
+.insights :is(.insight-trend,.insight-ratio,.insight-today,.insight-break,.insight-history,.insight-metrics) {min-width:0; padding:clamp(18px,2vw,30px)}
+.insights header,.insights .insight-goals label {justify-content:space-between}
+.insights .insight-history,.insights .insight-metrics,.insights #hvStats {margin-top:22px}
+.insights .insight-legend {margin:10px 0}
+.insights .insight-legend span:before {content:""; display:inline-block; width:12px; height:12px; margin-right:6px; border-radius:50%}
+.insights .insight-chart {display:flex; align-items:center; min-height:190px; overflow-x:auto}
+.insights .insight-column {flex:1; min-width:58px; text-align:center}
+.insights .insight-column small {min-height:3em; display:grid; align-content:end; font-size:14px}
+.insights .insight-track {display:flex; flex-direction:column-reverse; margin:8px auto; height:120px; width:32px; overflow:hidden; border-radius:10px; background:#41495c0b}
+.insights .insight-track i:first-child,.insights .insight-legend span:first-child:before {background:#8697c2}
+.insights .insight-track i:last-child,.insights .insight-legend span:last-child:before {background:#b7a3c5}
+.insights .insight-ratio,.insights .insight-break,.insights .insight-ring {display:flex; flex-direction:column;align-items:center;justify-content:center; text-align:center; gap:16px}
+.insights .insight-ring {flex:none; width:156px; height:156px; border-radius:50%; gap:3px;
+  background:radial-gradient(closest-side,var(--paper) 78%,transparent 80%),conic-gradient(#8697c2 var(--progress,0%),var(--lilac) 0)}
+.insights .insight-ring strong,.insights #restClock {font-size:36px; font-variant-numeric:tabular-nums}
+.insights .insight-metrics {display:grid; grid-template-columns:repeat(auto-fit,minmax(155px,1fr)); gap:18px}
+.insights .insight-metrics strong {display:block; font-size:22px; margin-top:6px}
+.insights .insight-today {display:flex; align-items:center; justify-content:space-around; gap:24px; flex-wrap:wrap}
+.insights .insight-goals {flex:1 1 220px}
+.insights .insight-goals label {margin:16px 0 6px}
+.insights progress {width:100%;height:14px;accent-color:#8697c2}
+.insights #breakGoal {accent-color:#b7a3c5}
+.insights :is(#sessionRecords,#rankingList) {overflow:auto; margin-top:16px}
+.insights table {width:100%; white-space:nowrap; border-collapse:collapse}
+.insights :is(td,th) {text-align:left; padding:12px 10px; border-bottom:1px solid var(--line)}
+.insights :is(td,th):last-child {text-align:right}
+.insights .insight-empty {width:100%; text-align:center; padding:22px 0}
+.insights .insight-foot,.insights .insight-status {margin:12px 0; font-size:15px}
+@media(max-width:1040px) {
+ .insights .insight-layout {grid-template-columns:minmax(0,1fr)}
+ .insights .screen-head {flex-wrap:wrap; gap:12px}
+}
+
+#mainContent .day-cards article,.insights .break-strip,#mainContent .insight-layout #hvStats,#mainContent .week-progress{
+  padding:clamp(18px,1.6vw,26px);margin:0;min-width:0;border-radius:25px;border:2px solid #ffffffa6;
+  background:linear-gradient(155deg,#f5fbfffa,#dceefff5);box-shadow:var(--raised-rim);color:var(--ink)
+}
+#mainContent .day-cards h2,#mainContent #hvStats h2,#mainContent .week-progress h2{font-size:21px;margin:0}
+#mainContent #dailyAmount{font-size:22px;color:#2062bc}
+#dailyMeter,#hvBars progress{display:block;width:100%;accent-color:#418af3}
+#mainContent #neutralPercent{font-size:26px;color:#215190}
+#mainContent .day-cards button,#mainContent .break-strip button,#mainContent .chart-mode button,#mainContent #weekShare{padding:7px 16px!important;min-height:36px;font-size:15px}
+#mainContent .break-strip{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:12px 22px;margin:22px 0}
+#quickRest{flex:1 1 200px}
+#mainContent .insight-layout{grid-template-columns:minmax(0,1.35fr) minmax(300px,1fr)}
+#mainContent .insight-layout #hvBars{grid-template-columns:1fr;max-height:290px;overflow:auto}
+#hvBars progress{accent-color:#fa9c38}
+#mainContent .insights .insight-column{min-width:53px;font-size:14px}
+#mainContent .insights .insight-track i:first-child,#mainContent .insight-legend span:first-child:before{background:#438af1}
+#mainContent .insights .insight-track i:nth-child(2),#mainContent .insight-legend span:nth-child(2):before{background:#ffb445}
+#mainContent .insights .trend-track{position:relative;width:100%;background:repeating-linear-gradient(#8ab9e244 0 1px,transparent 1px 25%);overflow:visible;border-radius:0}
+.trend-track i{position:absolute;border-radius:50%;width:10px;height:10px;left:50%;transform:translate(-50%,50%)}
+.trend-track svg{position:absolute;width:100%;height:100%;inset:0 auto auto -50%;overflow:visible}
+.trend-track line{stroke:#438af1;stroke-width:3;vector-effect:non-scaling-stroke}
+.chart-mode,.week-progress footer{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px}
+.week-progress footer{justify-content:space-between}
+#weekDays{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin:14px 0}
+#weekDays div{display:grid;justify-items:center;gap:5px;text-align:center;font-variant-numeric:tabular-nums}
+#weekDays b{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;color:#5b86b2;background:#cde6ff;box-shadow:inset 0 2px 4px #265b8d29,0 2px white}
+#weekDays .lit b{background:linear-gradient(#ffe19b,#ffb84f);color:#804100}
+#taskList b{min-width:66px;text-align:center}
+@media(max-width:1040px){
+  #mainContent .insight-layout{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:760px){
+ #weekDays{font-size:12px;gap:2px}
+ #weekDays b{width:30px;height:30px}
+ #mainContent .week-progress{padding:15px 10px}
+}
+@media(max-width:480px){
+ #mainContent .day-cards article{padding:13px}
+ #mainContent .day-cards h2,#mainContent #dailyAmount{font-size:17px}
+ #mainContent .day-cards button,#mainContent .chart-mode button{padding:6px 9px!important;font-size:14px}
+}
+
+#mainContent :is(#dailyMeter,#briefMeter,#hvBars progress){appearance:none;height:10px;border:0;overflow:hidden;border-radius:8px;background:#c9e1f9;margin:7px 0}
+#mainContent :is(#dailyMeter,#briefMeter,#hvBars progress)::-webkit-progress-bar{background:#c9e1f9;border-radius:8px;box-shadow:inset 0 2px 4px #4078b41f}
+#mainContent :is(#dailyMeter,#briefMeter,#hvBars progress)::-webkit-progress-value{border-radius:8px;background:linear-gradient(90deg,#63b8ff,#3383ec)}
+#mainContent #hvBars progress::-webkit-progress-value{background:linear-gradient(90deg,#ffd16e,#ff9957)}
+#mainContent #chartLegend span:first-child:before{background:#438af1!important}
+#mainContent #chartLegend span:nth-child(2):before{background:#ffb445!important}
+#mainContent #dailyChart .insight-track i:nth-child(2){background:#ffb445!important}
+#mainContent #dailyChart .insight-track i:first-child{background:#438af1!important}
+#mainContent #dailyChart .trend-track{box-shadow:none;max-width:100%}
+#mainContent #dailyChart .insight-track:not(.trend-track):empty{background:#e5f2fd}
+#mainContent #dailyChart .insight-column small{margin-bottom:12px;min-height:2.6em}
+#mainContent #chartTitle{margin:0;font-size:21px}
+#mainContent #hvStats small{display:block;line-height:1.6}
+#mainContent #hvStats .hvNextLesson{padding:8px 18px!important;margin:18px 0;min-height:38px}
+@media(min-width:1050px) and (max-height:910px){
+ #mainContent .insights :is(.week-progress,.daily-missions,#classBoard){padding:16px 22px}
+ #mainContent #taskList{margin:13px 0;gap:12px}
+ #mainContent #taskList button{padding:11px 15px!important}
+ #mainContent .daily-missions .insight-foot,#mainContent #boardStatus{margin:9px 0 0}
+ #mainContent #weekDays{margin:8px 0}
+ #mainContent .week-progress footer{margin-top:9px}
+ #mainContent #boardRows:empty{margin:0}
+}
+
+/* Today and the selected period have separate controls. */
+.day-cards{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(300px,1fr);gap:20px}
+#mainContent .day-cards .day-overview{
+  display:grid;grid-template-columns:minmax(0,1.35fr) minmax(124px,1fr);align-items:center;
+  gap:14px;position:relative;isolation:isolate;overflow:hidden;padding:20px clamp(22px,2vw,34px);
+  background:linear-gradient(118deg,#f9fdff 12%,#d8eeff 62%,#b6deff)
+}
+.day-landscape{position:absolute;bottom:-1px;right:0;width:76%;max-height:95%;z-index:-1;pointer-events:none}
+#mainContent .goal-copy{display:grid;gap:6px}
+#mainContent #todayWelcome{font-size:19px}
+#mainContent #dailyAmount{display:flex;align-items:baseline;gap:8px;line-height:1.2}
+#dailyAmount b{font-size:42px;color:#1463cc}
+#dailyAmount span{font-size:17px;color:var(--ink)}
+#mainContent :is(#dailyHint,#neutralNote,#hvStats small,.blank-chart small,#quickRest,#chartPeriod){
+  font-size:14px;color:#466786;line-height:1.5
+}
+#mainContent .day-cards #hvStatsShare{
+  position:absolute;top:14px;right:14px;width:34px;height:34px;min-height:0;
+  display:grid;place-items:center;padding:0!important;border-radius:50%!important
+}
+#hvStatsShare svg{width:19px;fill:none;stroke:currentColor;stroke-width:2}
+.day-ratio{display:grid;justify-items:center;gap:2px;text-align:center;line-height:1.4}
+#mainContent .day-cards #neutralRing{
+  width:88px;height:88px;margin-bottom:5px;box-shadow:0 3px 0 #92bce0,0 7px 14px #467dad22;
+  background:radial-gradient(closest-side,#f6fbff 75%,transparent 77%),conic-gradient(#12b49f var(--progress),#fff 0)
+}
+#mainContent #neutralPercent{font-size:22px}
+#mainContent .day-cards .quick-check{
+  display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:14px;
+  background:linear-gradient(115deg,#fffefa,#ffefd3)
+}
+#mainContent :is(.quick-check,#hvStats) header{display:flex;align-items:center;justify-content:flex-start;gap:10px}
+#mainContent :is(.quick-check,#hvStats,.break-strip) [data-picture],.launch-summary i{display:grid;place-items:center;width:24px;flex:none}
+#mainContent :is(.quick-check,#hvStats,.break-strip,.launch-summary) i svg{width:100%;height:auto}
+#mainContent .quick-check i{color:#db770c}
+#mainContent #quickState{font-size:16px}
+.quick-check>div{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#mainContent .day-cards #quickStart{
+  flex:1 0 auto;background:linear-gradient(#ffd883,#ffb743)!important;
+  color:#6f3902!important;box-shadow:inset 0 2px 3px #fff9,0 3px #e89433,0 6px 12px #e4ac502e!important;
+  font-weight:700;min-height:42px
+}
+#mainContent .day-cards #quickTrain,#mainContent .break-strip #quickBreak{
+  padding:5px 4px!important;background:none!important;border:none!important;box-shadow:none!important;
+  color:#235ca7!important;font-weight:600
+}
+#mainContent :is(#quickTrain,#quickBreak):hover{text-decoration:underline}
+#mainContent .break-strip{margin:18px 0 22px;padding:7px 22px;gap:12px;border-radius:20px}
+#mainContent .period-head{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;margin:0 0 14px;gap:8px}
+#mainContent .range-title{font-size:22px;margin:0 0 0 4px}
+#mainContent .insights :is(.insight-ranges,.chart-mode){
+  display:flex;gap:3px;align-items:center;justify-content:center;flex-wrap:nowrap;
+  background:#deeeffcc;border-radius:20px;box-shadow:inset 0 2px 4px #386fb21f;padding:4px;width:fit-content
+}
+#mainContent .insights :is(.insight-ranges,.chart-mode) button{
+  min-height:30px;line-height:1.4;font-size:14px;padding:4px 14px!important;
+  background:transparent!important;border:0!important;box-shadow:none!important;color:#315775!important;
+  white-space:nowrap;transform:none
+}
+#mainContent .insights :is(.insight-ranges,.chart-mode) button:hover{background:#ffffff88!important}
+#mainContent .insights :is(.insight-ranges,.chart-mode) [aria-pressed=true]{
+  background:#fff!important;color:#135fbe!important;font-weight:700;box-shadow:0 2px 4px #446eaa40!important
+}
+#mainContent .insight-layout :is(.insight-trend,#hvStats){
+  display:flex;flex-direction:column;gap:12px;padding:20px 24px;min-height:296px
+}
+#mainContent .insight-layout :is(#hvSummary,.insight-legend){margin:0}
+#mainContent .insight-layout #hvSummary:empty{display:none}
+#mainContent #chartTitle,#mainContent .insight-layout #hvStats h2{margin:0;font-size:20px}
+#mainContent #hvStats header i{color:#ff8c45}
+#mainContent #dailyChart,#mainContent #hvBars{flex:1}
+#mainContent #dailyChart.no-readings{min-height:140px;justify-content:center}
+#mainContent :is(.blank-chart,.no-alerts){display:grid;justify-items:center;text-align:center;gap:8px;align-content:center}
+#mainContent .blank-chart svg{display:block;width:80px}
+#mainContent .no-alerts .hvBot{width:58px;height:58px;margin:0 0 4px}
+#mainContent #hvStats .no-alerts button{margin:4px 0 6px}
+#mainContent .chart-mode{align-self:center;margin-top:auto}
+#mainContent #hvStats>small{text-align:center}
+#mainContent #hvBars:not(:has(.no-alerts)){align-content:start;font-size:15px}
+body.hvNight #mainContent .day-landscape{opacity:.22}
+body.hvNight #mainContent :is(#quickTrain,#quickBreak,#dailyAmount b,#dailyAmount span,#dailyHint,#neutralNote,#hvStats small,.blank-chart small,#quickRest,#chartPeriod){color:#d7eaff!important}
+@media(max-width:1160px){
+ .day-cards{grid-template-columns:minmax(0,1.45fr) minmax(270px,1fr);gap:14px}
+ #mainContent .day-cards .day-overview{padding:16px;gap:6px}
+ #mainContent .day-ratio{margin-right:16px}
+ #mainContent .day-cards #hvStatsShare{right:6px;top:6px}
+}
+@media(max-width:760px){
+ .day-cards{grid-template-columns:minmax(0,1fr)}
+ #mainContent .day-cards .quick-check{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center;padding:16px}
+ #quickState{text-align:right}
+ .quick-check>div{grid-column:1/-1}
+ #mainContent .break-strip{gap:4px 9px;padding:9px 15px}
+ #mainContent #quickBreak{margin-left:auto}
+ #quickRest{order:1;flex-basis:100%}
+ #mainContent .insight-layout :is(.insight-trend,#hvStats){padding:16px}
+ #mainContent .insights :is(.insight-ranges,.chart-mode) button{font-size:13px;padding:5px 8px!important}
+ #mainContent #todayWelcome{font-size:16px}
+ #dailyAmount b{font-size:32px}
+ #dailyAmount span{font-size:14px}
+ #mainContent .day-landscape{display:none}
+ #mainContent .day-cards #neutralRing{width:70px;height:70px}
+ #mainContent .day-ratio{font-size:14px}
+}

@@ -40,7 +40,7 @@ function observationNotes(frames){
   });
 }
 
-export function originalPlayer(host,source,frames,onTime=()=>{},onPause=()=>{},onPractice=null,{teaching=false}={}){
+export function originalPlayer(host,source,frames,onTime=()=>{},onPause=()=>{},{teaching=false}={}){
   const video=document.createElement('video'),dot=document.createElement('span'),status=document.createElement('p');
   const line=document.createElement('span'),box=document.createElement('aside');
   const ring=document.createElement('span');ring.className='ref-issue-ring';ring.hidden=true;ring.setAttribute('aria-label','当前观察部位');
@@ -48,17 +48,6 @@ export function originalPlayer(host,source,frames,onTime=()=>{},onPause=()=>{},o
   line.className='ref-cue-line';box.className='ref-video-cue';
   pause.type='button';pause.textContent='暂停细看';pause.onclick=()=>video.pause();
   box.append(stamp,title,detail,pause);
-  if (onPractice) {
-    const practice=document.createElement('button');
-    practice.type='button';practice.textContent='试着调整';practice.dataset.practice='true';
-    practice.onclick=()=>{
-      const time=video.currentTime+offset,cue=teaching?teachingCue:explanations[sampleIndexAt(frames,time)];
-      if(!cue)return;
-      video.pause();
-      onPractice(cue,{time:teaching?cue.start:time,speed:video.playbackRate});
-    };
-    box.append(practice);
-  }
   host.replaceChildren(video,line,dot,ring,box,status);host.classList.add('ref-original');
   const nowNote=document.createElement('aside'),nowTitle=document.createElement('strong'),nowDetail=document.createElement('span');
   nowNote.className='ref-now-note';nowNote.hidden=true;nowNote.append(nowTitle,nowDetail);host.append(nowNote);
@@ -92,7 +81,7 @@ export function originalPlayer(host,source,frames,onTime=()=>{},onPause=()=>{},o
   function hideCue(){clearMark();box.hidden=true;nowNote.hidden=true;}
   hideCue();
   function paint(time){
-    const w=video.videoWidth,h=video.videoHeight,index=sampleIndexAt(frames,time);
+    const w=video.videoWidth,h=video.videoHeight,index=sampleIndexAt(frames,time+1e-6); // HTML video seeks can truncate sub-microseconds.
     const frame=frames[index];
     // A teaching stop describes its own instant. During playback and scrubbing,
     // draw observations from the displayed source sample, independently of pause settings.
@@ -170,7 +159,7 @@ export function originalPlayer(host,source,frames,onTime=()=>{},onPause=()=>{},o
   video.onpause=()=>{if(!stopped)onPause();};
   video.onerror=()=>{if(stopped)return;hideCue();status.hidden=false;status.textContent='浏览器无法解码这段原片，可重新导入可播放的视频。';onPause();};
   if(url){status.hidden=true;video.src=url;}else{
-    video.hidden=true;status.textContent='这条历史记录只保留了分析结果。请从下方重新导入原视频以查看标注。';
+    video.hidden=true;status.textContent='这条历史记录只保留了分析结果。请用「导入视频」重新分析原片。';
   }
   return {available:!!url,setTeachingCard(card){embeddedCard=card;cardHome=card.parentNode;cardNext=card.nextSibling;box.replaceChildren(card);box.classList.add('ref-embedded-teacher');},dismissTeaching(){dismissed=true;hideCue();},setTeachingCue(cue){teachingCue=cue;dismissed=false;side=null;paint(video.currentTime+offset);},pause:()=>video.pause(),get playing(){return !video.paused;},
     async play(speed){if(!url)return;video.playbackRate=speed;await video.play();listen();},

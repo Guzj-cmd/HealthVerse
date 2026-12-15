@@ -1,0 +1,384 @@
+/* Quiet sky behind the shared WebGL canvas. Keep the scene aperture transparent. */
+:root {
+  --ink:#304567;
+  --muted:#526987;
+  --accent:#3372af;
+  --line:#d7e7f7;
+  --paper:#ffffff;
+  --stage:#f4faff;
+  --lilac:#e1efff;
+  --module:#daecff;
+  --clay-face:var(--clay-grain),linear-gradient(138deg,#ffffff,#fcfdff 56%,#f3f9ff);
+  --clay-shadow:inset 1px 2px 2px #fff,inset -1px -3px 5px #abc9e92b,
+    0 3px 0 #d1e2f6,0 6px 6px -3px #4373ab30,0 14px 28px -8px #4f81bd26;
+  --clay-button:inset 1px 2px 1px #ffffffb0,inset -1px -2px 3px #9ec8f023,
+    0 2px 0 #cee1f5,0 4px 5px -2px #467db233,0 7px 11px -5px #4d7fae24;
+  --ink-relief:none;
+  --ink-relief-small:none;
+  --sky:#50a4f8;
+  --coral:#fa806b;
+  --mint:#2bbba3;
+  --sun:#f3ae31;
+}
+html body,html body #spatialWorld {
+  background:radial-gradient(ellipse at 5% 85%,#fff5de 0%,transparent 36%),
+             radial-gradient(ellipse at 76% 0%,#fffefa 0%,transparent 48%),
+             linear-gradient(140deg,#dbf1ff,#f6fbff 51%,#e6f6fa) fixed!important;
+}
+body .dream-field {display:none}
+.app-shell .chrome,.app-shell .sidebar {background:var(--clay-face)!important}
+.app-shell .chrome .brand-mark {background:linear-gradient(140deg,#8acbff,#609eea 65%,#467ccd)!important}
+.chrome .brandline,.sidebar-brand strong {font-weight:600}
+.sidebar .sidebar-brand span {letter-spacing:.12em;color:#5379a2!important}
+.sidebar .home-glyph {filter:none}
+
+/* Consistent wayfinding in the menu, headings and local selectors. */
+:is([data-view=sense],[data-screen=sense]) {--key:var(--sky);--deep:#165eae}
+:is([data-view=body],[data-screen=body]) {--key:var(--coral);--deep:#ad4637}
+:is([data-view=analytics],[data-screen=analytics]) {--key:var(--mint);--deep:#097666}
+:is([data-view=ranking],[data-screen=ranking]) {--key:var(--sun);--deep:#945804}
+.app-shell .main-nav .nav-icon {
+  display:inline-grid;place-items:center;color:white!important;
+  width:32px;height:32px;border-radius:11px;
+  background:linear-gradient(145deg,color-mix(in srgb,var(--key),white 25%),var(--key) 80%);
+  box-shadow:inset 0 1px 1px #fff9,0 2px 3px color-mix(in srgb,var(--key),transparent 70%);
+}
+.app-shell .main-nav .nav-icon svg {width:21px;height:21px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.85}
+.app-shell .main-nav .nav-item:not(.active):hover {background:color-mix(in srgb,var(--key) 10%,white)!important}
+.sidebar .main-nav .nav-item.active,
+#mainContent .status-pill,#mainContent .clean-tabs button[aria-selected=true],
+#mainContent .insight-ranges button[aria-pressed=true] {
+  background:linear-gradient(125deg,color-mix(in srgb,var(--key) 12%,white),color-mix(in srgb,var(--key) 26%,white))!important;
+  color:var(--deep)!important;box-shadow:var(--clay-button)!important;
+}
+#mainContent .screen-head h1 {display:flex;align-items:center;gap:12px}
+#mainContent .screen-head h1:before {content:"";width:6px;height:26px;border-radius:6px;background:var(--key)}
+.app-shell .sidebar .home-glyph {background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 60'%3E%3Cpath d='M5 24 L24 5 L43 24 V53 Q43 56 40 56 H8 Q5 56 5 53 Z' fill='%23eff8ff' stroke='%23569ff5' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M12 36h6l4-8 5 15 3-7h6' stroke='%23fa806b' fill='none' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat!important}
+
+#mainContent .screen-head {min-height:0;margin-bottom:24px;gap:14px}
+#mainContent .screen-head h1 {letter-spacing:.03em;color:#24476f!important;margin-bottom:4px}
+#mainContent .screen-head p {color:var(--muted)!important;font-size:16px;line-height:1.65;text-wrap:pretty}
+#mainContent .screen-head .eyebrow {font-size:12px!important;letter-spacing:.14em;color:#4274ae!important}
+#mainContent .camera-toolbar,#mainContent .source-controls,#mainContent .scene-caption {
+  background:#fcfdff!important;border-color:#e2edf8!important;
+}
+#mainContent .camera-card .source-options {background:transparent!important}
+#mainContent .spatial-tools > span {font-size:14px!important; color:#476c96!important}
+#mainContent .agent-orb {background:radial-gradient(circle at 30% 24%,#ffffff,#6ce0cb 36%,#489bf6 90%)!important;box-shadow:0 4px 8px #356b9f3d!important}
+#mainContent .reasoning-card,#mainContent .autonomy-note {background:#ffffff!important;border-color:#d8e9f9!important}
+#mainContent .agent :is(.reasoning-card p,.interrupt-note span,.autonomy-note p,.correction-row span,.agent-title p) {
+  font-size:14px;line-height:1.65;color:#426489;
+}
+#mainContent .agent :is(.card-kicker,.model-evidence,.evidence-row) {font-size:13px;color:#346da9}
+#mainContent .model-evidence {background:#edf7ff!important;color:#2766a4!important;border-color:#cae6ff!important}
+#mainContent .agent .correction-row {gap:10px 8px}
+#mainContent .correction-row button[data-correction] {padding-inline:10px!important}
+#mainContent .camera-toolbar button[data-overlay][aria-pressed=true]::before {background:#55a5f7;border-color:#418ee1}
+#mainContent #reflectionVideoPanel > .source-controls {border-radius:20px;margin-top:16px;gap:16px}
+#mainContent #reflectionImportStatus {color:var(--muted);line-height:1.65}
+#mainContent #cancelReflectionImports[hidden] {display:none!important}
+#mainContent #reflectionRoot .ref-empty {background:var(--paper);color:var(--ink)}
+#mainContent .insight-track i:first-child,#mainContent .insight-legend span:first-child:before {background:var(--sky)}
+#mainContent .insight-track i:last-child,#mainContent .insight-legend span:last-child:before {background:var(--coral)}
+#mainContent .insight-ring {background:radial-gradient(closest-side,var(--paper) 78%,transparent 80%),conic-gradient(var(--key) var(--progress,0%),#e4f1fc 0)}
+#mainContent .insight-ring strong,#mainContent .insight-metrics strong,#restClock {color:var(--deep);font-variant-numeric:tabular-nums}
+#mainContent .insight-goals progress {appearance:none;border:0;height:10px;border-radius:8px;background:#e4f1fc;overflow:hidden}
+.insight-goals progress::-webkit-progress-bar {background:#e4f1fc}
+.insight-goals progress::-webkit-progress-value {background:var(--sky);border-radius:8px}
+.insight-goals #breakGoal::-webkit-progress-value {background:var(--coral)}
+.insights :is(.insight-foot,.insight-empty,.insight-legend,th,#rankingScope,#chartPeriod) {color:var(--muted)}
+.insights .insight-metrics>div {border-inline-start:4px solid var(--marker,var(--mint));padding-inline-start:14px}
+@media(min-width:1181px) {
+  #mainContent .sense-grid {grid-template-columns:minmax(0,1fr) clamp(330px,23vw,385px);gap:22px}
+  #mainContent .sense-grid > * {min-width:0}
+  #mainContent .screen-head .status-cluster {flex-shrink:0}
+}
+@media(max-width:1350px) and (min-width:1001px) {
+  .spatial-ready .workspace #mainContent {padding-inline:24px}
+}
+@media(max-width:800px) {
+  #mainContent .screen-head {display:flex;flex-wrap:wrap;margin-bottom:18px}
+  #mainContent .screen-head p {font-size:15px}
+  #mainContent .screen-head .status-cluster {flex-wrap:wrap}
+  #mainContent .insight-ranges {gap:8px}
+  .insights .insight-column {min-width:0;font-size:clamp(11px,3vw,14px);letter-spacing:0}
+  .insights .insight-column small {font-size:12px;line-height:1.4;overflow-wrap:anywhere}
+  .insights .insight-track {max-width:56%}
+  .insights .insight-chart {align-items:end}
+  .insights .insight-column>span {white-space:nowrap}
+  #mainContent .insight-metrics {grid-template-columns:repeat(2,minmax(0,1fr))}
+  #mainContent .insight-metrics strong {font-size:18px}
+  #mainContent .insight-goals {min-width:0}
+  .workspace .sidebar .main-nav {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .workspace .sidebar .main-nav .nav-item {min-width:0;justify-content:center;grid-template-columns:auto auto}
+}
+
+#mainContent .reasoning-card .confidence {background:#e8eff8!important}
+#mainContent .reasoning-card .confidence i {background:var(--mint)!important}
+#mainContent .reasoning-card h3,#mainContent .reasoning-card b {color:var(--ink)}
+#mainContent .agent .model-evidence {border:1px solid var(--line)}
+#mainContent .camera-toolbar > span {display:flex;flex-wrap:wrap;gap:4px 10px;flex:1 1 140px}
+#mainContent #sourceStatus {margin:0;line-height:1.6}
+#mainContent #scenePlaceholder.spatial-slot {height:calc(100% - 44px);min-height:0}
+#scenePlaceholder.spatial-slot .spatial-hint {background:#ffffffde;color:var(--muted);bottom:12px}
+#scenePlaceholder.spatial-slot .spatial-model-status {color:var(--muted);bottom:16px;font-size:12px}
+#mainContent .camera-card .scene-caption {color:var(--muted);font-size:12px;flex-wrap:wrap;line-height:1.45}
+#mainContent .insight-actions input, #mainContent .prompt-box input {background:var(--paper)!important}
+
+.insights .insight-metrics>div:nth-child(2) {--marker:var(--sky)}
+.insights .insight-metrics>div:nth-child(3) {--marker:var(--coral)}
+.insights .insight-metrics>div:nth-child(4) {--marker:var(--sun)}
+#mainContent .insight-track {background:#edf4fa}
+#mainContent .status-pill i {background:var(--sky)!important}
+#mainContent .agent :is(.autonomy-note,.prompt-box) {background:#fff!important;color:var(--ink)!important;border-color:#dae8f3!important}
+#mainContent .agent .autonomy-note {background:#fffbef!important;border-color:#f4dcaa!important}
+#mainContent .agent .autonomy-note b {color:#945804}
+#mainContent .agent .model-evidence {border-style:solid!important}
+#mainContent .camera-toolbar .demo-badge {font-weight:500;color:var(--muted)!important}
+/* Reflection shares the workspace palette, including archived and expanded video. */
+#mainContent [data-screen="body"] {
+  --key:var(--sky);
+  --deep:#205c9e;
+}
+#reflectionRoot {
+  --ref-ink:var(--ink);
+  --ref-secondary:var(--muted);
+  --ref-accent:#3679be;
+  --ref-line:var(--line);
+  --ref-paper:var(--paper);
+  --ref-blue:#eef7ff;
+}
+#mainContent #reflectionRoot :is(.ref-time,.ref-switches) input {accent-color:#3378c6!important}
+#reflectionRoot .fairy-mouth-tail path {fill:var(--ref-paper)!important;stroke:var(--ref-line)!important}
+#reflectionRoot .ref-card>h2::before {background:var(--sky)}
+#reflectionRoot .ref-library label,
+#reflectionRoot .ref-time output,
+#reflectionRoot .reflection-evidence>summary,
+#reflectionRoot .fairy-more summary {color:var(--ref-secondary)}
+#reflectionRoot .ref-stage,
+#reflectionRoot .ref-stage.hv-focus-video {
+  background:linear-gradient(155deg,#f4faff,#e7f2ff)!important;
+  border-color:var(--ref-line);
+}
+#reflectionRoot .ref-layout>aside,
+#reflectionRoot .ref-original-note,
+#reflectionRoot [data-r=clips] {background:var(--ref-paper);border-color:var(--ref-line)}
+#reflectionRoot :is(.ref-rail,.ref-lessons) button[aria-current=true],
+#reflectionRoot .ref-controls button[data-r=play] {
+  color:var(--deep)!important;
+  background:var(--ref-blue)!important;
+  border-color:#beddfb!important;
+}
+#mainContent #reflectionRoot .ref-now-note {
+  color:var(--ref-ink);
+  background:#fffffff5;
+  border-color:#c9e4fc;
+  box-shadow:0 4px 14px #366ca41a;
+}
+#reflectionRoot .ref-now-note strong {color:var(--ref-accent)}
+#reflectionRoot .ref-cue-line {background:var(--ref-accent)}
+#reflectionRoot .ref-joint-dot {background:var(--sky);border-color:white;box-shadow:0 0 0 1px var(--ref-accent)}
+#reflectionRoot .ref-issue-ring {border-color:var(--sky);box-shadow:0 0 0 2px #ffffffc7}
+#reflectionRoot .ref-embedded-teacher .ref-cloud {color:var(--ref-ink);border-color:var(--ref-line)!important}
+#reflectionRoot .ref-cloud::before {border-color:var(--ref-line)}
+#reflectionRoot .scene-teaching-focus {background:#eef7ff12}
+body:has(#reflectionRoot .hv-focus-video) .hv-focus-controls,
+#reflectionAttempts .hv-attempts {
+  background:var(--paper);
+  border-color:var(--line);
+  color:var(--ink);
+}
+#reflectionAttempts .hv-attempt-card {border-color:var(--line)}
+#mainContent :is(.clean-details,.source-options) summary,
+#mainContent #reflectionVideoPanel :is(.ref-empty p,.ref-empty h2,.ref-empty h3,.ref-bar),
+#mainContent #reflectionRecordsPanel :is(h2,h3,p) {color:var(--ink)!important}
+#mainContent :is(input,progress) {accent-color:var(--key)!important}
+#mainContent .scene {border-color:var(--line)!important}
+
+@media(max-width:500px){
+  .app-shell .chrome .brandline b,.app-shell .chrome #crumb {display:none}
+  #mainContent .spatial-tools {gap:8px;inset-inline:10px}
+  #mainContent .spatial-tools button[data-camera] {padding-inline:7px!important;font-size:14px!important}
+  #mainContent .camera-card .scene-caption {display:grid;grid-template-columns:1fr 1fr;gap:3px}
+  #mainContent #scenePlaceholder.spatial-slot {height:calc(100% - 60px)}
+  #mainContent #scenePlaceholder .spatial-model-status {bottom:55px}
+  #mainContent .camera-card .scene-caption {font-size:11px}
+}
+
+/* Broad top-left light, moulded rim and two contact shadows at each depth. */
+:root {
+  --raised-face:var(--clay-grain),linear-gradient(145deg,#fff 8%,#fcfeff 54%,#edf6ff 100%);
+  --raised-rim:inset 2px 3px 2px #fff,inset -2px -4px 7px #95b9e035,
+    0 2px 0 #e3effc,0 5px 0 #c8ddf3,0 7px 1px #b4cee8,
+    1px 11px 8px -4px #456f9e54,5px 20px 27px -8px #4c78a836;
+  --inner-rim:inset 1px 2px 2px #fff,inset -1px -2px 4px #9dbedf38,
+    0 2px 0 #d9e9fa,0 4px 0 #c3d9ef,1px 7px 6px -4px #3d679645,3px 11px 16px -6px #628bbb32;
+}
+.app-shell :is(.sidebar,.chrome),#mainContent :is(.panel,.ref-card,.ref-empty,.hv-attempts),
+#mainContent #reflectionVideoPanel > .source-controls,.modal-backdrop .modal {
+  box-shadow:var(--raised-rim)!important;
+}
+.app-shell :is(.sidebar,.chrome),#mainContent :is(.panel:not(.camera-card),.ref-card,.ref-empty,.hv-attempts),
+#mainContent #reflectionVideoPanel > .source-controls,.modal-backdrop .modal {
+  background:var(--raised-face)!important;
+  border-color:#fff #e1eefb #c9def4 #f9fdff!important;
+}
+/* The viewport canvas behind the camera card must stay visible. */
+#mainContent .camera-card {border-color:#fff #dbeafa #c4daf1 #fff!important}
+#mainContent :is(.clean-details:not(.source-options),.metric-card,.reasoning-card,.consent-note,
+  .hv-attempt-card,.memory-item,.ref-now-note,.ref-cloud,.ref-original-note),
+#mainContent .camera-card .source-options>summary,
+body:has(#reflectionRoot .hv-focus-video) .hv-focus-controls {
+  background:var(--raised-face)!important;
+  box-shadow:var(--inner-rim)!important;
+  border-color:#fff #dfedfc #c8def4 #ecf5ff!important;
+  border-style:solid;
+}
+#mainContent :is(.hv-attempt-card,.memory-item,.ref-original-note) {
+  padding:14px 16px;
+  border:1px solid var(--line);
+  border-radius:16px;
+  margin-block:14px;
+}
+#mainContent .ref-embedded-teacher .ref-teacher {padding:2px 6px 12px 0}
+#mainContent .ref-stage {box-shadow:inset 0 3px 8px #456d9a20,0 1px 1px #fff}
+#mainContent .model-evidence {box-shadow:inset 0 1px 1px #fff,0 2px 0 #c8e2fa,0 4px 6px #668fbd1f}
+#mainContent .insight-ring {box-shadow:inset 1px 2px 3px #fff9,inset -2px -3px 5px #6591ac22,0 3px 0 #c7daee,1px 7px 12px #42698d21}
+#mainContent .insight-track {box-shadow:inset 1px 2px 4px #4678ad20,0 1px 1px #fff}
+#mainContent .insight-track i {box-shadow:inset 2px 1px 2px #ffffff59,inset -2px -3px 4px #31578120}
+
+/* Keep each navigation accent while removing the legacy brown hover shadow. */
+.app-shell .main-nav .nav-item:hover {
+  box-shadow:var(--clay-button)!important;
+}
+.app-shell .main-nav .nav-item:active {
+  box-shadow:inset 0 2px 4px #3873a832,0 1px 0 #c7e0f8!important;
+}
+.app-shell .main-nav .nav-item:focus-visible {
+  outline:2px solid #68a9eb!important;
+  outline-offset:2px;
+}
+
+/* Use the sky palette for the entire depth of controls, including the lower lip. */
+:is(.app-shell #mainContent,.app-shell .chrome,.modal) :is(button:not(.nav-item),.source-options>summary) {
+  border-color:#fff #e2effc #cee4fa #f3f9ff!important;
+}
+:is(.app-shell #mainContent,.app-shell .chrome,.modal) button:is([data-overlay][aria-pressed=true],.toolbar-chip.active):not(:disabled) {
+  --control-fill:linear-gradient(145deg,#f0f9ff,#d9ecff);
+  background:var(--control-fill)!important;
+  color:#1b5c9f!important;
+  box-shadow:var(--clay-button)!important;
+}
+:is(.app-shell #mainContent,.app-shell .chrome,.modal) :is(button:not(.nav-item),.source-options>summary):focus-visible {
+  outline:2px solid #68a9eb!important;
+  outline-offset:3px;
+}
+@media (hover:hover) {
+  :is(.app-shell #mainContent,.app-shell .chrome,.modal) :is(button:not(.nav-item),.source-options>summary):not(:disabled):hover {
+    --control-fill:linear-gradient(145deg,#fff,#e5f3ff);
+    box-shadow:inset 1px 2px 2px #fff,0 2px 0 #d7eaff,0 4px 0 #aecff0,1px 8px 8px -3px #447fba45!important;
+  }
+}
+:is(.app-shell #mainContent,.app-shell .chrome,.modal) :is(button:not(.nav-item),.source-options>summary):not(:disabled):active {
+  box-shadow:inset 0 2px 5px #467fb63b,0 1px 0 #b9d9f7!important;
+}
+
+#mainContent .source-controls .source-button:disabled {
+  color:#607da1!important;
+  box-shadow:inset 1px 1px 2px #fff,0 2px 1px #c9dff5!important;
+}
+
+/* Style the browser's own top-layer picker, retaining native keyboard navigation. */
+#mainContent #reflectionRoot select {
+  border-color:#fff #dfedfc #c8def4 #ecf5ff!important;
+  box-shadow:var(--inner-rim)!important;
+}
+#mainContent #reflectionRoot select:focus-visible {
+  outline:2px solid #77b9fb!important;
+  outline-offset:3px;
+}
+#reflectionRoot select option {padding:9px 12px; color:var(--ink); background:white}
+#reflectionRoot select option:checked {background:#dfedff;color:#195995}
+@supports (appearance:base-select) and selector(::picker(select)) {
+  #reflectionRoot select:not([size]), #reflectionRoot select:not([size])::picker(select) {
+    appearance:base-select;
+  }
+  #reflectionRoot .ref-library label {flex:1 1 24rem;max-width:100%}
+  #reflectionRoot .ref-library select {max-width:100%;flex:1 1 12rem;width:100%}
+  @media (max-width:540px) {
+    #reflectionRoot .ref-library select {flex-basis:100%}
+  }
+  #reflectionRoot .ref-compare select {max-width:100%}
+  #reflectionRoot select[data-r=speed] {min-width:8.5rem}
+  #mainContent #reflectionRoot select > button {
+    all:unset!important;
+    display:block!important;
+    min-width:0!important;
+    flex:1!important;
+    pointer-events:none!important;
+  }
+  #reflectionRoot selectedcontent {display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+  #reflectionRoot select:not([size]) {
+    align-items:center;
+    column-gap:12px;
+    white-space:nowrap;
+    padding-inline:18px;
+    min-height:40px;
+  }
+  #reflectionRoot select:not([size])::picker-icon {
+    content:"";
+    box-sizing:border-box;
+    width:10px; height:10px;
+    border:solid var(--accent);
+    border-width:0 2px 2px 0;
+    transform:translateY(-2px) rotate(45deg);
+    flex-shrink:0;
+  }
+  #reflectionRoot select:not([size]):open::picker-icon {transform:translateY(2px) rotate(225deg)}
+  #reflectionRoot select:not([size])::picker(select) {
+    box-sizing:border-box;
+    min-inline-size:0;
+    inline-size:anchor-size(width);
+    max-inline-size:calc(100vw - 24px);
+    max-block-size:min(48dvh,23rem);
+    margin-block:12px;
+    padding:6px;
+    border:1px solid white;
+    border-radius:20px;
+    background:var(--raised-face);
+    color:var(--ink);
+    box-shadow:var(--raised-rim);
+    font:inherit;
+    overflow-y:auto;
+    overscroll-behavior:contain;
+    scrollbar-width:thin;
+  }
+  #reflectionRoot select:not([size]) option {
+    display:flex;
+    align-items:center;
+    gap:12px;
+    min-height:42px;
+    padding:10px 12px;
+    border-radius:13px;
+    white-space:normal;
+    overflow-wrap:anywhere;
+    line-height:1.55;
+    background:transparent;
+    cursor:pointer;
+  }
+  #reflectionRoot select:not([size]) option+option {margin-top:5px}
+  #reflectionRoot select:not([size]) option::checkmark {content:""; display:none}
+  #reflectionRoot select:not([size]) option::after {
+    content:""; width:10px; flex:none; margin-left:auto;display:grid;place-content:center;
+  }
+  #reflectionRoot select:not([size]) option:checked {
+    color:#165eaa;
+    background:linear-gradient(145deg,#eff8ff,#d9ecff);
+    box-shadow:inset 0 1px 2px white,0 2px 0 #c4def7,0 4px 7px #3d7cb420;
+  }
+  #reflectionRoot select:not([size]) option:checked::after {
+    content:"✓"; color:#2877c3; font-weight:700;
+  }
+  #reflectionRoot select:not([size]) option:hover {background-color:#edf6ff}
+  #reflectionRoot select:not([size]) option:focus-visible {outline:2px solid #78b7f1!important;outline-offset:-2px}
+}
