@@ -52,7 +52,8 @@ export function dimensions(p,a,objects,w,h){
     distance:targets.length?targets.map(t=>'眼睛到'+t.name+'框中心 '+t.pixels+' px').join(' · ')+'（画面间距，非实际距离）':'等待眼睛与单个目标稳定入镜',
     support:edge&&arm?'手肘与桌面框上沿相差 '+Math.round(Math.abs(arm.from[1]-edge.y)*h)+' px，支撑需自查':'腰背、手臂是否受力需自行确认'
   };
-  return {values,rounding,profile,facePitch,tilt,shoulderTilt,arm,target,headShift,torso,foot:foot.map(i=>point(p,i))};
+  return {values,rounding,profile,facePitch,tilt,shoulderTilt,arm,target,headShift,torso,foot:foot.map(i=>point(p,i)),
+    shoulderSpan:span,headHeight:head&&shoulder?(shoulder[1]-head[1])*h:null};
 }
 
 export class Observations{
@@ -66,8 +67,14 @@ export class Observations{
     this.last=time;
     const {target:t,tilt,headShift,torso}=m;
     const ratio=torso&&headShift!=null?headShift/torso:null;
-    if(tilt==null||ratio==null||!this.reference||Math.abs(this.reference.tilt-tilt)>7||Math.abs(this.reference.ratio-ratio)>.13){
-      this.reference=tilt==null||ratio==null?null:{tilt,ratio};
+    const scale=m.headOnly?m.shoulderSpan:torso;
+    const angle=m.headOnly?m.shoulderTilt:tilt;
+    const motion=angle!=null&&scale&&headShift!=null?
+      {angle,shift:headShift/scale,height:m.headOnly?m.headHeight/scale:0,headOnly:m.headOnly}:null;
+    const ref=this.reference;
+    if(!motion||!ref||ref.headOnly!==motion.headOnly||Math.abs(ref.angle-motion.angle)>7||
+        Math.abs(ref.shift-motion.shift)>.13||Math.abs(ref.height-motion.height)>.13){
+      this.reference=motion;
       this.unchanged=0;
     }else this.unchanged+=delta;
     let approach=false;
@@ -83,7 +90,7 @@ export class Observations{
       m.values.distance+=' · 较开始时'+(percent===0?'相近':(percent<0?'缩短 ':'增加 ')+Math.abs(percent)+'%');
       approach=percent<=-22;
     }
-    m.values.time='头肩与躯干变化较小 '+Math.floor(this.unchanged)+' 秒';
+    m.values.time=(m.headOnly?'头肩':'头肩与躯干')+'变化较小 '+Math.floor(this.unchanged)+' 秒';
     // Visual cues with hysteresis, not clinical cutoffs or a measure of cervical flexion.
     if(m.facePitch==null)this.headWindow=[];
     else this.headWindow.push([time,m.facePitch]);

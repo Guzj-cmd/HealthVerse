@@ -20,6 +20,7 @@ for(const [key,[name,tip]] of Object.entries(patterns)){
   advice[key]=tip;
 }
 names.BASE='接近舒适坐姿';
+names.FRONT='头肩观测';
 names.HUNCH='疑似含胸弓背';
 advice.HUNCH='头部前移，肩膀也向前靠。检查书本或屏幕位置，试着让背部获得支撑。';
 function visible(p){

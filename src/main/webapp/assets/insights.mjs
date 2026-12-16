@@ -1,3 +1,4 @@
+import {showShoulders} from './camera-scene.mjs';
 const {localDay, addObservation, summarize, dailyRanking} = window.HealthVerseStats;
 const byId = id => document.getElementById(id);
 const owner = document.body.dataset.member || '';
@@ -215,11 +216,16 @@ function renderChart(rows) {
   const count=range==='today'?1:range==='month'?30:7;
   const days=range==='all'?[...grouped.keys()].sort():Array.from({length:count},(_,i)=>dateOffset(i-count+1));
   const values=days.map(day=>summarize(grouped.get(day)||[]));
+  const shoulders=!time&&showShoulders(byId('hvScene')?.value,{
+    shoulderSeconds:values.some(v=>v.shoulderSeconds),trunkSeconds:values.some(v=>v.trunkSeconds)
+  });
+  const metric=shoulders?'肩线较平':'躯干中性';
   byId('chartPeriod').textContent={all:'全部记录',today:'今天',week:'近 7 天',month:'近 30 天'}[range];
-  byId('chartTitle').textContent={balance:'坐姿占比',trend:'躯干中性占比趋势',time:'每日观测时长'}[chartMode];
-  legend.replaceChildren(...(time?['摄像头','导入视频']:trend?['躯干中性占比']:['躯干中性','其他姿势']).map(x=>element('span',x)));
+  byId('chartTitle').textContent={balance:shoulders?'肩线变化':'坐姿占比',trend:metric+'占比趋势',time:'每日观测时长'}[chartMode];
+  legend.replaceChildren(...(time?['摄像头','导入视频']:trend?[metric+'占比']:[metric,shoulders?'肩线倾斜 ≥ 13°':'其他姿势']).map(x=>element('span',x)));
   chart.replaceChildren();
-  const empty=!values.some(v=>time?v.liveSeconds+v.fileSeconds:v.postureSeconds);
+  const totalFor=v=>time?v.liveSeconds+v.fileSeconds:shoulders?v.shoulderSeconds:v.trunkSeconds;
+  const empty=!values.some(totalFor);
   chart.classList.toggle('no-readings',empty);
   legend.hidden=empty;
   if(empty){
@@ -233,12 +239,13 @@ function renderChart(rows) {
   let prev=null;
   const today=dateOffset(0);
   values.forEach((v,i)=>{
-    const day=days[i],total=time?v.liveSeconds+v.fileSeconds:v.postureSeconds;
-    const ratio=total?v.neutralSeconds/total:0;
+    const day=days[i],total=totalFor(v);
+    const measured=shoulders?v.shoulderSeconds-v.tiltedSeconds:v.neutralSeconds;
+    const ratio=total?measured/total:0;
     const column=element('div',null,'insight-column');
     const track=element('div',null,'insight-track');
     column.title=day+(time?' · 摄像头 '+duration(v.liveSeconds)+' · 导入 '+duration(v.fileSeconds):
-      total?' · 中性 '+duration(v.neutralSeconds)+' / '+duration(total):' · 暂无有效观测');
+      total?' · '+metric+' '+duration(measured)+' / '+duration(total):' · 暂无有效观测');
     column.setAttribute('aria-label',column.title);
     if(trend){
       track.classList.add('trend-track');
@@ -275,10 +282,14 @@ function renderAnalytics(records) {
   const stats = summarize(rows);
   window.dispatchEvent(new CustomEvent('hv-stats-period',{detail:{stats,start:range==='all'?null:start,end:today}}));
   const live=summarize(records.filter(r=>r.day===today&&r.source==='camera'));
-  const percent=live.postureSeconds?Math.round(live.neutralSeconds/live.postureSeconds*100):null;
+  const shoulders=showShoulders(byId('hvScene')?.value,live);
+  const measured=shoulders?live.shoulderSeconds-live.tiltedSeconds:live.neutralSeconds;
+  const total=shoulders?live.shoulderSeconds:live.trunkSeconds;
+  const percent=total?Math.round(measured/total*100):null;
+  byId('ratioLabel').textContent=shoulders?'肩线较平占比':'躯干中性占比';
   byId('neutralPercent').textContent=percent==null?'—':percent+'%';
   byId('neutralRing').style.setProperty('--progress',(percent||0)+'%');
-  byId('neutralNote').textContent=percent==null?'暂无记录':' '+duration(live.neutralSeconds)+' / '+duration(live.postureSeconds);
+  byId('neutralNote').textContent=percent==null?'暂无记录':duration(measured)+' / '+duration(total);
   const now=new Date();
   const greeting=now.getHours()<12?'上午好':now.getHours()<18?'下午好':'晚上好';
   byId('todayWelcome').textContent=greeting+' · 今日观测';
@@ -289,6 +300,8 @@ function renderAnalytics(records) {
   renderChart(rows);
   const metrics = [['坐姿有效观测', duration(stats.postureSeconds)], ['摄像头观测', duration(stats.liveSeconds)],
     ['导入视频', duration(stats.fileSeconds)], ['完成休息', stats.breaks + ' 次']];
+  if(stats.headSeconds)metrics.push(['仅头肩入镜',duration(stats.headSeconds)]);
+  if(stats.shoulderSeconds)metrics.push(['肩线倾斜 ≥ 13°',duration(stats.tiltedSeconds)]);
   if (stats.workSeconds) metrics.push(['久坐计时',duration(stats.workSeconds)]);
   for (const [target, name] of [['screen','屏幕平均距离'], ['book','书本平均距离']]) {
     const items = rows.filter(r => r.module === 'distance' && r.target === target && r.distanceSeconds > 0 && Number.isFinite(r.distanceSum));

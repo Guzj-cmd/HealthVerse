@@ -31,6 +31,9 @@ export function distanceControl(video){
       $('hvRange').textContent='请先让眼睛入镜';return;
     }
     const sample=frame;
+    if(sample.headOnly&&!sample.span){
+      $('hvRange').textContent='请正对摄像头，让双眼清晰入镜';return;
+    }
     dialog.innerHTML=`<div class="hvLine"><h2>校准眼睛到目标的距离</h2><button id="hvCancel">取消</button></div>
     <p>仅适用于固定机位。正拍使用屏幕上方的摄像头，侧拍时眼睛和目标应在同一侧平面。转头、移动物体或变焦会影响估算。</p>
     <select aria-label="测量目标" id="hvTarget"><option value="front">正拍 · 屏幕上方摄像头</option><option value="book">侧拍 · 书本</option><option value="screen">侧拍 · 电脑屏幕</option></select>
@@ -39,11 +42,15 @@ export function distanceControl(video){
     <div class="hvActions"><button id="hvUnset">清除校准</button><button class="hvPrimary" id="hvSet">确认距离</button></div>`;
     dialog.showModal();
     const c=$('hvPhoto'),pick=$('hvTarget'),tip=$('hvMeasureTip'),x=c.getContext('2d');
+    if(sample.headOnly){
+      pick.hidden=true;
+      dialog.querySelector('p').textContent='笔记本正拍时，无需拍到屏幕。请用尺子量出此刻眼睛到屏幕的距离。移动摄像头或调整变焦后请重新校准。';
+    }
     const original=document.createElement('canvas');
     original.width=c.width=sample.w;original.height=c.height=sample.h;
     original.getContext('2d').drawImage(video,0,0);
     let point;
-    pick.value=ref?.mode||(sample.span?'front':'book');
+    pick.value=sample.headOnly?'front':ref?.mode||(sample.span?'front':'book');
     function draw(){
       x.drawImage(original,0,0);
       x.lineWidth=c.width*.005;x.strokeStyle='#ffb438';x.fillStyle='#00d6ff';
@@ -78,12 +85,14 @@ export function distanceControl(video){
   };
   return (m,points,eyes,time)=>{
     const w=video.videoWidth,h=video.videoHeight;
-    frame={w,h,eyes,time,span:eyeSpan(points,w,h)};
-    const value=estimate(ref,frame);
-    if(!ref){
+    // Keep a side-view reference available if the original framing returns.
+    const useReference=ref&&(!m.headOnly||ref.mode==='front');
+    frame={w,h,eyes,time,span:eyeSpan(points,w,h),headOnly:m.headOnly};
+    if(!useReference){
       $('hvRange').textContent=eyes?'校准视距':'视距 · 等待眼睛入镜';
       return;
     }
+    const value=estimate(ref,frame);
     const name=ref.mode==='book'?'书本':'屏幕';
     const label=value?'眼睛到'+name+'约 '+value.cm+' cm':'视距待确认 · 请检查机位';
     $('hvRange').textContent=label;

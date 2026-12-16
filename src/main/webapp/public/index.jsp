@@ -1,4 +1,5 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<% response.setHeader("Cache-Control", "no-store"); %>
 <!doctype html>
 <html lang="zh-CN">
 <head>
@@ -19,8 +20,9 @@
   <link rel="stylesheet" href="${pageContext.request.contextPath}/assets/arrival/flight.css?v=drop2">
   <script type="importmap">{"imports":{"three":"${pageContext.request.contextPath}/assets/vendor/three/build/three.module.js","three/addons/":"${pageContext.request.contextPath}/assets/vendor/three/jsm/"}}</script>
   <link rel="stylesheet" href="${pageContext.request.contextPath}/assets/cloud-type.css?v=3">
+  <link rel="stylesheet" href="${pageContext.request.contextPath}/assets/arrival/setup.css?v=laptop1">
 </head>
-<body>
+<body data-member="${sessionScope.hvId}">
   <main id="arrival" data-stage="ready">
     <canvas id="sky" aria-hidden="true"></canvas>
     <div class="light" aria-hidden="true"></div>
@@ -38,6 +40,32 @@
     <button id="motion" type="button" hidden>跳过动画</button>
     <div class="fade" aria-hidden="true"></div>
   </main>
-  <script type="module" src="${pageContext.request.contextPath}/assets/arrival/flight.mjs?v=smooth19"></script>
+  <dialog id="firstVisit" aria-labelledby="setupTitle" aria-describedby="setupHint">
+    <div class="setup-page">
+      <header>
+        <div class="setup-brand" lang="en">
+          <svg viewBox="0 0 36 36" aria-hidden="true">
+            <rect width="36" height="36" rx="12" fill="#2078f4"/>
+            <path d="M5 19h7l3-6 4 13 4-17 3 10h5" fill="none" stroke="white" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+          </svg>
+          Health<span>Verse</span>
+        </div>
+        <button id="setupExit" type="button"></button>
+      </header>
+      <div class="setup-main">
+        <img class="setup-buddy" src="${pageContext.request.contextPath}/assets/arrival/buddy.svg" alt="" width="360" height="360">
+        <div id="setupProgress"></div>
+        <h2 id="setupTitle" tabindex="-1" autofocus></h2>
+        <p id="setupHint"></p>
+        <div id="setupOptions" role="radiogroup" aria-labelledby="setupTitle"></div>
+        <footer>
+          <button type="button" id="setupBack">上一题</button>
+          <button type="button" id="setupSkip">跳过本题</button>
+          <button type="button" id="setupNext"></button>
+        </footer>
+      </div>
+    </div>
+  </dialog>
+  <script type="module" src="${pageContext.request.contextPath}/assets/arrival/flight.mjs?v=scene2"></script>
 </body>
 </html>

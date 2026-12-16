@@ -1,4 +1,5 @@
-import {config,profile,profileKey,save,setup,notify} from './pose-setup.mjs?v=smooth19';
+import {config,profile,profileKey,save,setup,notify} from './pose-setup.mjs?v=scene1';
+import {scenes,setScene} from './camera-scene.mjs';
 import {goals,patterns,delayFor} from './pose-profile.mjs';
 import {names,advice} from './live-evidence.mjs?v=personal1';
 const $=id=>document.getElementById(id);
@@ -69,12 +70,13 @@ const cameraGuide=`<div class="hvCamStage">
       <path fill="none" stroke="#994735" stroke-linecap="round" stroke-width="3" d="M112 95q8 7 16 0"/>
       <path fill="none" stroke="#4898ed" stroke-width="4" stroke-linecap="round" d="M22 43V24q0-7 7-7h19m144 0h19q7 0 7 7v19m0 80v19q0 7-7 7h-19M48 149H29q-7 0-7-7v-19"/>
     </svg>
-    <div><strong>让脸和双肩都入镜</strong><p>把摄像头放在正前方，坐在画面中间。<br>点开预览，确认头顶和双肩没有被裁掉。</p></div>
+    <div><strong id="hvFrameTitle"></strong><p id="hvFrameGuide"></p></div>
   </div>
   <video id="hvCamera" muted playsinline hidden></video>
   ${btn('hvPreviewBtn','预览摄像头')}
 </div>`;
 const content=[
+  choose('hvScene','使用场景',Object.entries(scenes).map(([key,s])=>[key,s.label]),config.cameraScene)+
   `<label>所选摄像头<select id="hvDevice"><option value="">系统默认</option></select></label>${cameraGuide}`,
   choose('hvDelay','驼背检测延迟',[['auto','跟随目标'],...[0,3,5,8,12,20,30].map(n=>[n,n?n+' 秒':'不延迟'])],config.delay??'auto')+
   `<label><span>检测灵敏度 <output id="hvLevelText"></output><small>从宽松到严格，影响个人样本匹配</small></span><input type="range" id="hvLevel" min="1" max="10" value="${config.level}"></label>`+
@@ -243,7 +245,13 @@ function update(){
   $('hvTrain').textContent=(config.skipIntro?'开启摄像头并':'')+(p?'重新校准':'开始校准');
   $('hvManage').hidden=!p;
   $('hvLevelText').textContent=config.level+' / 10';
-  cam.querySelector('span').textContent=p?'按「'+places[config.place]+'」的样本实时对照':'使用摄像头，实时查看坐姿变化';
+  const scene=scenes[config.cameraScene];
+  $('hvFrameTitle').textContent=scene.title;
+  $('hvFrameGuide').textContent=scene.tip+scene.detail;
+  $('shootFrame').textContent=scene.title;
+  $('shootDevice').textContent=config.cameraScene==='wide'?'在设置中选好对应摄像头':config.cameraScene==='laptop'?'无需拍到桌面和下半身':'近拍看头肩，全景看整体坐姿';
+  cam.querySelector('span').textContent=scene.label+(p?' · 已校准':'');
+  for(const label of $('hvKinds').children)label.hidden=config.cameraScene==='laptop'&&label.dataset.wide==='true';
 }
 window.addEventListener('hv-preferences',update);
 function popup(title,content){
@@ -291,6 +299,17 @@ for(const [id,field] of Object.entries({hvDevice:'device',hvLimit:'limit',hvDela
     save();
   };
 }
+$('hvScene').onchange=()=>{
+  if(!$('stopSourceBtn').disabled||cam.disabled){
+    $('hvScene').value=config.cameraScene;
+    notify('结束本次分析后再切换使用场景。');return;
+  }
+  stopPreview();
+  setScene(config,$('hvScene').value);
+  $('hvDevice').value=config.device;
+  save();
+  devices();
+};
 async function devices(){
   try{
     const items=await navigator.mediaDevices.enumerateDevices();
@@ -495,6 +514,7 @@ for(const [k,label] of Object.entries({HUNCH:'疑似驼背',HEAD:'头部前伸',
   const l=document.createElement('label'),box=document.createElement('input');
   box.type='checkbox';box.checked=!config.ignored.includes(k);
   box.onchange=()=>{config.ignored=config.ignored.filter(t=>t!==k);if(!box.checked)config.ignored.push(k);save()};
+  l.dataset.wide=String(['HUNCH','HEAD','SIDE','TLF','TLB'].includes(k));
   l.append(label,box);$('hvKinds').append(l);
 }
 for(let i=1;i<=7;i++){
@@ -578,4 +598,3 @@ function toggleCamera(){
 }
 
 window.dispatchEvent(new Event('hv-preferences'));
-if(!config.seen&&(!location.hash||location.hash==='#sense')&&!document.querySelector('dialog[open]'))setup();

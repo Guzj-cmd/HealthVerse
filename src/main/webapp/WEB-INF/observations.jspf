@@ -19,7 +19,7 @@
         <small id="dailyHint"></small>
       </div>
       <div class="day-ratio"><div class="insight-ring" id="neutralRing"><strong id="neutralPercent">—</strong></div>
-        <b>躯干中性占比</b><small id="neutralNote"></small>
+        <b id="ratioLabel">肩线较平占比</b><small id="neutralNote"></small>
       </div>
       <button type="button" id="hvStatsShare" aria-label="分享今日进度" title="分享今日进度"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m9 10 6-4M9 14l6 4"/></svg></button>
     </article>

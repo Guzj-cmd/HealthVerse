@@ -54,11 +54,21 @@ export function makeStudy(scene,rig) {
   const pc=group(island,0,1.62,0);
   box(pc,0x91bfff,0,.036,0,.83,.072,1.11,.036);
   box(pc,navy,-.069,.073,0,.43,.014,.97,.008);
-  for(let i=0;i<5;i++)box(pc,0x7798bc,-.22+i*.079,.085,0,.068,.016,.91,.006);
+  const keys=new T.InstancedMesh(new RoundedBoxGeometry(.068,.016,.076,1,.006),
+    new T.MeshStandardMaterial({color:0x7798bc}),55);
+  const keyPosition=new T.Matrix4();
+  for(let i=0;i<55;i++)keys.setMatrixAt(i,keyPosition.makeTranslation(-.22+Math.floor(i/11)*.079,.085,(i%11-5)*.085));
+  keys.receiveShadow=true;pc.add(keys);
   box(pc,sky,.262,.074,0,.204,.009,.36,.004);
   const screen=group(pc,-.4,.047,0);screen.rotation.z=.21;
   box(screen,blue,0,.38,0,.072,.79,1.13,.035);
-  box(screen,0xb3eaff,.038,.38,0,.01,.691,1.04,.005);
+  box(screen,0x19365b,.036,.38,0,.017,.775,1.114,.008);
+  ball(screen,0x07162e,.046,.749,0,.003,.012,.012);
+  ball(screen,0x90cfff,.049,.752,.003,.001,.003,.003);
+  const display=new T.Mesh(new T.PlaneGeometry(1.04,.691),new T.MeshBasicMaterial({color:0xdff5ff}));
+  display.position.set(.045,.38,0);
+  display.rotation.y=Math.PI/2;
+  screen.add(display);
   const crest=group(screen,-.043,.39,0);crest.rotation.y=-Math.PI/2;
   ring(crest,white,0,0,0,.146,.015);
   tube(crest,white,.012,[-.117,0,0],[-.06,0,0],[-.028,.052,0],[.014,-.058,0],[.052,0,0],[.116,0,0]);
@@ -154,7 +164,7 @@ export function makeStudy(scene,rig) {
     part.scale.y=(a.distanceTo(b)+width)/len;
     part.quaternion.setFromUnitVectors(up,b.sub(a).normalize());
   }
-  if(rig)Object.assign(rig,{island,chair,body,head,arms,thighs,shins,feet,furniture,pc,desk,back,pad,pot,lamp,segment,group,box,drum,ball,tube});
+  if(rig)Object.assign(rig,{island,chair,body,head,arms,thighs,shins,feet,furniture,pc,display,desk,back,pad,pot,lamp,segment,group,box,drum,ball,tube});
   return function pose(t,adjust,look) {
     const lean=1-adjust;
     body.rotation.z=.034+lean*.268+Math.sin(t*2.6)*.008;

@@ -1,5 +1,5 @@
 import * as T from 'three';
-import {makeStudy} from './study.mjs?v=sky2';
+import {makeStudy} from './study.mjs?v=laptop2';
 
 const clamp=t=>Math.max(0,Math.min(1,t));
 function smooth(t,a,b){const u=clamp((t-a)/(b-a));return u*u*(3-2*u)}
@@ -50,7 +50,21 @@ export function createFlight(canvas){
   renderer.shadowMap.type=T.PCFSoftShadowMap;
   const scene=new T.Scene(),cam=new T.PerspectiveCamera(34,1,.1,140);
   scene.add(cam);
-  const pose=makeStudy(scene);
+  const rig={};
+  const pose=makeStudy(scene,rig);
+  const panel=rig.display,center=new T.Vector3(),normal=new T.Vector3();
+  const {width,height}=panel.geometry.parameters;
+  // A lit screen and a small pulse mark remain attached to the lid during the orbit.
+  const boot=document.createElement('canvas');
+  boot.width=768;boot.height=510;
+  const ctx=boot.getContext('2d'),sky=ctx.createLinearGradient(0,0,768,510);
+  sky.addColorStop(0,'#f4fcff');sky.addColorStop(1,'#a3dcff');
+  ctx.fillStyle=sky;ctx.fillRect(0,0,768,510);
+  ctx.lineWidth=9;ctx.strokeStyle='#2279ed';ctx.lineCap=ctx.lineJoin='round';
+  ctx.stroke(new Path2D('M286 260H351L364 234L381 293L400 211L416 260H479'));
+  panel.material.color.set(0xffffff);
+  panel.material.map=new T.CanvasTexture(boot);
+  panel.material.map.colorSpace=T.SRGBColorSpace;
   scene.add(new T.HemisphereLight(0xfffaff,0xafd4ff,1.69));
   const sun=new T.DirectionalLight(0xffedd3,2.27);
   sun.position.set(-5,9,3);
@@ -80,7 +94,7 @@ export function createFlight(canvas){
     puff.position.set(x*height*cam.aspect,y*height,-dist);
     puff.scale.set(span*height,span*height*.5,1);
   }
-  function draw(t,now,exit,px,py){
+  function draw(t,now,exit,px,py,focus=0){
     if(w!==canvas.clientWidth||h!==canvas.clientHeight){
       w=canvas.clientWidth;h=canvas.clientHeight;
       renderer.setPixelRatio(Math.min(devicePixelRatio,window.healthVerseDesktop ? Math.min(1.5,Math.sqrt(1900000/(w*h))) : 1.65));renderer.setSize(w,h,false);
@@ -90,15 +104,36 @@ export function createFlight(canvas){
     const approach=1-Math.pow(1-clamp(t/3.85),3);
     const settle=smooth(t,3.85,6.03);
     const adjust=smooth(t,2.67,4.21);
-    pose(now,adjust,smooth(t,4.25,5.75));
-    const yaw=.56*(1-approach)-.21*approach-.43*settle+.049*px*settle;
-    const pitch=.61-.45*approach+.141*settle+.026*py;
+    pose(now,adjust,smooth(t,4.25,5.75)*(1-smooth(focus,0,.38)));
+    let yaw=.56*(1-approach)-.21*approach-.43*settle+.049*px*settle;
+    let pitch=.61-.45*approach+.141*settle+.026*py;
     const aspect=cam.aspect;
-    const distance=29*(1-approach)+Math.max(7.64,7/aspect)*(1-settle)
+    let distance=29*(1-approach)+Math.max(7.64,7/aspect)*(1-settle)
       +Math.max(portrait?14.6:10.9,(portrait?12.4:19.7)/aspect)*settle-3.6*exit;
     const shift=portrait?0:-.208*settle*(1-exit)*distance*2*tangent*aspect;
     const targetY=1.49-1.34*(1-approach)+settle*(-.24+(portrait?.195*distance*2*tangent:0));
     view.set(shift*Math.cos(yaw),targetY,-shift*Math.sin(yaw));
+    let zoom=1,bounds;
+    if(focus>0){
+      // Follow the actual lid, circling past the books before sliding between the boy and screen.
+      panel.getWorldPosition(center);
+      panel.getWorldDirection(normal);
+      const dolly=smooth(focus,0,1);
+      const orbit=smooth(focus,.09,.98);
+      view.lerp(center,smooth(focus,0,.69));
+      yaw=T.MathUtils.lerp(yaw,Math.atan2(normal.x,normal.z),orbit);
+      pitch=T.MathUtils.lerp(pitch,Math.asin(normal.y),orbit)+.16*Math.sin(Math.PI*orbit);
+      const endDistance=.91;
+      // Start farther away on portrait screens, but pass the face at the same distance.
+      distance=T.MathUtils.lerp(distance,10.9,smooth(focus,0,.64));
+      distance*=Math.pow(endDistance/distance,dolly);
+      // On narrow devices pass through the bezel so the form stays legible.
+      const fill=w<760||h<560||aspect<1.2;
+      const panelH=fill?1.04*Math.max(h,w*height/width):Math.min(h*.82,w*.60);
+      zoom=T.MathUtils.lerp(1,panelH/h*2*tangent*endDistance/height,smooth(focus,.52,1));
+      if(focus===1)bounds=fill?{width:w,height:h}:{width:panelH*width/height,height:panelH};
+    }
+    if(cam.zoom!==zoom){cam.zoom=zoom;cam.updateProjectionMatrix()}
     cam.position.set(Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),Math.cos(yaw)*Math.cos(pitch))
       .multiplyScalar(distance).add(view);
     cam.lookAt(view);
@@ -124,6 +159,7 @@ export function createFlight(canvas){
       plane.scale.setScalar(.53*Math.min(1,aspect*1.4));
     }
     renderer.render(scene,cam);
+    return bounds;
   }
   return draw;
 }

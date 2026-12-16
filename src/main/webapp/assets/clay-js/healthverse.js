@@ -239,7 +239,7 @@
     if (state.poseModelPromise) return state.poseModelPromise;
     state.poseModelPromise = (async () => {
       const { visionModule, vision } = await ensureVisionRuntime();
-      const poseInput = await import(`${appContext}/assets/js/reflection-pose-input.mjs?v=subject2`);
+      const poseInput = await import(`${appContext}/assets/js/reflection-pose-input.mjs?v=scene1`);
       state.selectPerson = poseInput.selectPerson;
       const landmarker = await visionModule.PoseLandmarker.createFromOptions(vision, {
         baseOptions: {modelAssetPath: `${appContext}/assets/models/mediapipe/pose_landmarker_full.task`},
@@ -260,7 +260,10 @@
       } catch(error){console.warn('HealthVerse face model unavailable.',error);}
       state.poseLandmarker={
         detect(video,box,live){
-          const out=subject.detect(video,box,live);
+          const camera=live&&state.visionMode==='camera';
+          const scene=$('#hvScene')?.value||'auto';
+          const out=subject.detect(video,box,live,camera,scene);
+          if(camera)out.coverage=poseInput.cameraCoverage(out.landmarks[0],video.videoWidth/video.videoHeight,scene);
           out.faceObservation=face?.observe(video,box,out.landmarks[0]) ??
             {model:'MediaPipe Face Landmarker',head:null,gaze:null,reason:'人脸模型未就绪'};
           return out;
@@ -365,22 +368,42 @@
     const ref=window.ReflectionStore.capture(visionVideo,landmarks,posture,state.objectDetections,state.scenePrivacyBoxes||[],state.poseEvidence);
     void window.ReflectionLocalDetector.observe(visionVideo,ref,undefined,false,state.scenePrivacyBoxes||[]);
   }
-  function applyPostureInference(landmarks) {
+  function applyPostureInference(landmarks,coverage,shoulderAngle) {
+    if(coverage==='head'||coverage==='partial'){
+      const head=coverage==='head';
+      const left=landmarks[11],right=landmarks[12];
+      if(head&&Math.abs(left.z-right.z)>Math.hypot(left.x-right.x,(left.y-right.y)*visionVideo.videoHeight/visionVideo.videoWidth))shoulderAngle=null;
+      state.latestPosture={coverage,shoulderAngle,at:Date.now(),sourceTime:visionVideo.currentTime};
+      updateVisionMetric('#confidenceText','—');
+      $('#confidenceBar').style.width='0%';
+      updateVisionMetric('#modelEvidence',head?'根据头部和双肩观察变化，不判断腰背和下肢。':
+        $('#hvScene')?.value==='wide'?'全景检测需要看清双肩和髋部。':'请让脸和双肩同时入镜。');
+      return;
+    }
     if (!state.postureModel || !state.postureRuntime) return;
     const prediction = state.postureRuntime.classifyPose(state.postureModel, landmarks);
     const upper = prediction.upper;
-    const lower = prediction.lower;
+    const lower = coverage==='trunk'?null:prediction.lower;
     state.latestPosture = { upper, lower, confidenceThreshold: prediction.confidenceThreshold, at: Date.now(), sourceTime: visionVideo.currentTime };
     const confidence = Math.round(upper.confidence * 100);
     updateVisionMetric('#confidenceText', `${confidence}%`);
     const bar = $('#confidenceBar');
     if (bar) bar.style.width = `${confidence}%`;
-    updateVisionMetric('#modelEvidence', `${POSTURE_LABELS[upper.label] || upper.label} ${confidence}% · 下身：${POSTURE_LABELS[lower.label] || lower.label}`);
+    updateVisionMetric('#modelEvidence', `${POSTURE_LABELS[upper.label] || upper.label} ${confidence}%`+(lower?' · 下身：'+(POSTURE_LABELS[lower.label] || lower.label):''));
 
   }
 
   function updateSpatialEvidence() {
     if (!state.spatialRuntime) return;
+    if(state.visionMode==='camera'&&['head','partial'].includes(state.latestPosture?.coverage)){
+      state.spatialRelations=[];
+      const head=state.latestPosture.coverage==='head';
+      updateVisionMetric('#objectMetric',head?'头肩观测无需拍到桌面或屏幕':'等待人物入镜');
+      updateVisionMetric('#relationMetric','不推断座椅或桌面支撑');
+      updateVisionMetric('#spatialSummary',head?'头肩观测':'取景不完整');
+      updateVisionMetric('#spatialSummaryDetail',head?'根据实际入镜部位分析，不推断下半身位置。':'请按拍摄准备调整机位。');
+      return;
+    }
     const objectsCopy = state.objectDetections;
     updateVisionMetric('#objectMetric', objectsCopy.length
       ? `物体 ${objectsCopy.length}：${state.spatialRuntime.summarizeObjects(objectsCopy)}`
@@ -525,7 +548,8 @@
   }
 
   function landmarkVisible(landmark) {
-    return landmark && (landmark.visibility == null || landmark.visibility > 0.35);
+    return landmark && (landmark.visibility == null || landmark.visibility > 0.35)
+      && landmark.x>=0 && landmark.x<=1 && landmark.y>=0 && landmark.y<=1;
   }
 
   function midpoint(first, second) {
@@ -573,12 +597,13 @@
       }
       shoulderAngle = Math.round(Math.abs(Math.atan2((rightShoulder.y - leftShoulder.y)*height, Math.abs(rightShoulder.x - leftShoulder.x)*width) * 180 / Math.PI));
     }
-    updateVisionMetric('#poseMetric', '已检测 33 个姿态关键点');
-    updateVisionMetric('#visionPoseMetric', '姿态关键点 33');
+    const count=landmarks.filter(landmarkVisible).length;
+    updateVisionMetric('#poseMetric', '画面内可见 '+count+' 个姿态关键点');
+    updateVisionMetric('#visionPoseMetric', result.coverage==='head'?'头肩观测':'姿态关键点 '+count);
     updateVisionMetric('#visionSummaryDetail', 'MediaPipe 已从当前真实画面检测到人体姿态');
     updateVisionMetric('#neckMetric', neckAngle == null ? '头颈偏移 —' : `头颈偏移 ${neckAngle}°`);
     updateVisionMetric('#shoulderMetric', shoulderAngle == null ? '肩线角度 —' : `肩线角度 ${shoulderAngle}°`);
-    applyPostureInference(landmarks);
+    applyPostureInference(landmarks,result.coverage,shoulderAngle);
     const recent = Date.now() - (state.latestPosture?.at || 0) < 320 ? state.latestPosture : null;
     recordObservation(landmarks, recent);
     updateSpatialEvidence();
@@ -1114,7 +1139,7 @@
     <div class="modal-list">
       <div><b>视频分析</b><span>摄像头或导入视频，查看当下的姿态与环境建议。</span></div>
       <div><b>动作反思纠正</b><span>回看自己的视频和调整建议，或观看六种日常场景的坐姿示范。</span></div>
-      <div><b>数据分析</b><span>按日期查看有效观测时长、躯干中性占比和最近记录。</span></div>
+    <div><b>数据分析</b><span>按日期查看有效观测时长、坐姿变化和最近记录。</span></div>
       <div><b>排行榜</b><span>参加每日任务，查看同学榜和当天获得的积分。</span></div>
       <div><b>设置</b><span>管理账号，设置个人目标，使用休息计时并查看每日进度。</span></div>
     </div><button type="button" class="secondary-btn" data-modal-action="open-privacy">隐私设置</button>`));
@@ -1302,7 +1327,8 @@
       : '尚未形成持续行为事件');
     const upperEvaluation = state.postureModel?.upper?.evaluation;
     const lowerEvaluation = state.postureModel?.lower?.evaluation;
-    const modelEvaluation = upperEvaluation && lowerEvaluation
+    const limited=state.visionMode==='camera'&&(!state.latestPosture||['head','partial'].includes(state.latestPosture.coverage));
+    const modelEvaluation = limited?(state.latestPosture?.coverage==='head'?'仅观察入镜的头肩，未使用躯干和下肢分类器。':'取景不完整，暂不分类。'):upperEvaluation && lowerEvaluation
       ? `上身 Accuracy ${(upperEvaluation.accuracy * 100).toFixed(2)}%、Macro-F1 ${(upperEvaluation.macro_f1 * 100).toFixed(2)}%；下身 Accuracy ${(lowerEvaluation.accuracy * 100).toFixed(2)}%、Macro-F1 ${(lowerEvaluation.macro_f1 * 100).toFixed(2)}%。测试受试者与开发受试者隔离。`
       : '训练分类器尚未加载，不能报告冻结评估。';
     openModal(`
@@ -1316,13 +1342,13 @@
           <li><b>部署模型冻结评估</b><span>${escapeHtml(modelEvaluation)}</span></li>
           <li><b>头肩线索</b><span>${escapeHtml([$('#neckMetric')?.textContent, $('#shoulderReadout')?.textContent].filter(Boolean).join(' · ') || '无检测结果')}</span></li>
           <li><b>眼睛与目标</b><span>${escapeHtml($('#gapMetric')?.textContent || '等待观察')}</span></li>
-          <li><b>肩髋关系</b><span>${escapeHtml($('#trunkReadout')?.textContent || '等待观察')}</span></li>
+          ${limited?'':`<li><b>肩髋关系</b><span>${escapeHtml($('#trunkReadout')?.textContent || '等待观察')}</span></li>
           <li><b>手臂位置</b><span>${escapeHtml($('#armReadout')?.textContent || '等待观察')}</span></li>
           <li><b>脚部位置</b><span>${escapeHtml($('#footReadout')?.textContent || '等待观察')}</span></li>
-          <li><b>身体支撑</b><span>${escapeHtml($('#supportReadout')?.textContent || '等待观察')}</span></li>
+          <li><b>身体支撑</b><span>${escapeHtml($('#supportReadout')?.textContent || '等待观察')}</span></li>`}
           <li><b>姿势变化</b><span>${escapeHtml($('#timeReadout')?.textContent || '等待观察')}</span></li>
-          <li><b>真实物体检测</b><span>${escapeHtml(objectEvidence)}</span></li>
-          <li><b>人–物关系</b><span>${escapeHtml(relationEvidence)}</span></li>
+          ${limited?'':`<li><b>真实物体检测</b><span>${escapeHtml(objectEvidence)}</span></li>
+          <li><b>人–物关系</b><span>${escapeHtml(relationEvidence)}</span></li>`}
           <li><b>时序证据</b><span>${escapeHtml(temporalEvidence)}</span></li>
           <li class="uncertain"><b>仍不确定</b><span>${hasLiveEvidence ? '二维单视角不能确认真实厘米距离、深度、力量或长期健康影响' : '没有真实视觉输入时，系统不会声称已经观察你的姿态'}</span></li>
         </ol>

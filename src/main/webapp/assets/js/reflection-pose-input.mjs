@@ -14,8 +14,31 @@ export function selectPerson(result,video,previous) {
   const rank=b=>b.score+(previous ? .28*overlap(previous,b) : 0);
   return choices.sort((a,b)=>rank(b)-rank(a))[0]||null;
 }
-function quality(pts,metric,bb,aspect) {
-  if(!pts||!metric)return -Infinity;
+// MediaPipe still returns estimated joints outside the video. A laptop camera
+// can provide a good frontal observation without a usable hip or leg position.
+export function cameraCoverage(pts,aspect,scene='auto') {
+  const visible=i=>{
+    const p=pts?.[i];
+    return p && (p.visibility??1)>.52 && p.x>.01 && p.x<.99 && p.y>.01 && p.y<.99;
+  };
+  if(![11,12].every(visible))return 'partial';
+  const shoulders=(pts[11].y+pts[12].y)/2;
+  if(scene!=='laptop'&&[23,24].every(visible)&&(pts[23].y+pts[24].y)/2>shoulders+.05){
+    return [25,26,27,28].every(visible)?'full':'trunk';
+  }
+  if(scene==='wide'||!visible(0)||pts[0].y>=shoulders)return 'partial';
+  const span=Math.hypot(pts[11].x-pts[12].x,(pts[11].y-pts[12].y)/aspect);
+  return span>=.085?'head':'partial';
+}
+function quality(pts,metric,bb,aspect,camera,scene) {
+  if(!pts)return -Infinity;
+  if(camera&&cameraCoverage(pts,aspect,scene)==='head'){
+    const nose=pts[0];
+    if(bb&&(nose.x<bb.x-.1*bb.width||nose.x>bb.x+1.1*bb.width||
+      nose.y<bb.y-.1*bb.height||nose.y>bb.y+.8*bb.height))return -Infinity;
+    return Math.min(...[0,11,12].map(i=>pts[i].visibility??1));
+  }
+  if(!metric)return -Infinity;
   const body=[0,11,12,23,24];
   if(body.some(i=>!pts[i]||!Number.isFinite(pts[i].x)||!Number.isFinite(metric[i]?.y)))return -Infinity;
   const head=pts[0],shoulder={x:(pts[11].x+pts[12].x)/2,y:(pts[11].y+pts[12].y)/2};
@@ -38,7 +61,7 @@ export function createSubjectPose(landmarker){
   const ctx=canvas.getContext('2d',{alpha:false});
   return {
     close:()=>landmarker.close(),
-    detect(video,box,live=false){
+    detect(video,box,live=false,camera=false,scene='auto'){
       const empty={landmarks:[],worldLandmarks:[],personBox:box||null};
       if(box===null&&!live)return empty;
       const W=video.videoWidth,H=video.videoHeight;
@@ -46,10 +69,10 @@ export function createSubjectPose(landmarker){
       function consider(input,x,y,w,h){
         const result=landmarker.detect(input);
         const source=result.landmarks?.[0],world=result.worldLandmarks?.[0];
-        if(!source||!world)return;
+        if(!source)return;
         const mapped=source.map(p=>({...p,x:x+p.x*w,y:y+p.y*h,z:p.z*w}));
-        const score=quality(mapped,world,box,W/H);
-        if(score>bestScore){bestScore=score;best={landmarks:[mapped],worldLandmarks:[world],personBox:box||null};}
+        const score=quality(mapped,world,box,W/H,camera,scene);
+        if(score>bestScore){bestScore=score;best={landmarks:[mapped],worldLandmarks:world?[world]:[],personBox:box||null};}
       }
       if(box){
         for(const pad of (live ? [1.15] : [1.15,1.55,.96])){
@@ -66,8 +89,8 @@ export function createSubjectPose(landmarker){
       if(live && box && !best){
         const full=landmarker.detect(video);
         const pts=full.landmarks?.[0], metric=full.worldLandmarks?.[0];
-        if(quality(pts,metric,null,W/H)>.45)
-          return {landmarks:[pts],worldLandmarks:[metric],personBox:null};
+        if(quality(pts,metric,null,W/H,camera,scene)>.45)
+          return {landmarks:[pts],worldLandmarks:metric?[metric]:[],personBox:null};
       }
       if(live&&!box&&bestScore<.45)return empty;
       return best||empty;

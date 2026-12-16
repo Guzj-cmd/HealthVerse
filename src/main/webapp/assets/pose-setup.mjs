@@ -1,14 +1,16 @@
 import {goals,patterns,validFeature,compare,features,Capture,checkExample,distance,compatible} from './pose-profile.mjs';
+import {readCoach,writeCoach} from './coach-storage.mjs';
+import {scenes} from './camera-scene.mjs';
 const $=id=>document.getElementById(id);
 const owner=document.body.dataset.member||'guest';
-const key='healthverse.coach.v1:'+owner;
 const defaults={place:0,profiles:{},level:5,delay:null,goal:null,rest:0,limit:0,nudge:true,brief:false,corner:'right',sound:false,device:''};
-export const config={...defaults};
-try{Object.assign(config,JSON.parse(localStorage.getItem(key)||'{}'));}catch{}
+export const config={...defaults,...readCoach(owner)};
+if(!Object.hasOwn(scenes,config.cameraScene))config.cameraScene='auto';
 if(!Object.hasOwn(goals,config.goal))config.goal=null;
 if(!config.profiles||typeof config.profiles!=='object')config.profiles={};
 export function profileKey(){
-  return config.standing ? config.place+':stand' : config.place;
+  const key=config.standing ? config.place+':stand' : config.place;
+  return config.cameraScene==='auto'?key:key+':'+config.cameraScene;
 }
 export function profile(){
   const p=config.profiles[profileKey()];
@@ -23,8 +25,7 @@ export function notify(msg){
   toastTimer=setTimeout(()=>box.hidden=true,5000);
 }
 export function save(){
-  try{localStorage.setItem(key,JSON.stringify(config));}
-  catch{notify('浏览器未能保存设置，本次更改只在当前页面生效。');}
+  if(!writeCoach(owner,config))notify('浏览器无法长期保存设置，关闭标签页后更改可能丢失。');
   window.dispatchEvent(new Event('hv-preferences'));
 }
 const dlg=$('hvSetup'),preview=$('hvPreview'),feed=$('hvFeed'),mesh=$('hvMesh');
@@ -94,7 +95,7 @@ function permission(){
   screen('permission','让坐姿助手小伴认识你',intro[variant]||'先记录你的舒适姿势，再示范一个希望得到提醒的动作。',
     `<div class="hvPrivacy"><span class="hvBot"></span><h3>只在这台设备上校准</h3>
     <p>点击下方按钮才会请求摄像头权限。校准时不录像、不上传图像，只在此浏览器保存姿势特征。</p>
-    <p>把摄像头放在正前方，让脸和双肩完整入镜。换机位后请重新校准。</p></div>`,
+    <p>${config.cameraScene==='wide'?'个人样本需要正面拍摄。拍全坐姿时，也要让脸和双肩清晰可见。侧拍可直接使用通用检测。':'把摄像头放在正前方，让脸和双肩完整入镜。换机位后请重新校准。'}</p></div>`,
     button('hvLater','以后再说')+button('hvAllow','开启摄像头 →',true));
   $('hvLater').onclick=finish;
   $('hvAllow').onclick=()=>openCamera(variant==='addBad'?'example':variant==='try'?'test':'base');

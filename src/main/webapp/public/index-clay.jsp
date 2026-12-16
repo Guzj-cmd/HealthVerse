@@ -173,7 +173,7 @@
             <input id="videoFileInput" type="file" accept="video/*" hidden>
             <section class="shoot-guide">
               <div class="entry-strip shoot-tips"><h2>拍摄准备</h2>
-                <ol><li>从侧前方拍摄，让头、肩和髋部入镜</li><li>将屏幕或书本也放进画面</li></ol>
+                <ol><li id="shootFrame">按实际入镜范围检测</li><li id="shootDevice">近拍看头肩，全景看整体坐姿</li></ol>
               </div>
               <div class="entry-strip launch-footer"><h2>先看示例</h2>
               <button id="realExampleBtn" type="button">▶ 实拍检测 · 22 秒</button>
@@ -210,7 +210,7 @@
                 <div class="reasoning-card">
                   <div class="card-kicker" id="coachPhase">当前观察</div>
                   <h3 id="agentFinding">寻找画面中的人</h3>
-                  <p id="agentReason">让头部、肩膀和髋部进入画面。</p>
+                  <p id="agentReason">请根据拍摄准备提示调整摄像头。</p>
                 </div>
                 <details class="coach-detail">
                   <summary><span>查看判断依据</span><span>返回当前观察</span></summary>
@@ -302,23 +302,23 @@
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="${pageContext.request.contextPath}/assets/observation-core.js?v=1"></script>
+  <script src="${pageContext.request.contextPath}/assets/observation-core.js?v=framing1"></script>
   <script src="${pageContext.request.contextPath}/assets/clay-js/reflection-detail.js?v=reference3"></script>
   <script src="${pageContext.request.contextPath}/assets/clay-js/reflection-shape.js?v=reference3"></script>
   <script src="${pageContext.request.contextPath}/assets/clay-js/reflection-limb-observation.js?v=reference3"></script>
   <script src="${pageContext.request.contextPath}/assets/clay-js/reflection-store.js?v=members2"></script>
   <script src="${pageContext.request.contextPath}/assets/clay-js/reflection-local-detector.js?v=reference3"></script>
-  <script src="${pageContext.request.contextPath}/assets/clay-js/healthverse.js?v=layout27"></script>
+  <script src="${pageContext.request.contextPath}/assets/clay-js/healthverse.js?v=scene1"></script>
   <script type="module" src="${pageContext.request.contextPath}/assets/clay-js/reflection-view.mjs?v=layout27"></script>
 
   <script type="module" src="${pageContext.request.contextPath}/assets/clay-js/healthverse-spatial.js?v=local27"></script>
   <script type="module" src="${pageContext.request.contextPath}/assets/clay-js/learning-experience.mjs?v=stable1"></script>
   <script type="module" src="${pageContext.request.contextPath}/assets/clay-js/learning-journey.mjs?v=review4"></script>
   <script type="module" src="${pageContext.request.contextPath}/assets/clay-js/navigation-cleanup.mjs?v=route28"></script>
-  <script type="module" src="${pageContext.request.contextPath}/assets/insights.mjs?v=layout27"></script>
+  <script type="module" src="${pageContext.request.contextPath}/assets/insights.mjs?v=scene1"></script>
   <script type="module" src="${pageContext.request.contextPath}/assets/accounts.mjs?v=layout27"></script>
-  <script type="module" src="${pageContext.request.contextPath}/assets/personal-coach.mjs?v=layout27"></script>
-  <script type="module" src="${pageContext.request.contextPath}/assets/coach.mjs?v=smooth19"></script>
+  <script type="module" src="${pageContext.request.contextPath}/assets/personal-coach.mjs?v=scene1"></script>
+  <script type="module" src="${pageContext.request.contextPath}/assets/coach.mjs?v=scene1"></script>
   <dialog id="analysisTour" aria-label="视频分析教学示例">
     <video src="${pageContext.request.contextPath}/assets/arrival/analysis-tour.mp4" preload="none" controls playsinline muted aria-label="短暂前倾、持续前倾、左倾与调整"></video>
     <footer>
